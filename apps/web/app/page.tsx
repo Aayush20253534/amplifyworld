@@ -11,6 +11,9 @@ const description = "Meet AmplifyWorld, the Prayagraj team behind local search, 
 const url = absolutePublicUrl("/");
 export const metadata: Metadata = {
   title: { absolute: title }, description,
+  ...(url === "https://www.amplifyworld.in/" ? {
+    verification: { other: { "msvalidate.01": "CEBCA949DDA5ADD8F70A04931EC05CE9" } }
+  } : {}),
   ...(url ? { alternates: { canonical: url }, openGraph: socialPreview(title, description, url),
     twitter: { title, description } } : {})
 };
