@@ -19,7 +19,15 @@ test("SEO indexing fails closed in previews and without verified explicit activa
 });
 
 test("canonical URL helper includes only approved, query-free local routes", () => {
-  assert.deepEqual(marketingRoutes, ["/", "/about", "/contact"]);
+  assert.deepEqual(marketingRoutes, [
+    "/", "/about", "/services", "/prayagraj", "/contact", "/services/seo-local-search",
+    "/services/website-development", "/services/paid-ads-lead-generation",
+    "/services/social-media-video", "/services/crm-ai-automation"
+  ]);
+  for (const origin of [undefined, "https://amplifyworld.in", "https://www.amplifyworld.in/"]) {
+    assert.equal(absolutePublicUrl("/prayagraj", { VERCEL_ENV: "production", NEXT_PUBLIC_SITE_URL: origin }),
+      "https://www.amplifyworld.in/prayagraj");
+  }
   assert.equal(absolutePublicUrl("/about", configured), "https://amplify.example/about");
   assert.equal(absolutePublicUrl("/contact", configured), "https://amplify.example/contact");
   assert.equal(absolutePublicUrl("/", configured), "https://amplify.example/");

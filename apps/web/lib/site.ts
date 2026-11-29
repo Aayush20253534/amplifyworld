@@ -1,3 +1,5 @@
+import { serviceGuides } from "./service-guides";
+
 /**
  * Use the official AmplifyWorld domain on production so the sitemap and
  * canonical metadata never silently disappear when optional env vars are absent.
@@ -6,16 +8,19 @@
 export function siteOrigin(env: Partial<NodeJS.ProcessEnv> = process.env): URL | null {
   if (env.VERCEL_ENV === "preview" || env.VERCEL_ENV === "development" ||
       env.SITE_INDEXING_ENABLED === "false") return null;
+  if (env.VERCEL_ENV !== "production" && env.SITE_INDEXING_ENABLED !== "true") return null;
   // Render the official canonical URLs in production even when the optional
   // indexing flag and URL variable have not been configured in Vercel.
   const raw = env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    (env.VERCEL_ENV === "production" ? "https://amplifyworld.in" : "");
+    (env.VERCEL_ENV === "production" ? "https://www.amplifyworld.in" : "");
   if (!raw || raw.length > 300) return null;
   try {
     const url = new URL(raw);
     if (url.protocol !== "https:" || url.username || url.password ||
         url.search || url.hash || url.pathname !== "/" ||
         !url.hostname.includes(".") || url.hostname === "localhost") return null;
+    // Vercel permanently redirects the apex to www, including when an older env setting uses the apex.
+    if (url.hostname === "amplifyworld.in") url.hostname = "www.amplifyworld.in";
     return url;
   } catch {
     return null;
@@ -26,7 +31,7 @@ export function absolutePublicUrl(path = "/", env: Partial<NodeJS.ProcessEnv> = 
   if (!origin || !path.startsWith("/") || path.startsWith("//") || path.includes("?") || path.includes("#")) return null;
   return new URL(path, origin).href;
 }
-export const marketingRoutes = ["/", "/about", "/services", "/prayagraj", "/contact"] as const;
+export const marketingRoutes = ["/", "/about", "/services", "/prayagraj", "/contact", ...serviceGuides.map(guide => "/services/" + guide.slug)];
 
 export function structuredEntity(json: Record<string, unknown>) {
   // JSON-LD is first-party server-owned data; escape HTML-sensitive characters.

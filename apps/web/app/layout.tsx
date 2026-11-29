@@ -5,10 +5,11 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PageTransition } from "@/components/page-transition";
 import { siteOrigin } from "@/lib/site";
+import { SiteAnalytics } from "@/components/site-analytics";
 import "./globals.css";
 
 const jakarta = localFont({
-  src: "../public/design/fonts/PlusJakartaSans-Variable.ttf",
+  src: "../public/design/fonts/PlusJakartaSans-Variable.woff2",
   weight: "200 800",
   style: "normal",
   variable: "--font-jakarta",
@@ -16,6 +17,7 @@ const jakarta = localFont({
 });
 
 const origin = siteOrigin();
+const measurementId = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID?.trim();
 export const metadata: Metadata = {
   title: { default: "AmplifyWorld | Business Growth", template: "%s | AmplifyWorld" },
   description: "AmplifyWorld is a digital marketing agency in Prayagraj offering SEO, local SEO, Google Business Profile optimization, Meta Ads, custom websites, GEO, AEO and AI solutions for businesses in India and beyond.",
@@ -28,9 +30,9 @@ export const metadata: Metadata = {
   robots: { index: Boolean(origin), follow: Boolean(origin) },
   ...(origin ? {
     openGraph: {
-      siteName: "AmplifyWorld", locale: "en_US", type: "website" as const,
+      siteName: "AmplifyWorld", locale: "en_IN", type: "website" as const,
       images: [{ url: new URL("/design/about/earth-beauty-1200.webp", origin).href,
-        width: 1200, height: 800, alt: "AmplifyWorld original Earth and violet brand illustration" }]
+        alt: "AmplifyWorld original Earth and violet brand illustration" }]
     },
     twitter: { card: "summary_large_image" as const }
   } : {})
@@ -38,12 +40,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body className={jakarta.variable}>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
         <PageTransition>{children}</PageTransition>
         <SiteFooter />
+        {origin && measurementId && /^G-[A-Z0-9]+$/.test(measurementId) && <SiteAnalytics measurementId={measurementId} />}
       </body>
     </html>
   );

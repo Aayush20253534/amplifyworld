@@ -7,17 +7,19 @@ import { StructuredData } from "@/components/structured-data";
 import { growthProcess, serviceDetails } from "@/components/home/home-content";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
 import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
+import { servicePath } from "@/lib/service-guides";
+import { socialPreview } from "@/lib/search";
 import "./services.css";
 
 const description =
-  "Digital marketing agency in Prayagraj offering SEO, local SEO, Google Business Profile optimization, Meta Ads, performance marketing, custom websites, GEO, AEO and AI automation for businesses in India and worldwide.";
+  "Compare AmplifyWorld’s search, advertising, website, content and automation services. See deliverables and choose the work that fits your business.";
 const canonical = absolutePublicUrl("/services");
 export const metadata: Metadata = {
-  title: "Digital Marketing, SEO & Web Services in Prayagraj",
+  title: "Digital Marketing & Technology Services",
   description,
   ...(canonical ? {
     alternates: { canonical },
-    openGraph: { title: "Our Services | AmplifyWorld", description, url: canonical },
+    openGraph: socialPreview("Digital Marketing & Technology Services | AmplifyWorld", description, canonical),
     twitter: { title: "Our Services | AmplifyWorld", description }
   } : {})
 };
@@ -89,7 +91,7 @@ const questions = [
 
 export default function ServicesPage() {
   return (
-    <main className="services-page" id="main-content">
+    <main className="services-page">
       <StructuredData data={marketingWebPage("/services", "Our Services | AmplifyWorld", description)} />
       <section className="services-hero" aria-labelledby="services-page-title">
         <div className="content-shell services-hero-grid">
@@ -153,8 +155,8 @@ export default function ServicesPage() {
                   {content.capabilities.map(item => <li key={item}>{item}</li>)}
                 </ul>
                 <p className="services-card-focus">{content.focus}</p>
-                <Link className="services-card-link" href="/contact" aria-label={`Discuss ${service.title}`}>
-                  Discuss this service <span aria-hidden="true">↗</span>
+                <Link className="services-card-link" href={servicePath(service.id)} aria-label={`Explore ${service.title}`}>
+                  Explore this service <span aria-hidden="true">↗</span>
                 </Link>
               </article>
             );

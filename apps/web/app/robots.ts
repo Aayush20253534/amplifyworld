@@ -11,9 +11,9 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: ["/", "/about", "/services", "/prayagraj", "/contact"],
-      // Unreviewed samples and authenticated paths must not be indexed.
-      disallow: ["/admin", "/blog", "/portfolio", "/api"]
+      allow: "/",
+      // Public sample pages have noindex metadata. Crawlers need to see it.
+      disallow: ["/admin", "/api"]
     },
     sitemap: absolutePublicUrl("/sitemap.xml") ?? undefined,
     host: origin.origin

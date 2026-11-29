@@ -1,3 +1,4 @@
+import { socialPreview } from "@/lib/search";
 import type { Metadata } from "next";
 import { StructuredData } from "@/components/structured-data";
 import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
@@ -7,12 +8,12 @@ import { ContactInquiry } from "@/components/contact/contact-inquiry";
 import { SectionReveal } from "@/components/home/section-reveal";
 import { getOfficialWhatsAppHref, WhatsAppCta } from "@/components/whatsapp-cta";
 
-const pageDescription = "Contact AmplifyWorld to discuss marketing, SEO, GEO, websites or AI-enabled digital experiences. Check available contact options.";
+const pageDescription = "Contact AmplifyWorld in Prayagraj on WhatsApp to discuss an SEO, advertising, website or CRM project. Share your business location and the outcome you need.";
 const canonical = absolutePublicUrl("/contact");
 export const metadata: Metadata = {
-  title: "Contact", description: pageDescription,
+  title: { absolute: "Contact AmplifyWorld in Prayagraj" }, description: pageDescription,
   ...(canonical ? { alternates: { canonical },
-    openGraph: { title: "Contact | AmplifyWorld", description: pageDescription, url: canonical },
+    openGraph: socialPreview("Contact AmplifyWorld in Prayagraj", pageDescription, canonical),
     twitter: { title: "Contact | AmplifyWorld", description: pageDescription } } : {})
 };
 
@@ -24,6 +25,8 @@ const nextSteps = [
 
 export default function ContactPage() {
   const inquiriesAvailable = process.env.NEXT_PUBLIC_INQUIRIES_ENABLED === "true" && Boolean(process.env.NEXT_PUBLIC_API_URL);
+  const configuredPhone = process.env.NEXT_PUBLIC_BUSINESS_PHONE?.trim();
+  const phone = configuredPhone && /^\+[1-9]\d{7,14}$/.test(configuredPhone) ? configuredPhone : null;
   const whatsappAvailable = Boolean(getOfficialWhatsAppHref(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER));
 
   return (
@@ -38,10 +41,11 @@ export default function ContactPage() {
               Let’s talk about strategy, marketing, websites and the possibilities ahead.</p>
             <div className="contact-actions">
               <WhatsAppCta label="Talk to Amplify World" />
-              <a className="contact-secondary" href="#inquiry">Send Your Inquiry <span aria-hidden="true">↓</span></a>
+              {phone && <a className="contact-secondary" href={`tel:${phone}`}>Call {phone}</a>}
+              <a className="contact-secondary" href="#inquiry">{inquiriesAvailable ? "Send Your Inquiry" : "Prepare your inquiry"} <span aria-hidden="true">↓</span></a>
             </div>
             <p className="contact-availability">
-              {inquiriesAvailable ? "Online inquiry submission requires a working, configured API." : "Online submission is not available yet."}
+              {inquiriesAvailable ? "Online inquiry submission requires a working, configured API." : "For a consultation, message us on WhatsApp with your business location and project."}
               {!whatsappAvailable && " WhatsApp will open once our verified business number is configured."}
             </p>
           </div>

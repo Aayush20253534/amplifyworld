@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
 import { StructuredData } from "@/components/structured-data";
 import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
+import { serviceArea, socialPreview } from "@/lib/search";
+import { getOfficialWhatsAppHref } from "@/components/whatsapp-cta";
 import { HomeHero } from "@/components/home/home-hero";
 import { HomeSections } from "@/components/home/home-sections";
 
-const title = "AmplifyWorld | Business Growth";
-const description = "Connected growth strategy, marketing, SEO, GEO, websites and practical AI experiences for businesses.";
+const title = "AmplifyWorld | Marketing, Websites & Business Automation";
+const description = "Meet AmplifyWorld, the Prayagraj team behind local search, paid campaigns, social content, websites and CRM workflows for business owners.";
 const url = absolutePublicUrl("/");
 export const metadata: Metadata = {
   title: { absolute: title }, description,
-  ...(url ? { alternates: { canonical: url }, openGraph: { title, description, url },
+  ...(url ? { alternates: { canonical: url }, openGraph: socialPreview(title, description, url),
     twitter: { title, description } } : {})
 };
 const webGraph: Record<string, unknown> | null = url ? {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": url + "#organization",
-      name: "AmplifyWorld", url,
+    { "@type": ["Organization", "LocalBusiness"], "@id": url + "#organization",
+      name: "AmplifyWorld", url, description, areaServed: serviceArea,
+      sameAs: ["https://www.instagram.com/amplifyworld.official"],
+      contactPoint: { "@type": "ContactPoint", contactType: "sales",
+        url: getOfficialWhatsAppHref(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER)?.split("?")[0] },
       logo: new URL("/design/brand/logo-compact.webp", url).href },
     { "@type": "WebSite", "@id": url + "#website", name: "AmplifyWorld", url,
       publisher: { "@id": url + "#organization" }, inLanguage: "en" },

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { servicePath } from "@/lib/service-guides";
 import { SERVICES } from "@amplifyworld/shared";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
 import { benefits, conceptProjects, growthProcess, serviceDetails } from "./home-content";
@@ -35,8 +36,8 @@ export function HomeSections() {
                     <p>{detail.description}</p>
                     <Link
                       className="home-card-arrow"
-                      href="/contact"
-                      aria-label={`Discuss ${service.title} with AmplifyWorld`}
+                      href={servicePath(service.id)}
+                      aria-label={`Explore ${service.title}`}
                     >
                       <span aria-hidden="true">↗</span>
                     </Link>

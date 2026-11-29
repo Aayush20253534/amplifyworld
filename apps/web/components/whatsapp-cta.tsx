@@ -1,7 +1,9 @@
 import Image from "next/image";
+import type { ContactIntent } from "@/lib/lead-events";
 
 type WhatsAppCtaProps = {
   label: "Let's Grow" | "Talk to Amplify World";
+  intent?: ContactIntent;
   variant?: "small" | "large";
   className?: string;
 };
@@ -22,7 +24,7 @@ export function getOfficialWhatsAppHref(configured: string | undefined): string 
   return getWhatsAppHref(configured || OFFICIAL_WHATSAPP_NUMBER);
 }
 
-export function WhatsAppCta({ label, variant = "large", className = "" }: WhatsAppCtaProps) {
+export function WhatsAppCta({ label, variant = "large", className = "", intent = "general" }: WhatsAppCtaProps) {
   const href = getOfficialWhatsAppHref(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER);
   const classNames = `wa-cta ${variant === "small" ? "wa-cta-small" : ""} ${className}`.trim();
   const contents = (
@@ -50,7 +52,8 @@ export function WhatsAppCta({ label, variant = "large", className = "" }: WhatsA
   return (
     <a
       className={classNames}
-      href={href}
+      href={intent === "consultation" ? href.split("?")[0] + "?text=" + encodeURIComponent("Hello AmplifyWorld, I would like to discuss a consultation for my business.") : href}
+      data-contact-intent={intent}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${label} on WhatsApp (opens a new tab)`}
