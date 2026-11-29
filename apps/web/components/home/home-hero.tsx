@@ -15,9 +15,8 @@ export function HomeHero() {
             One Connected World of Growth.
           </p>
           <p className="cinematic-hero-description">
-            AmplifyWorld connects strategy, performance marketing, creative branding,
-            custom websites, SEO, GEO and practical AI automation to help businesses
-            grow with purpose.
+            AmplifyWorld helps businesses in <Link href="/prayagraj">Prayagraj (Allahabad)</Link> turn local searches,
+            campaigns and websites into customer enquiries. Our team handles creative production, search and the systems that support your sales follow-up.
           </p>
           <div className="cinematic-hero-actions">
             <WhatsAppCta label="Talk to Amplify World" />

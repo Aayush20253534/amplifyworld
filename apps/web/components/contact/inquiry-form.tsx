@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { trackContact } from "@/lib/lead-events";
 import { SERVICES } from "@amplifyworld/shared";
 import {
   EMPTY_INQUIRY, INQUIRY_FIELDS, INQUIRY_LABELS, INQUIRY_LIMITS,
@@ -88,6 +89,8 @@ export function InquiryForm({ submitInquiry }: { submitInquiry?: InquirySubmitte
       if (!mounted.current || controller.signal.aborted) return;
       if (result?.status === "accepted") {
         accepted.current = true;
+        const intent = new URLSearchParams(window.location.search).get("intent");
+        trackContact("generate_lead", intent === "consultation" ? "consultation" : "general");
         setPhase("success");
       } else if (result?.status === "invalid") {
         const fieldErrors = Object.fromEntries(

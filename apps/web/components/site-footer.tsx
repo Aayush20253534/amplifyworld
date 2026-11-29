@@ -56,7 +56,7 @@ export function SiteFooter() {
             <Link className="footer-brand-logo" href="/" aria-label="AmplifyWorld homepage">
               <Image className="footer-logo" src="/design/brand/logo-compact.webp" alt="" width={1200} height={253} sizes="240px" />
             </Link>
-            <p>A modern growth agency helping ambitious businesses scale through strategy, creativity, technology and automation.</p>
+            <p>AmplifyWorld serves businesses in Prayagraj (Allahabad), Uttar Pradesh, with digital marketing, websites and automation.</p>
           </div>
           <nav className="footer-navigation" aria-label="Footer navigation">
             <h2>Quick Links</h2>
@@ -64,7 +64,8 @@ export function SiteFooter() {
               <div>
                 <Link href="/">Home</Link>
                 <Link href="/about">About</Link>
-                <Link href="/#services">Services</Link>
+                <Link href="/services">Services</Link>
+                <Link href="/prayagraj">Prayagraj agency</Link>
                 <Link href="/portfolio">Work</Link>
               </div>
               <div>

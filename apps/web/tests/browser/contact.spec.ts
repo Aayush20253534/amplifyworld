@@ -7,9 +7,9 @@ test("keyboard validation, honest unavailable result and zero inquiry requests",
     if (request.method() === "POST" || /\/api\/v1\/inquiries/.test(request.url())) inquiries.push(request.url());
   });
   await page.goto("/contact");
-  await expect(page).toHaveTitle("Contact | AmplifyWorld");
+  await expect(page).toHaveTitle("Contact AmplifyWorld in Prayagraj");
   await expect(page.locator(".footer-invitation")).toBeHidden();
-  await page.getByRole("link", { name: "Send Your Inquiry" }).click();
+  await page.getByRole("link", { name: "Prepare your inquiry" }).click();
   const form = page.getByRole("form");
   await expect(form.getByRole("button", { name: /Check Inquiry/ })).toBeEnabled();
   await form.getByRole("button", { name: /Check Inquiry/ }).click();

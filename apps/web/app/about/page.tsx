@@ -1,3 +1,4 @@
+import { socialPreview } from "@/lib/search";
 import type { Metadata } from "next";
 import { StructuredData } from "@/components/structured-data";
 import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
@@ -8,12 +9,12 @@ import { SectionReveal } from "@/components/home/section-reveal";
 import { serviceDetails } from "@/components/home/home-content";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
 
-const pageDescription = "Learn how AmplifyWorld brings strategy, marketing, technology and creative execution together for modern businesses.";
+const pageDescription = "Meet the Prayagraj agency connecting creative production, search, paid marketing and web development. Learn how AmplifyWorld approaches a business project.";
 const canonical = absolutePublicUrl("/about");
 export const metadata: Metadata = {
-  title: "About Us", description: pageDescription,
+  title: { absolute: "About AmplifyWorld" }, description: pageDescription,
   ...(canonical ? { alternates: { canonical },
-    openGraph: { title: "About Us | AmplifyWorld", description: pageDescription, url: canonical },
+    openGraph: socialPreview("About AmplifyWorld", pageDescription, canonical),
     twitter: { title: "About Us | AmplifyWorld", description: pageDescription } } : {})
 };
 

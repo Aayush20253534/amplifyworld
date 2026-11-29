@@ -1,0 +1,17 @@
+.guide-page { padding-block: clamp(52px, 8vw, 110px); color: #f8f5fb; }
+.guide-page header { max-width: 840px; }
+.guide-trail, .guide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.guide-trail { margin-bottom: 32px; color: #d0bfd8; font-size: .88rem; }
+.guide-page h1 { max-width: 22ch; font-size: clamp(2.5rem, 5.5vw, 5rem); line-height: 1.07; letter-spacing: -.055em; }
+.guide-intro { font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+.guide-page p { max-width: 72ch; margin-top: .85em; color: #ddcfe6; line-height: 1.75; }
+.guide-page section { margin-block: clamp(36px, 5vw, 70px); }
+.guide-page h2 { margin-bottom: 20px; font-size: clamp(1.55rem, 3vw, 2.5rem); line-height: 1.18; }
+.guide-page h3 { font-size: 1.15rem; line-height: 1.35; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+.guide-card, .guide-example { padding: clamp(20px, 3vw, 34px); border-radius: 18px; background: #170f22; border: 1px solid #523361; }
+.guide-page a:not(.wa-cta) { color: #ead1ff; text-decoration: underline; text-underline-offset: .2em; }
+.guide-card a { display: inline-block; margin-top: .9em; }
+.guide-actions { margin-top: 20px; gap: 18px; }
+.guide-question { padding: 17px 0; border-bottom: 1px solid #50345e; }
+.guide-question summary { cursor: pointer; font-weight: 650; }
