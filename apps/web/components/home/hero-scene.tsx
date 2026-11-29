@@ -90,7 +90,7 @@ export function HeroScene() {
       setPaused(false);
       setFinished(false);
       setReducedMotion(motionPreference.matches);
-      setCanUseWebGL(!motionPreference.matches && !saveData && supportsWebGL());
+      setCanUseWebGL(false);
       setEarthRunning(false);
 
       currentContext = gsap.context(() => {
@@ -116,6 +116,8 @@ export function HeroScene() {
           onComplete: () => {
             isFinished = true;
             setFinished(true);
+            // The still globe covers the journey. Load its 3D renderer only when rotation starts.
+            if (!saveData && !motionPreference.matches) setCanUseWebGL(supportsWebGL());
             root.dataset.heroState = "complete";
             sync();
           }
