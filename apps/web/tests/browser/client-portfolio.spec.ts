@@ -19,7 +19,7 @@ test("featured portfolio is responsive and loads the venue preview only on reque
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   expect(videoRequests).toHaveLength(0);
   await expect(section.locator("video")).toHaveCount(0);
-  await section.getByRole("button", { name: "Play Barcode Varanasi video preview" }).click();
+  await section.getByRole("button", { name: "Play preview: Barcode Varanasi" }).click();
   await expect(section.getByRole("article", { name: "Barcode Varanasi" }).getByRole("link", { name: "Watch full reel" })).toHaveAttribute("href", "https://www.instagram.com/barcodevaranasi/reel/Dgpf4avyyOV/");
   await expect.poll(() => videoRequests.length).toBeGreaterThan(0);
   await section.getByRole("button", { name: "SEO & GEO" }).click();

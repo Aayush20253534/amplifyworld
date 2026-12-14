@@ -36,7 +36,7 @@ function WorkCard({ project, index, playing, onPlay }: { project: ClientWork; in
             ) : <span className={styles.fallback} aria-hidden="true">{project.name.split(" ").slice(0, 2).map(word => word[0]).join("")}</span>}
             <span className={styles.index} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             {project.video && !videoError && (
-              <button type="button" className={styles.play} onClick={onPlay} aria-label={`Play ${project.name} video preview`}>
+              <button type="button" className={styles.play} onClick={onPlay} aria-label={`Play preview: ${project.name}`}>
                 <span aria-hidden="true">▶</span> Play preview
               </button>
             )}
