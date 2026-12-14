@@ -4,7 +4,6 @@ import Link from "next/link";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
 import { ClientWorkGallery } from "@/components/portfolio/client-work";
 import styles from "@/components/portfolio/client-work.module.css";
-import { PortfolioGallery } from "@/components/portfolio/portfolio-gallery";
 import { SectionReveal } from "@/components/home/section-reveal";
 
 export const metadata: Metadata = {
@@ -54,7 +53,6 @@ export default function PortfolioPage() {
       </section>
 
       <ClientWorkGallery />
-      <PortfolioGallery />
 
       <div className="content-shell">
         <SectionReveal>

@@ -18,32 +18,19 @@ test.describe("Module 16 keyboard, motion and functional regressions", () => {
     await expect(page.getByRole("button", { name: "Open navigation" })).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("portfolio keyboard carousel, detail dialog Escape and focus restoration", async ({ page }) => {
+  test("portfolio keyboard filters keep one client gallery and preserve website links", async ({ page }) => {
     await page.goto("/portfolio");
-    const stage = page.getByRole("region", { name: /Portfolio projects/ });
-    await expect(stage).toBeVisible();
-    await expect(page.getByText("7 projects found")).toBeVisible();
-    const title = page.locator(".portfolio-selected-copy h3");
-    const first = await title.textContent();
-    await stage.focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(title).not.toHaveText(first ?? "");
-    const trigger = page.getByRole("button", { name: /Explore Project/ });
-    await trigger.focus();
+    const gallery = page.locator("#client-work");
+    await expect(gallery.getByRole("article")).toHaveCount(8);
+    await expect(page.getByRole("region", { name: /Portfolio projects/ })).toHaveCount(0);
+    const filter = gallery.getByRole("button", { name: "Websites", exact: true });
+    await filter.focus();
     await page.keyboard.press("Enter");
-    const dialog = page.getByRole("dialog");
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("link", { name: /Visit Live Website/ })).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(dialog).toHaveCount(0);
-    await expect(trigger).toBeFocused();
-    await page.getByRole("button", { name: "Fashion & Retail", exact: true }).click();
-    await expect(page.getByText("1 project found")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Next project" })).toBeDisabled();
-    await page.getByRole("searchbox", { name: "Search projects" }).fill("no-matching-project-123");
-    await expect(page.getByText("No matching projects")).toBeVisible();
-    await page.getByRole("button", { name: "Clear filters" }).click();
-    await expect(page.getByText("7 projects found")).toBeVisible();
+    await expect(filter).toBeFocused();
+    await expect(filter).toHaveAttribute("aria-pressed", "true");
+    const styleClub = gallery.getByRole("article", { name: "Style Club" });
+    await expect(styleClub.getByRole("link", { name: "Visit website" })).toHaveAttribute("href", "https://www.styleclub.fashion/");
+    await expect(gallery.getByRole("article", { name: "Mealoney Perfumes" })).toHaveCount(0);
   });
 
   test("blog inline reader keeps same URL path, history Back/Forward, TOC and focus", async ({ page }) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { clientWork, workFilters, type ClientWork, type WorkFilter } from "./client-work-data";
 import styles from "./client-work.module.css";
 
@@ -21,9 +21,26 @@ function WorkCard({ project, index, playing, onPlay }: { project: ClientWork; in
   const poster = !imageError ? project.poster : undefined;
   const instagram = project.instagram ?? project.video?.link;
   const showVideo = playing && project.video && !videoError;
+  const cardRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    card.dataset.entry = "waiting";
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      card.dataset.entry = "shown";
+      observer.disconnect();
+    }, { threshold: 0.12 });
+    observer.observe(card);
+    return () => {
+      observer.disconnect();
+      delete card.dataset.entry;
+    };
+  }, []);
 
   return (
-    <article className={styles.card} aria-labelledby={`client-work-${project.id}`}>
+    <article ref={cardRef} className={styles.card} aria-labelledby={`client-work-${project.id}`}>
       <div className={`${styles.media} ${showVideo ? styles.playing : ""}`}>
         {showVideo && project.video ? (
           <video key={project.video.src} autoPlay muted controls playsInline preload="metadata" src={project.video.src}
@@ -31,7 +48,7 @@ function WorkCard({ project, index, playing, onPlay }: { project: ClientWork; in
         ) : (
           <>
             {poster ? (
-              <Image src={poster} fill sizes="(max-width: 560px) 90vw, (max-width: 1020px) 44vw, 32vw"
+              <Image src={poster} fill sizes="(max-width: 520px) 36vw, 176px"
                 alt={project.posterAlt ?? `${project.name} project cover`} onError={() => setImageError(true)} />
             ) : <span className={styles.fallback} aria-hidden="true">{project.name.split(" ").slice(0, 2).map(word => word[0]).join("")}</span>}
             <span className={styles.index} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>

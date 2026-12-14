@@ -27,3 +27,22 @@ test("featured portfolio is responsive and loads the venue preview only on reque
   await expect(section.getByRole("article", { name: "Rouché Café" })).toBeVisible();
   await expect(section.getByRole("button", { name: "SEO & GEO" })).toHaveAttribute("aria-pressed", "true");
 });
+
+test("wide portfolio keeps reel covers compact and reveals later cards as they enter view", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/portfolio");
+  const section = page.locator("#client-work");
+  const first = section.getByRole("article", { name: "Style Club" });
+  const last = section.getByRole("article", { name: "AB Hunger Station" });
+  await expect(last).toHaveAttribute("data-entry", "waiting");
+  const width = await section.locator("article img").first().evaluate(img => img.getBoundingClientRect().width);
+  expect(width).toBeLessThanOrEqual(180);
+  const topPadding = await page.locator("[data-portfolio-hero]").evaluate(hero => Number.parseFloat(getComputedStyle(hero).paddingTop));
+  expect(topPadding).toBeLessThan(56);
+  await first.scrollIntoViewIfNeeded();
+  await expect(first).toHaveAttribute("data-entry", "shown");
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toHaveAttribute("data-entry", "shown");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1920);
+});

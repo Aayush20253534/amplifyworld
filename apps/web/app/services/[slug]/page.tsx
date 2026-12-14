@@ -63,7 +63,7 @@ export default async function ServicePage(props: Props) {
           <a href={project.websiteUrl}>Visit {project.title}</a>
         </article>
       )}</div>
-      <p><Link href="/portfolio#projects">View the project details in our portfolio</Link></p>
+      <p><Link href="/portfolio#client-work">View the project details in our portfolio</Link></p>
     </section>}
     <section aria-labelledby="questions"><h2 id="questions">Questions about {guide.name.toLowerCase()}</h2>
       {guide.faqs.map(([question, answer]) => <details className="guide-question" key={question}>

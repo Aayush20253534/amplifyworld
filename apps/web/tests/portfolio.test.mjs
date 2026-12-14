@@ -7,10 +7,11 @@ const read = (path) => readFileSync(new URL(path, root), "utf8");
 
 test("Portfolio has a real page, approved hero and server metadata", () => {
   const page = read("app/portfolio/page.tsx");
-  for (const token of ["export const metadata", "<PortfolioGallery />", "portfolio-hero", "Projects", "/contact", "portfolio-process", "portfolio-final-cta"]) {
+  for (const token of ["export const metadata", "<ClientWorkGallery />", "portfolio-hero", "Projects", "/contact", "portfolio-process", "portfolio-final-cta"]) {
     assert.ok(page.includes(token), token);
   }
   assert.ok(!page.includes("PageFrame"));
+  assert.doesNotMatch(page, /<PortfolioGallery\b/);
 });
 
 test("Filtering, search, empty reset, arrows, indicators and mini rail are interactive", () => {
