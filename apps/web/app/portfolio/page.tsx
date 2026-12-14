@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
+import { ClientWorkGallery } from "@/components/portfolio/client-work";
 import { PortfolioGallery } from "@/components/portfolio/portfolio-gallery";
 import { SectionReveal } from "@/components/home/section-reveal";
 
 export const metadata: Metadata = {
   title: "Our Portfolio",
-  description: "Explore seven website projects by AmplifyWorld across fashion, restaurants, hospitality, education, automotive services and healthcare.",
+  description: "Explore AmplifyWorld’s social creative, client work and websites across retail, cafés and hospitality.",
   robots: { index: false, follow: true }
 };
 
@@ -24,14 +25,14 @@ export default function PortfolioPage() {
       <section className="portfolio-hero" aria-labelledby="portfolio-hero-heading">
         <div className="content-shell portfolio-hero-layout">
           <div className="portfolio-hero-copy">
-            <p className="eyebrow">Our work | Website portfolio</p>
+            <p className="eyebrow">Our work | Creative, social and web</p>
             <h1 id="portfolio-hero-heading">
-              Our Portfolio <span className="gradient-text">Projects That Move Brands Forward.</span>
+              See the work. <span className="gradient-text">See what changed.</span>
             </h1>
-            <p>Explore seven websites built for distinct businesses, each with its own visual identity, user experience and route to action.</p>
+            <p>Explore the brands we work with, the creative we make, and the websites we build.</p>
             <div className="portfolio-hero-actions">
               <Link className="portfolio-primary-action" href="/contact">Start Your Project <span aria-hidden="true">↗</span></Link>
-              <Link className="portfolio-secondary-action" href="#projects">Explore Projects <span aria-hidden="true">↓</span></Link>
+              <Link className="portfolio-secondary-action" href="#client-work">Explore Projects <span aria-hidden="true">↓</span></Link>
             </div>
           </div>
           <div className="portfolio-hero-stack" aria-hidden="true">
@@ -42,6 +43,7 @@ export default function PortfolioPage() {
         </div>
       </section>
 
+      <ClientWorkGallery />
       <PortfolioGallery />
 
       <div className="content-shell">
