@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
 import { ClientWorkGallery } from "@/components/portfolio/client-work";
+import styles from "@/components/portfolio/client-work.module.css";
 import { PortfolioGallery } from "@/components/portfolio/portfolio-gallery";
 import { SectionReveal } from "@/components/home/section-reveal";
 
@@ -22,23 +23,32 @@ const process = [
 export default function PortfolioPage() {
   return (
     <main className="portfolio-page">
-      <section className="portfolio-hero" aria-labelledby="portfolio-hero-heading">
-        <div className="content-shell portfolio-hero-layout">
-          <div className="portfolio-hero-copy">
-            <p className="eyebrow">Our work | Creative, social and web</p>
+      <section className={styles.hero} data-portfolio-hero aria-labelledby="portfolio-hero-heading">
+        <div className={`content-shell ${styles.heroLayout}`}>
+          <div className={styles.heroCopy}>
+            <p className="eyebrow">AmplifyWorld / Selected work</p>
             <h1 id="portfolio-hero-heading">
               See the work. <span className="gradient-text">See what changed.</span>
             </h1>
-            <p>Explore the brands we work with, the creative we make, and the websites we build.</p>
-            <div className="portfolio-hero-actions">
-              <Link className="portfolio-primary-action" href="/contact">Start Your Project <span aria-hidden="true">↗</span></Link>
-              <Link className="portfolio-secondary-action" href="#client-work">Explore Projects <span aria-hidden="true">↓</span></Link>
+            <p>Campaign reels, brand creative and websites. Explore the work and see it where it actually went live.</p>
+            <div className={styles.heroActions}>
+              <Link className="portfolio-primary-action" href="#client-work">Explore Projects <span aria-hidden="true">↓</span></Link>
+              <Link className="portfolio-secondary-action" href="/contact">Start Your Project <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
-          <div className="portfolio-hero-stack" aria-hidden="true">
-            <div className="portfolio-hero-frame portfolio-hero-frame-back"><Image src="/portfolio/casa-de-grande.webp" alt="" width={900} height={506} loading="lazy" /></div>
-            <div className="portfolio-hero-frame portfolio-hero-frame-middle"><Image src="/portfolio/big-mos.webp" alt="" width={900} height={506} loading="lazy" /></div>
-            <div className="portfolio-hero-frame portfolio-hero-frame-front"><Image src="/portfolio/style-club.webp" alt="" width={900} height={506} priority /></div>
+          <div className={styles.heroCollage} role="group" aria-label="Featured projects">
+            <figure className={styles.heroTile}>
+              <Image src="/portfolio/reels/mealoney.webp" alt="" fill sizes="(max-width: 740px) 26vw, 16vw" loading="lazy" />
+              <figcaption>Mealoney</figcaption>
+            </figure>
+            <figure className={styles.heroTile}>
+              <Image src="/portfolio/reels/rouche.webp" alt="" fill sizes="(max-width: 740px) 36vw, 20vw" priority />
+              <figcaption>Rouché Café</figcaption>
+            </figure>
+            <figure className={styles.heroTile}>
+              <Image src="/portfolio/reels/barcode.webp" alt="" fill sizes="(max-width: 740px) 26vw, 16vw" loading="lazy" />
+              <figcaption>Barcode</figcaption>
+            </figure>
           </div>
         </div>
       </section>
