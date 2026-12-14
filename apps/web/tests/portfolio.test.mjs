@@ -95,12 +95,14 @@ test("Responsive 3D carousel supports reduced-motion and missing-media/loading f
 test("Featured portfolio includes nine real names and does not attribute Mealoney's website to the agency", async () => {
   const { clientWork } = await import("../components/portfolio/client-work-data.ts");
   assert.equal(clientWork.length, 9);
-  assert.equal(clientWork.filter(project => Boolean(project.video)).length, 8);
+  assert.equal(clientWork.filter(project => Boolean(project.video)).length, 9);
   const vriddhi = clientWork.find(project => project.id === "vriddhi-interior");
   assert.equal(vriddhi.website, "https://vriddhi-interior-design.vercel.app/");
-  assert.deepEqual(vriddhi.filters, ["Websites"]);
+  assert.deepEqual(vriddhi.filters, ["Video & Social", "Websites"]);
+  assert.equal(vriddhi.instagram, "https://www.instagram.com/vriddhi_interior/");
+  assert.equal(vriddhi.video.link, "https://www.instagram.com/p/DgAx-oITwuM/");
   assert.equal(vriddhi.poster, "/portfolio/vriddhi-interior.webp");
-  assert.equal(new Set(clientWork.map(project => project.id)).size, 8);
+  assert.equal(new Set(clientWork.map(project => project.id)).size, 9);
   assert.deepEqual(clientWork.find(project => project.id === "mealoney").services, ["Social media management"]);
   assert.deepEqual(clientWork.find(project => project.id === "mealoney").filters, ["Video & Social"]);
   assert.equal(clientWork.find(project => project.id === "rouche-cafe").website, "https://www.rouchecafe.com/");

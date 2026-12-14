@@ -95,9 +95,11 @@ export const clientWork: readonly ClientWork[] = [
   {
     id: "vriddhi-interior", name: "Vriddhi Interior Designer", industry: "Interior design · Prayagraj",
     summary: "A scroll-led website for the studio’s residential and commercial interiors, including Bakers Gallery.",
-    services: ["Website"], filters: ["Websites"],
+    services: ["Website"], filters: ["Video & Social", "Websites"],
     website: "https://vriddhi-interior-design.vercel.app/",
+    instagram: "https://www.instagram.com/vriddhi_interior/",
     poster: "/portfolio/vriddhi-interior.webp",
-    posterAlt: "Warm living room with circular ceiling lighting, from Vriddhi’s residence showcase"
+    posterAlt: "Warm living room with circular ceiling lighting, from Vriddhi’s residence showcase",
+    video: { title: "Vriddhi residential interiors preview", src: "/portfolio/reels/vriddhi.mp4", link: "https://www.instagram.com/p/DgAx-oITwuM/" }
   }
 ];
