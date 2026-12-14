@@ -21,51 +21,75 @@ export const clientWork: readonly ClientWork[] = [
     id: "style-club", name: "Style Club", industry: "Fashion retail · Prayagraj",
     summary: "Fashion creatives and a storefront that brings collections together in one place.",
     services: ["Social creative", "Website"], filters: ["Video & Social", "Websites"],
-    poster: "/portfolio/style-club.webp", website: "https://www.styleclub.fashion/",
-    instagram: "https://www.instagram.com/style_club_prayagraj/"
+    website: "https://www.styleclub.fashion/",
+    instagram: "https://www.instagram.com/style_club_prayagraj/",
+    poster: "/portfolio/reels/style.webp",
+    posterAlt: "Still from the Style Club fashion reel",
+    video: { title: "Style Club fashion reel", src: "/portfolio/reels/style.mp4", link: "https://www.instagram.com/style_club_prayagraj/reel/DgxvpmgispI/" }
   },
   {
     id: "mealoney", name: "Mealoney Perfumes", industry: "Fragrance",
     summary: "Social media management for a fragrance brand.",
     services: ["Social media management"], filters: ["Video & Social"],
-    poster: "https://mealoney.com/wp-content/themes/mealoney-v2/assets/img/bottles/velora-720.webp",
-    posterAlt: "Mealoney Velora perfume bottle", website: "https://mealoney.com/",
-    instagram: "https://www.instagram.com/the.mealoney/"
+    website: "https://mealoney.com/",
+    instagram: "https://www.instagram.com/the.mealoney/",
+    poster: "/portfolio/reels/mealoney.webp",
+    posterAlt: "Still from the Mealoney Perfumes fragrance reel",
+    video: { title: "Mealoney Perfumes fragrance reel", src: "/portfolio/reels/mealoney.mp4", link: "https://www.instagram.com/the.mealoney/reel/DgsS0Y-TNx1/" }
   },
   {
     id: "rouche-cafe", name: "Rouché Café", industry: "Café · Prayagraj",
     summary: "A café website and local search work to help people find the café and plan a visit.",
-    services: ["Website", "Local SEO"], filters: ["Websites", "SEO & GEO"],
-    poster: "https://www.rouchecafe.com/images/cafe/exterior.webp",
-    posterAlt: "Rouché Café exterior in Prayagraj", website: "https://www.rouchecafe.com/", instagram: "https://www.instagram.com/therouchecafe/"
+    services: ["Website", "Local SEO"], filters: ["Video & Social", "Websites", "SEO & GEO"],
+    website: "https://www.rouchecafe.com/", instagram: "https://www.instagram.com/therouchecafe/",
+    poster: "/portfolio/reels/rouche.webp",
+    posterAlt: "Still from the Rouché Café coffee-date reel",
+    video: { title: "Rouché Café coffee-date reel", src: "/portfolio/reels/rouche.mp4", link: "https://www.instagram.com/therouchecafe/reel/DgjpoxBAf-X/" }
   },
   {
     id: "la-vida", name: "La Vida", industry: "Rooftop restaurant · Prayagraj",
     summary: "Social creative built around the food and rooftop setting at CASA.",
     services: ["Social creative"], filters: ["Video & Social"],
-    instagram: "https://www.instagram.com/lavida_restro/"
+    instagram: "https://www.instagram.com/lavida_restro/",
+    poster: "/portfolio/reels/lavida.webp",
+    posterAlt: "Still from the La Vida event and rooftop reel",
+    video: { title: "La Vida event and rooftop reel", src: "/portfolio/reels/lavida.mp4", link: "https://www.instagram.com/lavida_restro/reel/DgwwyowOW_s/" }
   },
   {
     id: "barcode-varanasi", name: "Barcode Varanasi", industry: "Bar & restaurant · Varanasi",
     summary: "Venue-led social creative and a website with a clear path to table reservations.",
     services: ["Social creative", "Website"], filters: ["Video & Social", "Websites"],
-    poster: "/portfolio/bar-code.webp", website: "https://www.thebarcode.in/",
-    video: { title: "Barcode Varanasi venue preview", src: "https://www.thebarcode.in/assets/hero/finale-loop.mp4", link: "https://www.thebarcode.in/assets/hero/finale-loop.mp4" }
+    website: "https://www.thebarcode.in/",
+    instagram: "https://www.instagram.com/barcodevaranasi/",
+    poster: "/portfolio/reels/barcode.webp",
+    posterAlt: "Still from the Barcode Varanasi rooftop dining reel",
+    video: { title: "Barcode Varanasi rooftop dining reel", src: "/portfolio/reels/barcode.mp4", link: "https://www.instagram.com/barcodevaranasi/reel/Dgpf4avyyOV/" }
   },
   {
     id: "casa-hotel", name: "CASA Hotel", industry: "Hospitality · Prayagraj",
     summary: "A hotel website that puts the property and the path to booking up front.",
-    services: ["Website", "Visual storytelling"], filters: ["Websites"],
-    poster: "/portfolio/casa-de-grande.webp", website: "https://www.thecasahotel.in/"
+    services: ["Website", "Visual storytelling"], filters: ["Video & Social", "Websites"],
+    website: "https://www.thecasahotel.in/",
+    poster: "/portfolio/reels/casa.webp",
+    posterAlt: "Still from the CASA Hotel property tour reel",
+    video: { title: "CASA Hotel property tour reel", src: "/portfolio/reels/casa.mp4", link: "https://www.instagram.com/lavida_restro/reel/DgnxaRCOAP0/" }
   },
   {
     id: "fish-pond-aquarium", name: "Fish Pond Aquarium", industry: "Aquarium retail",
-    summary: "Client work for a local aquarium business.",
-    services: [], filters: []
+    summary: "A store walkthrough showcasing aquarium supplies, displays and fish care.",
+    services: ["Social creative"], filters: ["Video & Social"],
+    instagram: "https://www.instagram.com/fishpondaquarium/",
+    poster: "/portfolio/reels/fish.webp",
+    posterAlt: "Still from the Fish Pond Aquarium store reel",
+    video: { title: "Fish Pond Aquarium store reel", src: "/portfolio/reels/fish.mp4", link: "https://www.instagram.com/fishpondaquarium/reel/Dgxxi3MzpP8/" }
   },
   {
     id: "ab-hunger-station", name: "AB Hunger Station", industry: "Restaurant · Prayagraj",
-    summary: "Client work for a local restaurant.",
-    services: [], filters: []
+    summary: "A venue reel showcasing the restaurant and its celebration spaces.",
+    services: ["Social creative"], filters: ["Video & Social"],
+    instagram: "https://www.instagram.com/ab_hunger_station/",
+    poster: "/portfolio/reels/hunger.webp",
+    posterAlt: "Still from the AB Hunger Station venue reel",
+    video: { title: "AB Hunger Station venue reel", src: "/portfolio/reels/hunger.mp4", link: "https://www.instagram.com/ab_hunger_station/reel/Dg4nI1WNL3P/" }
   }
 ];

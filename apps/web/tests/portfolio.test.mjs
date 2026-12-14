@@ -99,7 +99,11 @@ test("Featured portfolio includes eight real names and does not attribute Mealon
   assert.deepEqual(clientWork.find(project => project.id === "mealoney").filters, ["Video & Social"]);
   assert.equal(clientWork.find(project => project.id === "rouche-cafe").website, "https://www.rouchecafe.com/");
   for (const project of clientWork) {
-    for (const url of [project.website, project.instagram, project.video?.src, project.video?.link].filter(Boolean)) {
+    assert.match(project.poster, /^\/portfolio\/reels\/[a-z]+[.]webp$/);
+    assert.match(project.video?.src, /^\/portfolio\/reels\/[a-z]+[.]mp4$/);
+    assert.ok(existsSync(new URL("public" + project.poster, root)));
+    assert.ok(existsSync(new URL("public" + project.video.src, root)));
+    for (const url of [project.website, project.instagram, project.video.link].filter(Boolean)) {
       assert.equal(new URL(url).protocol, "https:");
     }
   }

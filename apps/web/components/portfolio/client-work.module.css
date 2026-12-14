@@ -22,3 +22,12 @@
 .results div { border: 1px solid #614673; border-radius: .6rem; padding: .6rem; }
 .results strong, .results small { display: block; }
 @media (max-width: 660px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.reelMedia { aspect-ratio: auto; height: clamp(14rem, 31vw, 24rem); background: radial-gradient(ellipse at 50% 25%, #372449, #171020 62%, #100c17); }
+.reelMedia img { object-fit: contain; object-position: center; }
+.featured { grid-column: 1 / -1; }
+@media (min-width: 880px) {
+  .featured { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .featured .media { border: 0; border-right: 1px solid #3c314a; }
+  .featured .info { align-self: center; padding: clamp(1.6rem, 5vw, 4.5rem); }
+}
