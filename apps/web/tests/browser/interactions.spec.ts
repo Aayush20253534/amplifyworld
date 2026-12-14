@@ -21,7 +21,7 @@ test.describe("Module 16 keyboard, motion and functional regressions", () => {
   test("portfolio keyboard filters keep one client gallery and preserve website links", async ({ page }) => {
     await page.goto("/portfolio");
     const gallery = page.locator("#client-work");
-    await expect(gallery.getByRole("article")).toHaveCount(8);
+    await expect(gallery.getByRole("article")).toHaveCount(9);
     await expect(page.getByRole("region", { name: /Portfolio projects/ })).toHaveCount(0);
     const filter = gallery.getByRole("button", { name: "Websites", exact: true });
     await filter.focus();
@@ -31,6 +31,7 @@ test.describe("Module 16 keyboard, motion and functional regressions", () => {
     const styleClub = gallery.getByRole("article", { name: "Style Club" });
     await expect(styleClub.getByRole("link", { name: "Visit website" })).toHaveAttribute("href", "https://www.styleclub.fashion/");
     await expect(gallery.getByRole("article", { name: "Mealoney Perfumes" })).toHaveCount(0);
+    await expect(gallery.getByRole("article", { name: "Vriddhi Interior Designer" })).toBeVisible();
   });
 
   test("blog inline reader keeps same URL path, history Back/Forward, TOC and focus", async ({ page }) => {

@@ -91,5 +91,13 @@ export const clientWork: readonly ClientWork[] = [
     poster: "/portfolio/reels/hunger.webp",
     posterAlt: "Still from the AB Hunger Station venue reel",
     video: { title: "AB Hunger Station venue reel", src: "/portfolio/reels/hunger.mp4", link: "https://www.instagram.com/ab_hunger_station/reel/Dg4nI1WNL3P/" }
+  },
+  {
+    id: "vriddhi-interior", name: "Vriddhi Interior Designer", industry: "Interior design · Prayagraj",
+    summary: "A scroll-led website for the studio’s residential and commercial interiors, including Bakers Gallery.",
+    services: ["Website"], filters: ["Websites"],
+    website: "https://vriddhi-interior-design.vercel.app/",
+    poster: "/portfolio/vriddhi-interior.webp",
+    posterAlt: "Warm living room with circular ceiling lighting, from Vriddhi’s residence showcase"
   }
 ];

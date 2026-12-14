@@ -92,19 +92,26 @@ test("Responsive 3D carousel supports reduced-motion and missing-media/loading f
   assert.match(read("components/portfolio/portfolio-gallery.tsx"), /onError=\{\(\) => setFailed\(true\)\}/);
 });
 
-test("Featured portfolio includes eight real names and does not attribute Mealoney's website to the agency", async () => {
+test("Featured portfolio includes nine real names and does not attribute Mealoney's website to the agency", async () => {
   const { clientWork } = await import("../components/portfolio/client-work-data.ts");
-  assert.equal(clientWork.length, 8);
+  assert.equal(clientWork.length, 9);
+  assert.equal(clientWork.filter(project => Boolean(project.video)).length, 8);
+  const vriddhi = clientWork.find(project => project.id === "vriddhi-interior");
+  assert.equal(vriddhi.website, "https://vriddhi-interior-design.vercel.app/");
+  assert.deepEqual(vriddhi.filters, ["Websites"]);
+  assert.equal(vriddhi.poster, "/portfolio/vriddhi-interior.webp");
   assert.equal(new Set(clientWork.map(project => project.id)).size, 8);
   assert.deepEqual(clientWork.find(project => project.id === "mealoney").services, ["Social media management"]);
   assert.deepEqual(clientWork.find(project => project.id === "mealoney").filters, ["Video & Social"]);
   assert.equal(clientWork.find(project => project.id === "rouche-cafe").website, "https://www.rouchecafe.com/");
   for (const project of clientWork) {
-    assert.match(project.poster, /^\/portfolio\/reels\/[a-z]+[.]webp$/);
-    assert.match(project.video?.src, /^\/portfolio\/reels\/[a-z]+[.]mp4$/);
+    assert.match(project.poster, /^\/portfolio\/(?:reels\/)?[a-z-]+[.]webp$/);
     assert.ok(existsSync(new URL("public" + project.poster, root)));
-    assert.ok(existsSync(new URL("public" + project.video.src, root)));
-    for (const url of [project.website, project.instagram, project.video.link].filter(Boolean)) {
+    if (project.video) {
+      assert.match(project.video.src, /^\/portfolio\/reels\/[a-z]+[.]mp4$/);
+      assert.ok(existsSync(new URL("public" + project.video.src, root)));
+    }
+    for (const url of [project.website, project.instagram, project.video?.link].filter(Boolean)) {
       assert.equal(new URL(url).protocol, "https:");
     }
   }
