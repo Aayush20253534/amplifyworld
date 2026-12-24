@@ -60,9 +60,9 @@
 .aw-platforms.aw-platform-logos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(10px,2vw,26px);align-items:center;min-height:60px}
 .aw-platform-logos>a{min-width:0;min-height:60px;color:#d9d2df;transition:color .18s,border-color .18s}
 .aw-platform-logos>a:hover{color:#fff;background:transparent}
-.aw-platform-logos>a.aw-platform-google{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:9px;padding:4px 0 4px 9px;border:0;border-left:10px solid #71677c;border-radius:0}
+.aw-platform-logos>a.aw-platform-google{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:9px;padding:4px 0 4px 9px;border:0;border-left:10px solid #4285f4;border-radius:0}
 .aw-platform-google>span{display:flex;flex-direction:column;align-items:flex-start;gap:0}
-.aw-platform-google img,.aw-platform-meta img{filter:invert(88%);flex:none;opacity:.9}
+.aw-platform-google img,.aw-platform-meta img{filter:none;flex:none;opacity:1}
 .aw-platform-google-name{font-size:clamp(13px,1.15vw,17px);line-height:1.2;font-weight:500}
 .aw-platform-google strong{font-size:clamp(23px,2.05vw,32px);line-height:1.05;font-weight:600;letter-spacing:-.04em;color:inherit!important}
 .aw-platform-logos>a.aw-platform-meta{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:8px 6px;border:1px solid #51435c;border-radius:0;background:transparent}
