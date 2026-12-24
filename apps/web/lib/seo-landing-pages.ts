@@ -1,4 +1,4 @@
-export type SeoLanding={path:string;title:string;h1:string;description:string;intro:string;sections:string[][];faqs:string[][];links:string[][];cta:string};
+export type SeoLanding={path:string;title:string;h1:string;description:string;intro:string;sections:[string,string][];faqs:[string,string][];links:[string,string][];cta:string};
 export const seoLandings:SeoLanding[]=[
   {
     "path": "/industries/startups",

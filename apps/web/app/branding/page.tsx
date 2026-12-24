@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   ...(canonical ? { alternates: { canonical }, openGraph: socialPreview(title + " | AmplifyWorld", description, canonical) } : {})
 };
 
-const topics = [
+const topics: [string, string][] = [
   ["Positioning", "strategy-positioning"], ["Naming", "brand-identity"], ["Logo & Identity", "brand-identity"], ["Brand Guidelines", "brand-identity"], ["Rebranding", "rebranding"], ["Packaging", "brand-communication"], ["Trademark / IPR", "brand-conformance"], ["Corporate Comms", "corporate-communications"], ["Public Relations", "public-relations"], ["Content", "content-development"], ["Photo & Video", "photo-video"], ["Space Branding", "brand-experience"]
 ];
 const deliverables = [
@@ -29,7 +29,7 @@ const deliverables = [
   "Editable files and templates as agreed in the project scope",
   "A rollout plan for the relevant physical and digital touchpoints"
 ];
-const stages = [
+const stages: [string, string, string, string][] = [
   ["01", "Immersion & audit", "Review the existing brand, category, competitors and business ambitions.", "Weeks 1–2"],
   ["02", "Strategy & positioning", "Agree the audience, promise, differentiation and core narrative.", "Weeks 3–4"],
   ["03", "Identity & system", "Explore creative routes and develop the selected visual and verbal direction.", "Weeks 5–8"],
@@ -41,7 +41,7 @@ const problems = [
   { label: "Ready for change", title: "Outgrown your current brand?", text: "Identify what should stay, what needs to evolve and how to introduce the changes.", ids: ["rebranding", "brand-communication", "brand-experience"] },
   { label: "Need visibility", title: "Not enough people know your story?", text: "Develop consistent messages, useful content and distinctive original creative.", ids: ["corporate-communications", "content-development", "photo-video"] }
 ];
-const questions = [
+const questions: [string, string][] = [
   ["Can we engage you for just one service?", "Yes. We can discuss an individual assignment or a combined branding programme and agree the relevant deliverables before work begins."],
   ["How long does a full brand build take?", "The schedule depends on the number of assets, stakeholders and review rounds. The roadmap above is illustrative; a project-specific timeline is agreed in the proposal."],
   ["Who owns the work?", "Ownership, source-file handover and any third-party licences are set out in the agreed contract. We discuss these details before the project starts."],

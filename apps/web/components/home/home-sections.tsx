@@ -49,16 +49,46 @@ export function HomeSections() {
         </section>
       </SectionReveal>
 
-      <section className="home-section" aria-labelledby="audiences-heading">
-        <div className="home-section-header"><div><p className="eyebrow">Who we help</p><h2 id="audiences-heading">Digital growth for <span className="gradient-text">your business model.</span></h2></div><p className="home-section-intro">Choose a strategy based on how your customers discover, evaluate and buy.</p></div>
-        <div className="home-service-grid">{[
-          ["Startups","Validate your offer, build a launch website and plan customer acquisition.","/industries/startups"],
-          ["Ecommerce brands","Connect product discovery, paid campaigns and storefront conversion.","/industries/ecommerce"],
-          ["B2B companies","Reach decision-makers and track qualified leads through the sales pipeline.","/industries/b2b"],
-          ["Growing businesses","Improve local discovery, customer enquiries and sales follow-up.","/industries/businesses"]
-        ].map(([title,body,href])=><article className="home-service-card seo-audience-card" key={href}><div className="home-service-card-copy"><h3><Link href={href}>{title}</Link></h3><p>{body}</p><Link href={href} className="seo-inline-links">Explore solutions →</Link></div></article>)}</div>
-        <p className="home-section-intro seo-inline-links"><Link href="/services">Digital marketing services</Link> · <Link href="/branding">Branding solutions</Link> · <Link href="/services/app-development">Mobile app development</Link> · <Link href="/pricing">Pricing and packages</Link></p>
-        <p className="home-section-intro seo-inline-links">Service coverage: <Link href="/locations/delhi-ncr">Delhi, Noida, Greater Noida and Gurugram</Link>, <Link href="/prayagraj">Prayagraj (Allahabad)</Link> and businesses across India.</p>
+      <section className="home-section home-audiences" aria-labelledby="audiences-heading">
+        <div className="home-section-header">
+          <div>
+            <p className="eyebrow">Who we help</p>
+            <h2 id="audiences-heading">Digital growth for <span className="gradient-text">your business model.</span></h2>
+          </div>
+          <p className="home-section-intro">Choose a strategy based on how your customers discover, evaluate and buy.</p>
+        </div>
+        <div className="audience-grid">
+          {[
+            { title: "Startups", body: "Validate your offer, build a launch website and plan customer acquisition.", href: "/industries/startups", icon: "innovation" },
+            { title: "Ecommerce brands", body: "Connect product discovery, paid campaigns and storefront conversion.", href: "/industries/ecommerce", icon: "website" },
+            { title: "B2B companies", body: "Reach decision-makers and track qualified leads through the sales pipeline.", href: "/industries/b2b", icon: "partnership" },
+            { title: "Growing businesses", body: "Improve local discovery, customer enquiries and sales follow-up.", href: "/industries/businesses", icon: "growth" }
+          ].map(({ title, body, href, icon }) => (
+            <article className="audience-card" key={href}>
+              <div className="home-icon-box audience-icon"><Icon name={icon} /></div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+              <Link href={href} className="audience-action" aria-label={"Explore solutions for " + title}>
+                Explore solutions <span aria-hidden="true">↗</span>
+              </Link>
+            </article>
+          ))}
+        </div>
+        <div className="audience-resources">
+          <nav aria-label="Explore more growth services">
+            <span className="audience-resources-label">Explore our services</span>
+            <div className="audience-resource-links">
+              <Link href="/services">Digital marketing</Link>
+              <Link href="/branding">Branding solutions</Link>
+              <Link href="/services/app-development">Mobile app development</Link>
+              <Link href="/pricing">Pricing and packages</Link>
+            </div>
+          </nav>
+          <div className="audience-coverage">
+            <span className="audience-resources-label">Service coverage</span>
+            <p><Link href="/locations/delhi-ncr">Delhi, Noida, Greater Noida and Gurugram</Link>, <Link href="/prayagraj">Prayagraj (Allahabad)</Link> and businesses across India.</p>
+          </div>
+        </div>
       </section>
       <SectionReveal>
         <section className="home-section home-partner" id="why-us" aria-labelledby="partner-title">
