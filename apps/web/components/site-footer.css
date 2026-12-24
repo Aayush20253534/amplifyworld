@@ -55,3 +55,21 @@
 @media(max-width:1099px){.aw-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.aw-footer-proof-inner{padding-block:24px}.aw-proof-item{padding-inline:15px}.aw-proof-detail{gap:9px}.aw-proof-symbol{flex-basis:40px;height:40px}.aw-proof-detail strong{font-size:14px}.aw-platforms{gap:8px;flex-wrap:wrap}.aw-platforms a{font-size:13px;padding:8px}}
 @media(max-width:639px){.aw-footer-proof-inner{grid-template-columns:1fr;padding-block:0}.aw-proof-item,.aw-proof-item:first-child,.aw-proof-item:last-child{padding:20px 0}.aw-proof-item+.aw-proof-item{border-left:0;border-top:1px solid var(--aw-footer-line)}.aw-proof-label{margin-bottom:9px;font-size:13px}.aw-proof-detail{min-height:44px;gap:12px}.aw-platforms{min-height:40px}.aw-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px;padding-block:32px}.aw-footer-brand,.aw-footer-contact{grid-column:1/-1}.aw-footer-column{gap:12px}.aw-footer-column h2{font-size:16px}.aw-footer-column a,.aw-footer-column address{font-size:14px}.aw-footer-bottom{padding-block:19px;gap:17px}.aw-footer-legal{gap:13px 18px}.aw-footer-legal a,.aw-footer-legal button,.aw-footer-legal>span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.aw-footer-social a{transition:none}}
+
+/* Logo-led two-across layout, matching the reference proportions on the dark footer. */
+.aw-platforms.aw-platform-logos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(10px,2vw,26px);align-items:center;min-height:60px}
+.aw-platform-logos>a{min-width:0;min-height:60px;color:#d9d2df;transition:color .18s,border-color .18s}
+.aw-platform-logos>a:hover{color:#fff;background:transparent}
+.aw-platform-logos>a.aw-platform-google{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:9px;padding:4px 0 4px 9px;border:0;border-left:10px solid #71677c;border-radius:0}
+.aw-platform-google>span{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.aw-platform-google img,.aw-platform-meta img{filter:invert(88%);flex:none;opacity:.9}
+.aw-platform-google-name{font-size:clamp(13px,1.15vw,17px);line-height:1.2;font-weight:500}
+.aw-platform-google strong{font-size:clamp(23px,2.05vw,32px);line-height:1.05;font-weight:600;letter-spacing:-.04em;color:inherit!important}
+.aw-platform-logos>a.aw-platform-meta{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:8px 6px;border:1px solid #51435c;border-radius:0;background:transparent}
+.aw-platform-meta-brand{display:flex;align-items:center;justify-content:center;gap:4px}
+.aw-platform-meta-brand strong{font-size:clamp(18px,1.6vw,24px);font-weight:650;letter-spacing:-.04em;color:inherit!important}
+.aw-platform-meta-caption{font-size:10px;font-weight:500;line-height:1.2}
+.aw-platform-logos>a.aw-platform-badge{display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent}
+.aw-platform-badge img{width:100%;height:auto;max-height:60px;object-fit:contain}
+@media(max-width:1099px) and (min-width:640px){.aw-platform-logos>a.aw-platform-google{border-left-width:5px;padding-left:5px;gap:5px}.aw-platform-google img{width:22px;height:22px}.aw-platform-meta img{width:21px;height:21px}.aw-platform-meta-brand strong{font-size:16px}.aw-platforms.aw-platform-logos{gap:8px}}
+@media(max-width:639px){.aw-platforms.aw-platform-logos{max-width:310px;gap:24px}.aw-platform-google-name{font-size:17px}.aw-platform-google strong{font-size:30px}.aw-platform-meta-brand strong{font-size:22px}}

@@ -44,6 +44,15 @@ export function SiteFooter() {
   const email = process.env.NEXT_PUBLIC_BUSINESS_EMAIL?.trim();
   const publicPhone = phone && /^\+[1-9]\d{7,14}$/.test(phone) ? phone : null;
   const publicEmail = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+  // Only show formal partner credentials after the owner supplies the official
+  // badges and current public partner profiles. Never derive partner status
+  // from using the advertising products.
+  const googlePartnerProfile = approvedUrl(process.env.NEXT_PUBLIC_GOOGLE_PARTNER_PROFILE);
+  const metaPartnerProfile = approvedUrl(process.env.NEXT_PUBLIC_META_PARTNER_PROFILE);
+  const googlePartnerBadge = process.env.NEXT_PUBLIC_GOOGLE_PARTNER_BADGE;
+  const metaPartnerBadge = process.env.NEXT_PUBLIC_META_PARTNER_BADGE;
+  const isLocalBadge = (value: string | undefined) => !!value && /^\/design\/partners\/[a-zA-Z0-9._-]+\.(?:svg|png|webp)$/.test(value);
+  const recognisedPartners = Boolean(googlePartnerProfile && metaPartnerProfile && isLocalBadge(googlePartnerBadge) && isLocalBadge(metaPartnerBadge));
   const privacy = approvedUrl(process.env.NEXT_PUBLIC_PRIVACY_POLICY_URL);
   const terms = approvedUrl(process.env.NEXT_PUBLIC_TERMS_URL);
   const socials = [
@@ -64,8 +73,22 @@ export function SiteFooter() {
             </div>
           </div>
           <div className="aw-proof-item">
-            <p className="aw-proof-label">Advertising Platforms</p>
-            <div className="aw-platforms"><Link href="/services#performance">Google <strong>Ads</strong></Link><Link href="/services#performance">Meta <strong>Ads</strong></Link></div>
+            <p className="aw-proof-label">{recognisedPartners ? "Recognised Partner" : "Platforms We Work With"}</p>
+            <div className="aw-platforms aw-platform-logos">
+              {recognisedPartners && googlePartnerProfile && metaPartnerProfile && googlePartnerBadge && metaPartnerBadge ? <>
+                <a className="aw-platform-badge" href={googlePartnerProfile} target="_blank" rel="noopener noreferrer"><Image src={googlePartnerBadge} alt="Google Partner" width={140} height={60} unoptimized /></a>
+                <a className="aw-platform-badge" href={metaPartnerProfile} target="_blank" rel="noopener noreferrer"><Image src={metaPartnerBadge} alt="Meta Business Partner" width={118} height={60} unoptimized /></a>
+              </> : <>
+                <Link className="aw-platform-google" href="/services#performance" aria-label="Google Ads services">
+                  <Image src="/design/brand/platform-googleads.svg" alt="" width={32} height={32} />
+                  <span><span className="aw-platform-google-name">Google</span><strong>Ads</strong></span>
+                </Link>
+                <Link className="aw-platform-meta" href="/services#performance" aria-label="Meta Ads services">
+                  <span className="aw-platform-meta-brand"><Image src="/design/brand/platform-meta.svg" alt="" width={27} height={27} /><strong>Meta</strong></span>
+                  <span className="aw-platform-meta-caption">Ads</span>
+                </Link>
+              </>}
+            </div>
           </div>
           <div className="aw-proof-item">
             <p className="aw-proof-label">Featured Client Work</p>

@@ -31,3 +31,14 @@ for (const width of [320, 390, 768, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
   });
 }
+
+test("footer displays real platform marks in two separate links without asserting unverified partner status", async ({ page }) => {
+  await page.goto("/");
+  const platforms = page.locator(".aw-platform-logos");
+  await expect(platforms.getByRole("link", { name: "Google Ads services" })).toBeVisible();
+  await expect(platforms.getByRole("link", { name: "Meta Ads services" })).toBeVisible();
+  await expect(platforms.locator("img")).toHaveCount(2);
+  for (const image of await platforms.locator("img").all()) {
+    await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
+  }
+});
