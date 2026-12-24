@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { FloatingChat } from "@/components/floating-chat";
 import { PageTransition } from "@/components/page-transition";
 import { siteOrigin } from "@/lib/site";
 import { SiteAnalytics } from "@/components/site-analytics";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <SiteHeader />
         <PageTransition>{children}</PageTransition>
         <SiteFooter />
+        <FloatingChat />
         {origin && measurementId && /^G-[A-Z0-9]+$/.test(measurementId) && <SiteAnalytics measurementId={measurementId} />}
       </body>
     </html>
