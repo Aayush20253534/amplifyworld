@@ -1581,3 +1581,67 @@ body:has(.blog-page) .footer-invitation{display:none}
 /* Retry-01: frontend deployment trigger. */
 
 /* Retry-02: frontend deployment trigger after favicon update. */
+
+
+/* Digital & Performance mega navigation — shared across all public routes. */
+.nav-solutions-panel[hidden]{display:none!important}
+.nav-solutions-trigger{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 0;border:0;background:none;color:var(--text);font:inherit;font-weight:inherit;text-align:left;white-space:nowrap}
+.nav-solutions-trigger:hover,.nav-solutions-trigger[aria-expanded="true"],.nav-solutions-trigger[aria-current="page"]{color:#ed80ff}
+.nav-solutions-trigger svg{flex:none;transition:transform .18s ease}
+.nav-solutions-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+.nav-solutions-panel{color:var(--text);white-space:normal;background:radial-gradient(ellipse at 95% 15%,#27103966,transparent 55%),#0b0814;border-bottom:1px solid #57316f;box-shadow:0 24px 60px #0009}
+.nav-solutions-inner{max-width:1600px;margin-inline:auto;padding:27px clamp(26px,3.2vw,52px) 19px}
+.nav-solutions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:clamp(16px,2.7vw,44px);align-items:start}
+.nav-solutions-column{min-width:0}
+.nav-solutions-column h2{font-size:11px;line-height:1.45;letter-spacing:.15em;text-transform:uppercase;color:#c3a3d9;font-weight:800;margin:0 0 15px;padding-bottom:12px;border-bottom:1px solid #4b345e}
+.nav-solutions-column ul{list-style:none;margin:0;padding:0}
+.nav-solutions-column li{margin:0 0 3px}
+.nav-links .nav-solution-link{display:block;padding:9px 11px;border-radius:7px;min-height:46px;transition:background .18s ease,color .18s ease}
+.nav-links .nav-solution-link:hover,.nav-links .nav-solution-link:focus-visible{background:#311844;color:#efafff}
+.nav-solution-title{display:block;font-size:clamp(14px,1.18vw,18px);font-weight:650;line-height:1.4;color:inherit}
+.nav-solution-description{display:block;color:#c1b4cd;font-size:clamp(11px,.94vw,14px);font-weight:400;line-height:1.5;margin-top:3px}
+.nav-solutions-featured{display:grid;gap:13px;min-width:0}
+.nav-links .nav-solutions-feature{display:flex;position:relative;isolation:isolate;align-items:center;overflow:hidden;min-height:clamp(115px,9.3vw,150px);padding:16px;border-radius:15px;border:1px solid #4e315e;background:#251438;color:#fff}
+.nav-solutions-feature img{object-fit:cover;object-position:center;z-index:-2;transition:transform .3s ease}
+.nav-solutions-feature::before{position:absolute;content:"";inset:0;background:linear-gradient(90deg,#10091ee8,#10091e55 75%),linear-gradient(0deg,#0b071bb0,transparent 70%);z-index:-1}
+.nav-solutions-feature:hover img{transform:scale(1.04)}
+.nav-feature-copy{display:flex;flex-direction:column;gap:4px}
+.nav-feature-kicker{color:#edb7ff;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.nav-feature-copy strong{font-size:clamp(17px,1.4vw,23px);line-height:1.25;letter-spacing:-.025em;font-weight:800}
+.nav-solutions-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:clamp(28px,3.4vw,54px);padding-top:22px;border-top:1px solid #493253}
+.nav-links .nav-solutions-all{display:inline-flex;align-items:center;gap:13px;padding:10px 0;color:#f5edfa;font-size:14px;font-weight:750}
+.nav-solutions-all span{color:#e7a8ff;font-size:18px}
+.nav-solutions-cta{display:flex;align-items:center;gap:16px;padding:7px 8px 7px 20px;border:1px solid #694079;border-radius:999px;background:linear-gradient(110deg,#3d184e,#120a1d 65%);max-width:100%}
+.nav-solutions-pitch{display:flex;align-items:center;gap:5px;font-size:clamp(11px,1.05vw,15px);font-weight:700;line-height:1.45}
+.nav-solutions-pitch strong{color:#edb7ff}
+.nav-solutions-dot{width:8px;height:8px;flex:none;border-radius:50%;margin-right:5px;background:#e5a3ff;box-shadow:0 0 14px #d94efb}
+.nav-links .nav-solutions-contact{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;border:1px solid #d46df9;border-radius:999px;padding:11px 19px;background:var(--button);color:#fff;font-size:13px;font-weight:800;white-space:nowrap;min-height:43px}
+.nav-links .nav-solutions-contact:hover{color:#fff;background:#8d20c9}
+@media(min-width:1100px){
+  .site-header .nav-shell{position:static}
+  .nav-solutions{display:flex;align-items:center;min-height:88px}
+  .nav-solutions-panel{position:absolute;inset-inline:0;top:100%;max-height:calc(100dvh - 88px);overflow-y:auto;overscroll-behavior:contain;animation:nav-solutions-arrive .16s ease-out}
+  .nav-solutions-trigger[aria-current="page"]{text-decoration:underline;text-underline-offset:9px;text-decoration-color:#c139f9;text-decoration-thickness:2px}
+}
+@keyframes nav-solutions-arrive{from{opacity:0}to{opacity:1}}
+@media(max-width:1099px){
+  .nav-solutions-trigger{width:100%;min-height:44px;padding:11px 12px;border-radius:8px;white-space:normal}
+  .nav-solutions-trigger[aria-current="page"]{background:#291138}
+  .nav-solutions-panel{position:static;margin:4px 0 10px;border:1px solid #57316f;border-radius:12px;box-shadow:none}
+  .nav-solutions-inner{padding:18px 14px}
+  .nav-solutions-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+  .nav-solutions-column h2{margin-bottom:6px}
+  .nav-links .nav-solution-link{padding:9px 7px}
+  .nav-solutions-bottom{flex-direction:column;align-items:stretch;margin-top:20px;padding-top:14px;gap:10px}
+  .nav-solutions-cta{justify-content:space-between}
+}
+@media(max-width:639px){
+  .nav-solutions-grid{grid-template-columns:1fr;gap:19px}
+  .nav-solutions-featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .nav-links .nav-solutions-feature{min-height:110px;padding:11px}
+  .nav-feature-copy strong{font-size:16px}
+  .nav-solutions-cta{border-radius:15px;flex-direction:column;align-items:stretch;padding:12px;gap:10px}
+  .nav-solutions-pitch{justify-content:center;flex-wrap:wrap}
+  .nav-links .nav-solutions-all{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.nav-solutions-panel,.nav-solutions-trigger svg,.nav-solutions-feature img{animation:none;transition:none}.nav-solutions-feature:hover img{transform:none}}
