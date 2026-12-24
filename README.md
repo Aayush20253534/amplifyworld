@@ -2,7 +2,7 @@
 
 **We Amplify Your Business Growth.**
 
-AmplifyWorld helps startups, ecommerce brands and established businesses grow through digital marketing, performance marketing, SEO, social media, branding, website and app development, and AI automation. This is the source repository for the [official AmplifyWorld website](https://www.amplifyworld.in/).
+Based in Delhi NCR, India, AmplifyWorld helps startups, ecommerce brands and established businesses grow through digital marketing, performance marketing, SEO, social media, branding, website and app development, and AI automation. This is the source repository for the [official AmplifyWorld website](https://www.amplifyworld.in/).
 
 For business enquiries, visit the official website. This repository contains implementation and historical engineering documentation.
 

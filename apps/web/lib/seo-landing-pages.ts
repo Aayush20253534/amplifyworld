@@ -275,7 +275,7 @@ export const seoLandings:SeoLanding[]=[
     "title": "Digital Marketing Agency Serving Delhi NCR",
     "h1": "Digital Marketing Agency Serving Delhi NCR",
     "description": "Explore SEO, paid advertising, branding, websites and automation for Delhi, Noida, Greater Noida and Gurugram businesses. Discuss your growth plan.",
-    "intro": "AmplifyWorld is based in Prayagraj and offers project-based and remote digital marketing services for Delhi NCR businesses. Delhi, Noida, Greater Noida and Gurugram are expansion markets, not a claim of physical offices or existing local clients.",
+    "intro": "AmplifyWorld is a digital marketing and technology agency based in Delhi NCR, serving startups, ecommerce brands and established businesses across Delhi, Noida, Greater Noida, Gurugram and India. We offer project-based and ongoing digital marketing engagements tailored to each business.",
     "sections": [
       [
         "Delhi: established brands and services",
@@ -300,8 +300,8 @@ export const seoLandings:SeoLanding[]=[
     ],
     "faqs": [
       [
-        "Do you have a Delhi NCR office?",
-        "Our published base is Prayagraj. Delhi NCR is a service and expansion region."
+        "Where is AmplifyWorld based?",
+        "AmplifyWorld is based in Delhi NCR. Contact our team to arrange a meeting and confirm the appropriate location."
       ],
       [
         "Can you arrange on-site shoots?",

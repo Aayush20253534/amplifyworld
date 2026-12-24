@@ -7,7 +7,7 @@ import { HomeHero } from "@/components/home/home-hero";
 import { HomeSections } from "@/components/home/home-sections";
 
 const title = "Digital Marketing Agency for Growth | AmplifyWorld";
-const description = "AmplifyWorld helps startups, ecommerce brands and businesses grow through SEO, social media, performance marketing, websites and app development.";
+const description = "Delhi NCR-based AmplifyWorld helps startups and businesses grow through SEO, performance marketing, social media, website and app development.";
 const url = absolutePublicUrl("/");
 export const metadata: Metadata = {
   title: { absolute: title }, description,
@@ -21,7 +21,7 @@ const webGraph: Record<string, unknown> | null = url ? {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "Organization", "@id": url + "#organization",
-      name: "AmplifyWorld", url, description, areaServed: serviceArea,
+      name: "AmplifyWorld", url, description, location: { "@type": "Place", name: "Delhi NCR, India" }, areaServed: serviceArea,
       sameAs: ["https://www.instagram.com/amplifyworld.official"],
       contactPoint: { "@type": "ContactPoint", contactType: "sales",
         url: getOfficialWhatsAppHref(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER)?.split("?")[0] },

@@ -11,7 +11,7 @@ import { WhatsAppCta } from "@/components/whatsapp-cta";
 import { clientWork } from "@/components/portfolio/client-work-data";
 import { portfolioProjects } from "@/components/portfolio/portfolio-data";
 
-const pageDescription = "Meet AmplifyWorld, an integrated marketing and technology agency based in Prayagraj, serving startups, ecommerce brands and growing businesses across India.";
+const pageDescription = "Meet AmplifyWorld, an integrated marketing and technology agency based in Delhi NCR, serving startups, ecommerce brands and growing businesses across India.";
 const canonical = absolutePublicUrl("/about");
 export const metadata: Metadata = {
   title: { absolute: "About AmplifyWorld | Growth & Technology Partner" }, description: pageDescription,

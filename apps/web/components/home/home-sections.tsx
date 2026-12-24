@@ -58,7 +58,7 @@ export function HomeSections() {
           ["Growing businesses","Improve local discovery, customer enquiries and sales follow-up.","/industries/businesses"]
         ].map(([title,body,href])=><article className="home-service-card seo-audience-card" key={href}><div className="home-service-card-copy"><h3><Link href={href}>{title}</Link></h3><p>{body}</p><Link href={href} className="seo-inline-links">Explore solutions →</Link></div></article>)}</div>
         <p className="home-section-intro seo-inline-links"><Link href="/services">Digital marketing services</Link> · <Link href="/branding">Branding solutions</Link> · <Link href="/services/app-development">Mobile app development</Link> · <Link href="/pricing">Pricing and packages</Link></p>
-        <p className="home-section-intro seo-inline-links">Service coverage: <Link href="/prayagraj">Prayagraj (Allahabad)</Link> and <Link href="/locations/delhi-ncr">Delhi, Noida, Greater Noida and Gurugram</Link>.</p>
+        <p className="home-section-intro seo-inline-links">Service coverage: <Link href="/locations/delhi-ncr">Delhi, Noida, Greater Noida and Gurugram</Link>, <Link href="/prayagraj">Prayagraj (Allahabad)</Link> and businesses across India.</p>
       </section>
       <SectionReveal>
         <section className="home-section home-partner" id="why-us" aria-labelledby="partner-title">

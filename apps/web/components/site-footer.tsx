@@ -128,7 +128,7 @@ export function SiteFooter() {
             {publicPhone && <a href={"tel:" + publicPhone}>{publicPhone}</a>}
             {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-contact-intent="general">{whatsappLabel} <span className="aw-contact-note">(WhatsApp)</span></a>}
             {publicEmail && <a href={"mailto:" + publicEmail}>{publicEmail}</a>}
-            <address>Prayagraj (Allahabad),<br />Uttar Pradesh, India</address>
+            <address>Delhi NCR, India</address>
             <Link href="/contact#consultation">Book a Consultation <span aria-hidden="true">→</span></Link>
           </div>
         </div>
