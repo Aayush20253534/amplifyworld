@@ -85,7 +85,7 @@ export function HomeSections() {
             </div>
             <div className="home-section-aside">
               <p>These are visual concepts, not client projects or performance claims.</p>
-              <Link href="/clients" className="home-outline-action">
+              <Link href="/work" className="home-outline-action">
                 Explore Our Work <span aria-hidden="true">↗</span>
               </Link>
             </div>
@@ -109,7 +109,7 @@ export function HomeSections() {
                   <p className="home-work-description">{project.description}</p>
                   <div className="home-work-bottom">
                     <span className="home-category-badge">{project.category}</span>
-                    <Link href="/clients" className="home-work-link" aria-label={`View client work for ${project.title}`}>View client work <span aria-hidden="true">↗</span></Link>
+                    <Link href="/work" className="home-work-link" aria-label={`View client work for ${project.title}`}>View client work <span aria-hidden="true">↗</span></Link>
                   </div>
                 </div>
               </article>

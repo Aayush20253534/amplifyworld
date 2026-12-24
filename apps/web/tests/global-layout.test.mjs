@@ -6,7 +6,7 @@ const text = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 
 test("shared header contains all five routes, active state and mobile disclosure semantics", () => {
   const header = text("components/site-header.tsx");
-  for (const path of ["/", "/about", "/services", "/clients", "/contact"]) {
+  for (const path of ["/work", "/about", "/services", "/clients", "/contact"]) {
     assert.ok(header.includes(`href: "${path}"`));
   }
   for (const label of ["aria-expanded", "aria-controls", 'event.key === "Escape"', "aria-current"]) {

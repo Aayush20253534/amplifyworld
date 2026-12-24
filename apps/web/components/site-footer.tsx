@@ -67,6 +67,7 @@ export function SiteFooter() {
                 <Link href="/services">Services</Link>
                 <Link href="/prayagraj">Prayagraj agency</Link>
                 <Link href="/clients">Clients</Link>
+                <Link href="/work">Work</Link>
               </div>
               <div>
                 <Link href="/#process">Process</Link>
