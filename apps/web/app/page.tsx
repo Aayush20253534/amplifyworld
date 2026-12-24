@@ -6,8 +6,8 @@ import { getOfficialWhatsAppHref } from "@/components/whatsapp-cta";
 import { HomeHero } from "@/components/home/home-hero";
 import { HomeSections } from "@/components/home/home-sections";
 
-const title = "AmplifyWorld | Marketing, Websites & Business Automation";
-const description = "Meet AmplifyWorld, the Prayagraj team behind local search, paid campaigns, social content, websites and CRM workflows for business owners.";
+const title = "Digital Marketing Agency for Growth | AmplifyWorld";
+const description = "AmplifyWorld helps startups, ecommerce brands and businesses grow through SEO, social media, performance marketing, websites and app development.";
 const url = absolutePublicUrl("/");
 export const metadata: Metadata = {
   title: { absolute: title }, description,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const webGraph: Record<string, unknown> | null = url ? {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": ["Organization", "LocalBusiness"], "@id": url + "#organization",
+    { "@type": "Organization", "@id": url + "#organization",
       name: "AmplifyWorld", url, description, areaServed: serviceArea,
       sameAs: ["https://www.instagram.com/amplifyworld.official"],
       contactPoint: { "@type": "ContactPoint", contactType: "sales",

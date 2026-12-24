@@ -10,8 +10,8 @@ import { socialPreview } from "@/lib/search";
 import "../services/services.css";
 import "./branding.css";
 
-const title = "Branding Solutions";
-const description = "Explore ten branding, design and communication solutions at AmplifyWorld, from positioning to original content production.";
+const title = "Branding Agency & Brand Strategy Services";
+const description = "Explore AmplifyWorld’s branding agency services, from brand strategy and visual identity to communication, rebranding and original content production.";
 const canonical = absolutePublicUrl("/branding");
 export const metadata: Metadata = {
   title, description,
@@ -58,7 +58,7 @@ export default function BrandingPage() {
       <div className="content-shell branding-hero">
         <p className="eyebrow"><span className="services-dot" /> The Brand Practice</p>
         <h1 id="branding-title">Branding <span className="gradient-text">Solutions</span></h1>
-        <p className="services-hero-description">Ten connected capabilities for defining your brand, shaping its identity and communicating it consistently. Choose a focused project or bring the disciplines together in one plan.</p>
+        <p className="services-hero-description">Our branding services cover brand strategy, positioning, identity design and communication through ten connected capabilities. Choose a focused project or bring the disciplines together in one plan.</p>
         <div className="services-actions">
           <Link href="/contact#consultation" className="services-button services-button-primary">Book a 30 min discovery call <span aria-hidden="true">→</span></Link>
           <Link href="/work#branding" className="services-button services-button-outline">See branding work</Link>

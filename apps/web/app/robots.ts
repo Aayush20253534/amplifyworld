@@ -12,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Public sample pages have noindex metadata. Crawlers need to see it.
+      // Public marketing pages are discoverable; exclude private and API paths.
       disallow: ["/admin", "/api"]
     },
     sitemap: absolutePublicUrl("/sitemap.xml") ?? undefined,

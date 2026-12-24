@@ -4,10 +4,10 @@ import { writeFile } from "node:fs/promises";
 
 const viewports = [320, 375, 390, 768, 1024, 1440] as const;
 const routes = [
-  { slug: "home", url: "/", heading: "We Amplify" },
+  { slug: "home", url: "/", heading: "Digital Marketing Agency" },
   { slug: "about", url: "/about", heading: "Growth Partner" },
-  { slug: "clients", url: "/clients", heading: "See the work. See what changed." },
-  { slug: "contact", url: "/contact", heading: "AmplifyWorld" },
+  { slug: "clients", url: "/clients", heading: "Our Clients." },
+  { slug: "contact", url: "/contact", heading: "Book a Digital Marketing" },
   { slug: "admin", url: "/admin", heading: "Content administration" }
 ] as const;
 

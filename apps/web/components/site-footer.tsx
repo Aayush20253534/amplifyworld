@@ -17,13 +17,15 @@ const explore = [
   { title: "Branding", href: "/branding" },
   { title: "Digital & Performance", href: "/services" },
   { title: "Sample Work", href: "/work" },
-  { title: "Our Clients", href: "/clients" }
+  { title: "Our Clients", href: "/clients" },
+  { title: "Pricing & Packages", href: "/pricing" }
 ];
 const company = [
   { title: "Industries We Serve", href: "/about#industries" },
   { title: "Who We Are", href: "/about#who-we-are" },
   { title: "Our Leadership", href: "/about#leadership" },
-  { title: "How We Work", href: "/about#how-we-work" }
+  { title: "How We Work", href: "/about#how-we-work" },
+  { title: "Delhi NCR Services", href: "/locations/delhi-ncr" }
 ];
 
 function SocialIcon({ name }: { name: string }) {

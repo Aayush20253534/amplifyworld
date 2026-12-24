@@ -9,18 +9,17 @@ export function HomeHero() {
         <div className="cinematic-hero-copy">
           <p className="eyebrow">Strategy | Technology | Marketing</p>
           <h1 id="home-hero-heading">
-            We Amplify <span className="gradient-text">Your Business Growth.</span>
+            Digital Marketing Agency <span className="gradient-text">Built for Business Growth.</span>
           </h1>
           <p className="cinematic-hero-subheading">
             One Connected World of Growth.
           </p>
           <p className="cinematic-hero-description">
-            AmplifyWorld helps businesses in <Link href="/prayagraj">Prayagraj (Allahabad)</Link> turn local searches,
-            campaigns and websites into customer enquiries. Our team handles creative production, search and the systems that support your sales follow-up.
+            AmplifyWorld is a digital marketing agency helping startups, ecommerce brands and established businesses through SEO, performance marketing, social media, website development and AI automation. Based in <Link href="/prayagraj">Prayagraj</Link>, we also serve <Link href="/locations/delhi-ncr">Delhi NCR</Link> and businesses across India.
           </p>
           <div className="cinematic-hero-actions">
             <WhatsAppCta label="Talk to Amplify World" />
-            <Link href="/portfolio" className="hero-secondary-action">
+            <Link href="/work" className="hero-secondary-action">
               Explore Our Work <span aria-hidden="true">↗</span>
             </Link>
           </div>

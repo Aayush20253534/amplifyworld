@@ -6,7 +6,7 @@ import { StructuredData } from "@/components/structured-data";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
 import { brandingOfferings, brandingPath } from "@/lib/branding-solutions";
 import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
-import { socialPreview } from "@/lib/search";
+import { breadcrumbs, socialPreview } from "@/lib/search";
 import "../../services/services.css";
 import "../branding.css";
 
@@ -25,6 +25,7 @@ export default async function BrandingDetail({ params }: Props) {
   if (!item) notFound();
   return <main className="services-page branding-page">
     <StructuredData data={marketingWebPage(brandingPath(item.id), item.title + " | AmplifyWorld", item.description)} />
+    <StructuredData data={breadcrumbs([{name:"Home",path:"/"},{name:"Branding",path:"/branding"},{name:item.title,path:brandingPath(item.id)}])}/>
     <section className="services-hero"><div className="content-shell branding-hero">
       <Link className="branding-back" href="/branding#all-branding">← All branding solutions</Link>
       <p className="eyebrow">The Brand Practice</p><h1>{item.title}</h1><p className="services-hero-description">{item.description}</p>

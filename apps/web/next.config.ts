@@ -3,7 +3,16 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
-    return [{ source: "/portfolio", destination: "/clients", permanent: true }];
+    return [
+      { source: "/portfolio", destination: "/clients", permanent: true },
+      { source: "/services/digital-marketing", destination: "/services", permanent: true },
+      { source: "/services/performance-marketing", destination: "/services/paid-ads-lead-generation", permanent: true },
+      { source: "/services/social-media-marketing", destination: "/services/social-media-video", permanent: true },
+      { source: "/services/social-media-management", destination: "/services/social-media-video", permanent: true },
+      { source: "/services/local-seo", destination: "/services/seo-local-search", permanent: true },
+      { source: "/locations/prayagraj", destination: "/prayagraj", permanent: true },
+      { source: "/case-studies", destination: "/work#case-studies", permanent: true }
+    ];
   },
   async headers() {
     return [{

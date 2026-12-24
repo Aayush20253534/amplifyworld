@@ -20,8 +20,8 @@ const jakarta = localFont({
 const origin = siteOrigin();
 const measurementId = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID?.trim();
 export const metadata: Metadata = {
-  title: { default: "AmplifyWorld | Business Growth", template: "%s | AmplifyWorld" },
-  description: "AmplifyWorld is a digital marketing agency in Prayagraj offering SEO, local SEO, Google Business Profile optimization, Meta Ads, custom websites, GEO, AEO and AI solutions for businesses in India and beyond.",
+  title: { default: "Digital Marketing Agency for Growth | AmplifyWorld", template: "%s | AmplifyWorld" },
+  description: "AmplifyWorld is an integrated digital marketing agency for startups, ecommerce and businesses, offering SEO, paid media, branding, websites and AI automation.",
   metadataBase: origin ?? undefined,
   icons: {
     icon: [{ url: "/design/brand/favicon.png", type: "image/png" }],

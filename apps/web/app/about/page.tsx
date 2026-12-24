@@ -11,10 +11,10 @@ import { WhatsAppCta } from "@/components/whatsapp-cta";
 import { clientWork } from "@/components/portfolio/client-work-data";
 import { portfolioProjects } from "@/components/portfolio/portfolio-data";
 
-const pageDescription = "Meet the Prayagraj agency connecting creative production, search, paid marketing and web development. Learn how AmplifyWorld approaches a business project.";
+const pageDescription = "Meet AmplifyWorld, an integrated marketing and technology agency based in Prayagraj, serving startups, ecommerce brands and growing businesses across India.";
 const canonical = absolutePublicUrl("/about");
 export const metadata: Metadata = {
-  title: { absolute: "About AmplifyWorld" }, description: pageDescription,
+  title: { absolute: "About AmplifyWorld | Growth & Technology Partner" }, description: pageDescription,
   ...(canonical ? { alternates: { canonical },
     openGraph: socialPreview("About AmplifyWorld", pageDescription, canonical),
     twitter: { title: "About Us | AmplifyWorld", description: pageDescription } } : {})
@@ -308,6 +308,7 @@ export default function AboutPage() {
               <div className="about-industry-copy"><h3>{industry.title}</h3><p>{industry.examples}</p></div>
             </article>)}
           </div>
+          <p className="seo-inline-links"><Link href="/industries/startups">Startup marketing</Link> · <Link href="/industries/ecommerce">Ecommerce marketing</Link> · <Link href="/industries/b2b">B2B marketing</Link> · <Link href="/industries/businesses">Growing businesses</Link></p>
           <Link className="about-secondary-action" href="/contact">Discuss your industry <span aria-hidden="true">↗</span></Link>
         </section>
 

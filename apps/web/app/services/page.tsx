@@ -9,8 +9,8 @@ import { servicePath } from "@/lib/service-guides";
 import { socialPreview } from "@/lib/search";
 import "./services.css";
 
-const title = "Digital & Performance | Marketing & Growth Solutions";
-const description = "Discover AmplifyWorld's connected advertising, search, creative, web development and automation solutions for measurable business growth.";
+const title = "Digital Marketing Services for Businesses";
+const description = "Explore integrated SEO, paid media and social media marketing services tailored to your business objectives. Discuss a custom growth plan with AmplifyWorld.";
 const canonical = absolutePublicUrl("/services");
 export const metadata: Metadata = {
   title, description,
@@ -80,11 +80,11 @@ export default function ServicesPage() {
         <div className="content-shell services-hero-grid">
           <div className="services-hero-copy">
             <p className="eyebrow"><span className="services-dot" /> The Growth Practice</p>
-            <h1 id="services-page-title">Digital <span className="gradient-text">&amp; Performance</span></h1>
-            <p className="services-hero-description">Eleven connected services for visibility, acquisition and conversion. Together, we set business objectives, plan the work and track the progress that matters.</p>
+            <h1 id="services-page-title">Digital Marketing <span className="gradient-text">Services for Growing Businesses</span></h1>
+            <p className="services-hero-description">Our digital marketing services connect SEO, paid media, social media and creative with websites and automation. Together, we define business objectives, plan delivery and track meaningful outcomes.</p>
             <div className="services-actions">
               <Link className="services-button services-button-primary" href="/contact?intent=consultation">Book a 30 min strategy call <span aria-hidden="true">→</span></Link>
-              <Link className="services-button services-button-outline" href="/clients">See growth work</Link>
+              <Link className="services-button services-button-outline" href="/work">See growth work</Link>
             </div>
           </div>
           <nav className="services-hero-index" aria-label="Explore services">
@@ -123,6 +123,7 @@ export default function ServicesPage() {
                 <div className="services-card-top"><span className="services-card-number">{String(groups.slice(0, groupIndex).reduce((total, g) => total + g.items.length, 0) + index + 1).padStart(2, "0")}</span><Image src={"/design/icons/" + item.icon + ".svg"} width={28} height={28} alt="" /></div>
                 <h4>{item.title}</h4><p>{item.description}</p>
                 <ul className="services-tags">{item.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+                {item.id === "website" && <Link href="/services/app-development" className="seo-inline-links">Mobile app development →</Link>}
                 <Link href={item.href} className="services-card-link" aria-label={"Explore " + item.title}>Explore <span aria-hidden="true">→</span></Link>
               </article>)}
             </div>
@@ -150,6 +151,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <section className="content-shell services-section"><div className="services-section-heading"><div><p className="eyebrow">Plan your engagement</p><h2>Marketing for your <span className="gradient-text">business model.</span></h2></div><p>Explore sector-specific strategies and pricing factors.</p></div><div className="seo-related-grid">{[["Startup marketing","/industries/startups"],["Ecommerce digital marketing","/industries/ecommerce"],["B2B lead generation","/industries/b2b"],["Growing businesses","/industries/businesses"],["Delhi NCR services","/locations/delhi-ncr"],["Pricing and packages","/pricing"]].map(([label,href])=><Link className="seo-related-link" href={href} key={href}>{label} →</Link>)}</div></section>
       <section className="content-shell services-section services-faq" aria-labelledby="services-faq-title">
         <div><p className="eyebrow">Questions</p><h2 id="services-faq-title">What clients <span className="gradient-text">want to know first.</span></h2><p>Useful details for planning your next engagement.</p></div>
         <div className="services-faq-list">{questions.map(([question, answer]) => <details className="services-faq-item" key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>

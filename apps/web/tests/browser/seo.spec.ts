@@ -19,8 +19,8 @@ test("robots disallows preview crawling and sitemap does not advertise fictional
   expect(sitemap.ok()).toBe(true);
   expect(await sitemap.text()).not.toContain("amplify.example");
 });
-test("Clients and private admin routes retain noindex",async({page})=>{
-  for(const route of ["/clients","/admin"]){
+test("Public preview and private admin routes retain noindex",async({page})=>{
+  for(const route of ["/clients","/work","/industries/b2b","/pricing","/locations/delhi-ncr","/admin"]){
     await page.goto(route);
     await expect(page.locator("meta[name='robots']")).toHaveAttribute("content",/noindex/);
     await expect(page.locator("link[rel='canonical']")).toHaveCount(0);

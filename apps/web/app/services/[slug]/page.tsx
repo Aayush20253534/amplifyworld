@@ -21,9 +21,9 @@ async function getGuide({ params }: Props) {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { title, slug, description } = await getGuide(props);
+  const { title, seoTitle, slug, description } = await getGuide(props);
   const url = absolutePublicUrl("/services/" + slug);
-  return { title, description, ...(url && { alternates: { canonical: url }, openGraph: socialPreview(title, description, url) }) };
+  return { title: seoTitle ?? title, description, ...(url && { alternates: { canonical: url }, openGraph: socialPreview((seoTitle ?? title) + " | AmplifyWorld", description, url), twitter: { title: (seoTitle ?? title) + " | AmplifyWorld", description } }) };
 }
 
 export default async function ServicePage(props: Props) {
@@ -74,6 +74,6 @@ export default async function ServicePage(props: Props) {
       <p>Share your business location, current setup and the customer action you want to improve.</p>
       <div className="guide-actions"><WhatsAppCta label="Talk to Amplify World" intent="consultation" /><Link href={inquiriesOpen ? "/contact?intent=consultation#inquiry" : "/contact"}>{inquiriesOpen ? "Consultation enquiry" : "Contact options"}</Link></div>
     </section>
-    <Link href="/prayagraj">Digital marketing for Prayagraj businesses →</Link>
+    <section><h2>Explore related services and industries</h2><div className="guide-grid">{serviceGuides.filter(item=>item.slug!==guide.slug).map(item=><article className="guide-card" key={item.slug}><h3><Link href={"/services/"+item.slug}>{item.name}</Link></h3><p>{item.description}</p></article>)}</div><p><Link href="/industries/startups">Startups</Link> · <Link href="/industries/ecommerce">Ecommerce brands</Link> · <Link href="/industries/b2b">B2B businesses</Link> · <Link href="/pricing">Pricing and packages</Link></p><p><Link href="/prayagraj">Digital marketing for Prayagraj businesses</Link> · <Link href="/locations/delhi-ncr">Digital marketing for Delhi NCR</Link></p></section>
   </main>;
 }

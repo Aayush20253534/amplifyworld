@@ -4,6 +4,7 @@ export type ServiceGuide = {
   slug: string;
   name: string;
   title: string;
+  seoTitle?: string;
   description: string;
   introduction: string;
   work: [string, string][];
@@ -13,7 +14,7 @@ export type ServiceGuide = {
 
 export const serviceGuides: ServiceGuide[] = [
   {
-    slug: "seo-local-search", name: "SEO and local search", title: "SEO & Local SEO Services in Prayagraj",
+    slug: "seo-local-search", name: "SEO and local search", title: "Local SEO Agency for Prayagraj Businesses", seoTitle: "Local SEO Agency in Prayagraj",
     description: "Technical SEO, Google Business Profile and answer-focused content for Prayagraj businesses. See what we review and how we measure enquiries.",
     introduction: "A customer searching for a nearby clinic needs the right location, appointment details and a working contact option. A buyer comparing suppliers needs a page that explains the service. We work on both journeys and measure them separately.",
     work: [
@@ -29,9 +30,9 @@ export const serviceGuides: ServiceGuide[] = [
     ]
   },
   {
-    slug: "website-development", name: "Website design and development", title: "Website Design & Development in Prayagraj",
-    description: "Custom websites for Prayagraj businesses, from mobile restaurant menus to hotel enquiry pages. Review scope, handover and conversion checks.",
-    introduction: "A hotel guest may open your website from Maps on a phone and go straight to the rooms, tariff information or booking link. We plan navigation around what a customer needs to do before choosing a layout or technology.",
+    slug: "website-development", name: "Website design and development", title: "Website Development Company for Growing Businesses", seoTitle: "Website Development Company",
+    description: "Build a responsive, search-friendly website aligned with your business goals. Explore custom website development and discuss your project requirements.",
+    introduction: "As a website development company, we design around the action your customer needs to take. For example, a hotel guest may open your website from Maps on a phone and go straight to the rooms, tariff information or booking link. We plan navigation around what a customer needs to do before choosing a layout or technology.",
     work: [
       ["Plan the important pages", "We agree on the audience, service or product information, photographs, booking or enquiry system, and who will keep each item current."],
       ["Build and test the customer journey", "We build responsive pages, compress and size imagery, and check navigation with a keyboard and on a phone. When a form is in scope, we test its errors, delivery and confirmation."],
@@ -45,9 +46,9 @@ export const serviceGuides: ServiceGuide[] = [
     ]
   },
   {
-    slug: "paid-ads-lead-generation", name: "Meta Ads, Google Ads and lead generation", title: "Meta Ads, Google Ads & Lead Generation in Prayagraj",
-    description: "Facebook, Instagram and Google Search campaigns for Prayagraj businesses, with creative testing, enquiry routing and lead-quality reporting.",
-    introduction: "Google Search can reach someone already asking for your service. Instagram and Facebook can introduce an offer through a reel, image or message. We choose the channel around the offer, your service radius and the team answering enquiries.",
+    slug: "paid-ads-lead-generation", name: "Meta Ads, Google Ads and lead generation", title: "Performance Marketing Agency for Measurable Growth", seoTitle: "Performance Marketing Agency",
+    description: "Plan and optimise paid campaigns around measurable leads, sales and acquisition costs. Explore performance marketing services for growing businesses.",
+    introduction: "As a performance marketing agency, we connect paid media with conversion tracking and qualified customer outcomes. Google Search can reach someone already asking for your service. Instagram and Facebook can introduce an offer through a reel, image or message. We choose the channel around the offer, your service radius and the team answering enquiries.",
     work: [
       ["Define a lead before spending", "We agree what a qualified enquiry looks like, where it should arrive, who responds and how sales outcomes will be recorded."],
       ["Build the offer and test it", "For Google Ads we group related search terms, review irrelevant searches and match the landing page to intent. For Meta we test distinct creative messages against the same business objective."],
@@ -61,9 +62,9 @@ export const serviceGuides: ServiceGuide[] = [
     ]
   },
   {
-    slug: "social-media-video", name: "Social media, branding and video", title: "Social Media Marketing & Video Production in Prayagraj",
-    description: "On-location reels, brand creative and social media management for shops, cafés and venues in Prayagraj. See how a shoot becomes a publishing plan.",
-    introduction: "A café opening its evening service needs different footage from a clothing store announcing new stock. We plan shoots around the offer, the people available and what a customer should do after seeing the post.",
+    slug: "social-media-video", name: "Social media, branding and video", title: "Social Media Marketing Agency for Growing Brands", seoTitle: "Social Media Marketing Agency",
+    description: "Build a relevant social presence through content strategy, creative campaigns and audience insights. Explore social media marketing for your business.",
+    introduction: "Our social media marketing services connect strategy, content creation, publishing and measurement. A café opening its evening service needs different footage from a clothing store announcing new stock. We plan shoots around the offer, the people available and what a customer should do after seeing the post.",
     work: [
       ["Build a practical content plan", "We agree the offers, brand voice, platforms, approvals and publishing dates. A calendar identifies which content needs a shoot and which can use existing approved material."],
       ["Produce the assets", "We plan shot lists, edit vertical video, prepare post designs and captions, and confirm usage permissions for people or third-party material before publication."],
@@ -77,8 +78,8 @@ export const serviceGuides: ServiceGuide[] = [
     ]
   },
   {
-    slug: "crm-ai-automation", name: "CRM, custom software and AI automation", title: "CRM Development & AI Automation in Prayagraj",
-    description: "Custom CRM and workflow automation for Prayagraj businesses. Plan lead ownership, staff handoffs and reporting around an actual operating process.",
+    slug: "crm-ai-automation", name: "CRM, custom software and AI automation", title: "CRM Development & AI Automation for Businesses", seoTitle: "CRM Development & AI Automation",
+    description: "Custom CRM and workflow automation for growing businesses. Plan lead ownership, staff handoffs and reporting around an actual operating process.",
     introduction: "When enquiries arrive by WhatsApp, phone and web, two team members can reply to the same person while another lead waits. We start with one workflow and agree who owns each step before designing custom software.",
     work: [
       ["Map the current process", "We document sources, staff roles, required fields, allowed data access and the point where a human makes a decision. The first version can focus on one team and one measurable delay."],
@@ -91,12 +92,14 @@ export const serviceGuides: ServiceGuide[] = [
       ["What information can an AI assistant use?", "Use owner-approved service details, opening information and policies. Escalate uncertain answers, account-specific decisions and sensitive enquiries to staff."],
       ["How is a software project priced?", "We scope the users, workflows, integrations, implementation and ongoing hosting. The quote identifies both one-time work and recurring costs."]
     ]
-  }
+  },
+{"slug":"seo","name":"SEO services","title":"SEO Services for Startups, Ecommerce and Businesses","seoTitle":"SEO Services for Businesses","description":"Improve organic visibility with technical SEO, keyword research, on-page optimisation and content strategy. Discuss an SEO plan for your business.","introduction":"Our SEO services help businesses improve organic search visibility by connecting the technical foundation of a site with content that answers buyer questions. We start by reviewing indexed pages, search demand, site navigation and conversion paths, then assign relevant keyword topics to distinct pages.","work":[["SEO audit and keyword strategy","Review Search Console data, indexed pages and customer intent. Create a page-level keyword map, separating informational research from commercial and transactional searches."],["On-page SEO and content","Improve titles, main headings, introductions, image descriptions, internal links and supporting content. Avoid forcing repeated phrases; each page should address a clear user need."],["Technical SEO and indexability","Review canonical URLs, redirects, crawlability, mobile layout, page loading and structured data. Ensure important service and product pages can be discovered through internal links."],["Content and reporting","Review search impressions, organic clicks, landing-page performance and qualified enquiries where measurable. For ecommerce, prioritize categories and products; for service companies, clarify capabilities and enquiry routes."]],"example":["SEO for a growing website","A first audit can reveal duplicate page topics, missing service information and navigation gaps. Fix these before producing large amounts of content and compare search and enquiry outcomes against a baseline."],"faqs":[["What is the difference between SEO and local SEO?","General SEO improves organic visibility across relevant search topics. Local SEO focuses on location-specific needs and eligible business profiles."],["Do you guarantee first-page rankings?","No. Search engines control rankings. We prioritize improvements and measure results."],["Do you also support AEO and GEO?","Yes. Useful answer-focused content and clear entity information support discovery, but citations are not guaranteed."]]},
+{"slug":"app-development","name":"Mobile app development","title":"Mobile App Development Company","seoTitle":"Mobile App Development Company","description":"Plan a mobile app around user journeys, core functionality and business requirements. Explore app development services and discuss your project scope.","introduction":"AmplifyWorld can discuss mobile app development services for business and startup needs. We start with user requirements, device and platform expectations, integrations and operational constraints before agreeing whether a mobile web app, cross-platform app or another implementation is appropriate.","work":[["App discovery and planning","Define the problem, essential journeys, platform requirements and success measures. Decide which features belong in the first release."],["Design and development scope","Plan interfaces, accessibility, data storage, authentication and API integrations. Android, iOS and native platform requirements are assessed before making commitments."],["Testing and launch","Agree acceptance criteria and test supported devices, permissions, failure cases and data handling. Store submission responsibilities and approval risks are agreed separately."],["Maintenance and ongoing costs","Document hosting, updates, dependencies, support and data ownership. Distinguish implementation from recurring infrastructure and maintenance."]],"example":["A business workflow on mobile","If staff need to record leads or attendance on phones, start with a short task flow, secure user roles and reliable record history. A mobile-friendly web app may be enough; native device features should be justified."],"faqs":[["Can you build Android and iOS apps?","We assess required features, platform and distribution during discovery before confirming delivery scope."],["What affects app development costs?","Features, design complexity, backend integrations, platform choice, testing and support are key factors."],["Can I start with a prototype?","Yes. We can discuss an initial prototype and phased scope."]]}
 ];
 
 const guideForService: Record<ServiceId, string> = {
   performance: "paid-ads-lead-generation", local: "seo-local-search", website: "website-development",
-  "seo-geo": "seo-local-search", "agentic-ai": "crm-ai-automation", social: "social-media-video"
+  "seo-geo": "seo", "agentic-ai": "crm-ai-automation", social: "social-media-video"
 };
 
 export function servicePath(id: ServiceId) {

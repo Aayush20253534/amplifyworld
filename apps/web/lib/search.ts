@@ -1,9 +1,9 @@
 import { absolutePublicUrl } from "./site";
 
-export const serviceArea = {
+export const serviceArea = [{
   "@type": "City", name: "Prayagraj", alternateName: "Allahabad",
   containedInPlace: { "@type": "State", name: "Uttar Pradesh", containedInPlace: { "@type": "Country", name: "India" } }
-};
+}, { "@type": "Country", name: "India" }, { "@type": "Place", name: "Delhi NCR" }];
 
 export function socialPreview(title: string, description: string, url: string) {
   return {

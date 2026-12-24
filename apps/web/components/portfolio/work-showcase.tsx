@@ -73,8 +73,8 @@ export function WorkShowcase() {
     <header className="work-hero">
       <div className="content-shell">
         <p className="eyebrow">Selected work · AmplifyWorld</p>
-        <h1>Good work. <span className="gradient-text">Real businesses.</span></h1>
-        <p className="work-lead">Explore what we build across websites, social, media, creative and search. Discover the thinking and execution behind our published projects.</p>
+        <h1>Digital Marketing &amp; Development <span className="gradient-text">Portfolio</span></h1>
+        <p className="work-lead">Explore AmplifyWorld’s digital marketing portfolio across websites, social media, creative and search. Our project studies explain the objectives and implementation behind published work, with measured outcomes only where documented.</p>
         <div className="work-stats">
           {[[String(clientWork.length).padStart(2, "0"), "Featured clients"], [String(portfolioProjects.length + websiteExtras.length).padStart(2, "0"), "Website projects"], [String(social.length).padStart(2, "0"), "Creative showcases"], ["08", "Work categories"]].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}
         </div>
@@ -129,7 +129,7 @@ export function WorkShowcase() {
     </div></section>
 
     <section id="case-studies" className="content-shell work-section">
-      <SectionIntro label="Case Studies · Project deep dives" title="The thinking behind the work." description="Explore project briefs and implementation choices. These studies cover documented website work rather than unsupported conversion or revenue claims." />
+      <SectionIntro label="Case Studies · Project deep dives" title="Digital Marketing Case Studies" description="Explore project briefs and implementation choices. These studies cover documented website work rather than unsupported conversion or revenue claims." />
       <div className="work-study-grid">{websiteCases.map(site => <article className="work-study" id={"study-" + site.id} key={site.id}><Cover src={site.image} alt={site.imageAlt} /><div className="work-card-copy"><p className="work-kicker">{site.category}</p><h3>{site.title}</h3><p>{site.summary}</p><details><summary>Read project study <span aria-hidden="true">+</span></summary><h4>Objective</h4><p>{site.objective}</p><h4>Approach</h4><ul>{site.approach.map(item => <li key={item}>{item}</li>)}</ul><Tags tags={site.services} /><a href={site.websiteUrl} target="_blank" rel="noopener noreferrer">View live website ↗</a></details></div></article>)}</div>
       <Link href="/clients#client-work" className="work-action work-all">Explore all client projects →</Link>
     </section>

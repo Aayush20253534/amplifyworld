@@ -47,7 +47,7 @@ test("clicking Digital & Performance opens the full services page instead of tog
   await expect(page.locator("#digital-performance-menu")).toBeVisible();
   await label.click();
   await expect(page).toHaveURL(/\/services$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Digital & Performance" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Digital Marketing Services for Growing Businesses" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Book a 30 min strategy call" })).toBeVisible();
   await expect(page.locator("#digital-performance-menu")).toBeHidden();
   await expect(page.locator(".services-offer-card")).toHaveCount(11);
@@ -60,6 +60,6 @@ test("on mobile the label navigates and the separate chevron expands", async ({ 
   await page.getByRole("button", { name: "Open navigation" }).click();
   await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Digital & Performance", exact: true }).click();
   await expect(page).toHaveURL(/\/services$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Digital & Performance" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Digital Marketing Services for Growing Businesses" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Open navigation" })).toHaveAttribute("aria-expanded", "false");
 });

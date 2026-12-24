@@ -8,13 +8,13 @@ import { ContactInquiry } from "@/components/contact/contact-inquiry";
 import { SectionReveal } from "@/components/home/section-reveal";
 import { getOfficialWhatsAppHref, WhatsAppCta } from "@/components/whatsapp-cta";
 
-const pageDescription = "Contact AmplifyWorld in Prayagraj on WhatsApp to discuss an SEO, advertising, website or CRM project. Share your business location and the outcome you need.";
+const pageDescription = "Tell AmplifyWorld about your business, marketing goals or development project. Request a digital marketing consultation to explore a suitable strategy and next steps.";
 const canonical = absolutePublicUrl("/contact");
 export const metadata: Metadata = {
-  title: { absolute: "Contact AmplifyWorld in Prayagraj" }, description: pageDescription,
+  title: { absolute: "Book a Digital Marketing Consultation | AmplifyWorld" }, description: pageDescription,
   ...(canonical ? { alternates: { canonical },
-    openGraph: socialPreview("Contact AmplifyWorld in Prayagraj", pageDescription, canonical),
-    twitter: { title: "Contact | AmplifyWorld", description: pageDescription } } : {})
+    openGraph: socialPreview("Book a Digital Marketing Consultation | AmplifyWorld", pageDescription, canonical),
+    twitter: { title: "Book a Digital Marketing Consultation | AmplifyWorld", description: pageDescription } } : {})
 };
 
 const nextSteps = [
@@ -31,14 +31,13 @@ export default function ContactPage() {
 
   return (
     <main className="contact-page">
-      <StructuredData data={marketingWebPage("/contact", "Contact | AmplifyWorld", pageDescription)} />
+      <StructuredData data={marketingWebPage("/contact", "Book a Digital Marketing Consultation | AmplifyWorld", pageDescription)} />
       <section className="contact-hero" aria-labelledby="contact-title">
         <div className="content-shell contact-hero-grid">
           <div className="contact-hero-copy">
             <p className="eyebrow">Let’s connect</p>
-            <h1 id="contact-title">Contact<br /><span className="gradient-text">AmplifyWorld</span></h1>
-            <p className="contact-intro">Have a project in mind or want to grow your business?
-              Let’s talk about strategy, marketing, websites and the possibilities ahead.</p>
+            <h1 id="contact-title">Book a Digital Marketing <span className="gradient-text">Consultation</span></h1>
+            <p className="contact-intro">Request a digital marketing consultation with AmplifyWorld. Tell us your goals, project requirements, target location, budget and timeline. We can discuss marketing, websites and automation.</p>
             <div className="contact-actions">
               <WhatsAppCta label="Talk to Amplify World" />
               {phone && <a className="contact-secondary" href={`tel:${phone}`}>Call {phone}</a>}
@@ -131,7 +130,7 @@ export default function ContactPage() {
             <p>Let’s build a thoughtful path to growth through strategy, technology and marketing.</p>
             <div className="contact-actions">
               <WhatsAppCta label="Talk to Amplify World" />
-              <Link className="contact-secondary" href="/clients">Explore Our Work <span aria-hidden="true">↗</span></Link>
+              <Link className="contact-secondary" href="/work">Explore Our Work <span aria-hidden="true">↗</span></Link>
             </div>
             {!whatsappAvailable && <p className="contact-availability">WhatsApp is awaiting a verified business number.</p>}
           </section>

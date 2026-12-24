@@ -18,7 +18,7 @@ export function HomeSections() {
           <div className="home-section-header" data-reveal>
             <div>
               <p className="eyebrow">Our solutions</p>
-              <h2 id="services-title">Growth Services Built <span className="gradient-text">for Modern Businesses.</span></h2>
+              <h2 id="services-title">Digital Marketing and Development <span className="gradient-text">Services.</span></h2>
             </div>
             <p className="home-section-intro">
               From first impressions to long-term visibility, we connect strategy and execution
@@ -49,6 +49,17 @@ export function HomeSections() {
         </section>
       </SectionReveal>
 
+      <section className="home-section" aria-labelledby="audiences-heading">
+        <div className="home-section-header"><div><p className="eyebrow">Who we help</p><h2 id="audiences-heading">Digital growth for <span className="gradient-text">your business model.</span></h2></div><p className="home-section-intro">Choose a strategy based on how your customers discover, evaluate and buy.</p></div>
+        <div className="home-service-grid">{[
+          ["Startups","Validate your offer, build a launch website and plan customer acquisition.","/industries/startups"],
+          ["Ecommerce brands","Connect product discovery, paid campaigns and storefront conversion.","/industries/ecommerce"],
+          ["B2B companies","Reach decision-makers and track qualified leads through the sales pipeline.","/industries/b2b"],
+          ["Growing businesses","Improve local discovery, customer enquiries and sales follow-up.","/industries/businesses"]
+        ].map(([title,body,href])=><article className="home-service-card seo-audience-card" key={href}><div className="home-service-card-copy"><h3><Link href={href}>{title}</Link></h3><p>{body}</p><Link href={href} className="seo-inline-links">Explore solutions →</Link></div></article>)}</div>
+        <p className="home-section-intro seo-inline-links"><Link href="/services">Digital marketing services</Link> · <Link href="/branding">Branding solutions</Link> · <Link href="/services/app-development">Mobile app development</Link> · <Link href="/pricing">Pricing and packages</Link></p>
+        <p className="home-section-intro seo-inline-links">Service coverage: <Link href="/prayagraj">Prayagraj (Allahabad)</Link> and <Link href="/locations/delhi-ncr">Delhi, Noida, Greater Noida and Gurugram</Link>.</p>
+      </section>
       <SectionReveal>
         <section className="home-section home-partner" id="why-us" aria-labelledby="partner-title">
           <div className="home-partner-copy" data-reveal>

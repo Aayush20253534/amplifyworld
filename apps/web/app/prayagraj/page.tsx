@@ -47,6 +47,6 @@ export default function PrayagrajPage() {
       <details className="guide-question"><summary>What should my quote cover?</summary><p>Ask for deliverables, shoot dates, the approval process, who owns the accounts and how enquiries will be measured. Separate the agency fee, media spend and recurring software or hosting costs so you can compare proposals on the same scope.</p></details>
       <details className="guide-question"><summary>How do we decide whether the work is paying off?</summary><p>Agree on the service area and what counts as a qualified enquiry. Your sales team can mark whether each enquiry led to a quotation, booking or sale. Compare those outcomes by source, alongside search visibility.</p></details>
     </section>
-    <Link href="/services">Explore all AmplifyWorld services →</Link>
+    <p className="seo-inline-links"><Link href="/services">Explore all AmplifyWorld services</Link> · <Link href="/pricing">Pricing and packages</Link> · <Link href="/locations/delhi-ncr">Delhi NCR service coverage</Link></p>
   </main>;
 }

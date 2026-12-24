@@ -1,3 +1,6 @@
+import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
+import { socialPreview } from "@/lib/search";
+import { StructuredData } from "@/components/structured-data";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,11 +9,10 @@ import { ClientWorkGallery } from "@/components/portfolio/client-work";
 import styles from "@/components/portfolio/client-work.module.css";
 import { SectionReveal } from "@/components/home/section-reveal";
 
-export const metadata: Metadata = {
-  title: "Our Clients",
-  description: "Explore AmplifyWorld’s social creative, client work and websites across retail, cafés and hospitality.",
-  robots: { index: false, follow: true }
-};
+const title="Our Clients | Marketing & Development";
+const description="Meet AmplifyWorld’s published client projects across retail, ecommerce, hospitality and other sectors. Explore the brands and their digital experiences.";
+const canonical=absolutePublicUrl("/clients");
+export const metadata: Metadata = {title,description,...(canonical ? { alternates: { canonical }, openGraph: socialPreview(title+" | AmplifyWorld",description,canonical), twitter:{title:title+" | AmplifyWorld",description} } : {})};
 
 const process = [
   { label: "Discover", icon: "discover", detail: "Understand your business, goals and opportunities." },
@@ -22,14 +24,15 @@ const process = [
 export default function ClientsPage() {
   return (
     <main className="portfolio-page">
+      <StructuredData data={marketingWebPage("/clients",title,description)}/>
       <section className={styles.hero} data-portfolio-hero aria-labelledby="portfolio-hero-heading">
         <div className={`content-shell ${styles.heroLayout}`}>
           <div className={styles.heroCopy}>
             <p className="eyebrow">AmplifyWorld / Our clients</p>
             <h1 id="portfolio-hero-heading">
-              See the work. <span className="gradient-text">See what changed.</span>
+              Our Clients. <span className="gradient-text">Real Businesses.</span>
             </h1>
-            <p>Campaign reels, brand creative and websites. Explore the work and see it where it actually went live.</p>
+            <p>Discover the businesses represented in AmplifyWorld’s client showcase, including campaign reels, brand creative and websites. Explore their published work and original channels.</p>
             <div className={styles.heroActions}>
               <Link className="portfolio-primary-action" href="#client-work">Explore Projects <span aria-hidden="true">↓</span></Link>
               <Link className="portfolio-secondary-action" href="/contact">Start Your Project <span aria-hidden="true">↗</span></Link>
