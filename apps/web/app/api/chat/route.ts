@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     messages.push({role:message.role,content:message.content.trim()});
   }
   const last=messages[messages.length-1];
-  if(last.role!=="user") return NextResponse.json({error:"Ask a question first."},{status:400});
+  if(!last || last.role!=="user") return NextResponse.json({error:"Ask a question first."},{status:400});
   const fallback=knowledgeAnswer(last.content);
   const token=process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
   // Explicit activation after the operator configures a gateway budget and rate limit.
