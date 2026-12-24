@@ -4,17 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { getOfficialWhatsAppHref, WhatsAppCta } from "./whatsapp-cta";
+import { brandingGroups, brandingPath } from "@/lib/branding-solutions";
 
 const links = [
   { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Digital & Performance" },
   { href: "/clients", label: "Clients" },
-  { href: "/contact", label: "Contact" }
+  { href: "/branding", label: "Branding" },
+  { href: "/services", label: "Digital & Performance" },
+  { href: "/about", label: "About" }
 ] as const;
 
-type MegaMenu = "about" | "services";
+type MegaMenu = "about" | "services" | "branding";
 type MenuGroup = { title: string; items: readonly { title: string; description: string; href: string }[] };
 type Feature = { title: string; kicker: string; href: string; image: string };
 
@@ -57,6 +57,16 @@ const aboutGroups = [
 ] as const;
 
 const menus: Record<MegaMenu, { id: string; groups: readonly MenuGroup[]; features: readonly Feature[]; allLabel: string; allHref: string }> = {
+  branding: {
+    id: "branding-mega-menu", groups: brandingGroups.map(group => ({
+      title: group.menuTitle, items: group.items.map(item => ({ title: item.menuTitle, description: item.short, href: brandingPath(item.id) }))
+    })),
+    features: [
+      { title: "Who We Are?", kicker: "The agency", href: "/about", image: "/design/artwork/editorial-strategy-640.webp" },
+      { title: "Sample Work", kicker: "Portfolio", href: "/work", image: "/portfolio/style-club.webp" }
+    ],
+    allLabel: "All branding solutions", allHref: "/branding"
+  },
   about: {
     id: "about-mega-menu", groups: aboutGroups,
     features: [
@@ -82,6 +92,7 @@ export function SiteHeader() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const aboutButtonRef = useRef<HTMLButtonElement>(null);
   const servicesButtonRef = useRef<HTMLButtonElement>(null);
+  const brandingButtonRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
 
   function closeNavigation() {
@@ -100,7 +111,7 @@ export function SiteHeader() {
       if (event.key === "Escape") {
         if (openMenu) {
           setOpenMenu(null);
-          (openMenu === "about" ? aboutButtonRef : servicesButtonRef).current?.focus();
+          (openMenu === "about" ? aboutButtonRef : openMenu === "branding" ? brandingButtonRef : servicesButtonRef).current?.focus();
         } else {
           setMenuOpen(false);
           menuButtonRef.current?.focus();
@@ -143,12 +154,12 @@ export function SiteHeader() {
         >
           {links.map((item) => {
             const current = !item.href.includes("#") && pathname === item.href;
-            if (item.href === "/about" || item.href === "/services") {
-              const menu: MegaMenu = item.href === "/about" ? "about" : "services";
+            if (item.href === "/about" || item.href === "/services" || item.href === "/branding") {
+              const menu: MegaMenu = item.href === "/about" ? "about" : item.href === "/branding" ? "branding" : "services";
               const config = menus[menu];
               const expanded = openMenu === menu;
               const active = current || pathname.startsWith(item.href + "/");
-              const triggerRef = menu === "about" ? aboutButtonRef : servicesButtonRef;
+              const triggerRef = menu === "about" ? aboutButtonRef : menu === "branding" ? brandingButtonRef : servicesButtonRef;
               const closeMenu = () => setOpenMenu(value => value === menu ? null : value);
               return (
                 <div
@@ -232,15 +243,12 @@ export function SiteHeader() {
             );
           })}
           <div className="mobile-contact">
-            <WhatsAppCta label="Let's Grow" />
-            {!getOfficialWhatsAppHref(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) && (
-              <p className="contact-pending">WhatsApp contact is currently unavailable.</p>
-            )}
+            <Link href="/contact" className="nav-talk-cta" onClick={closeNavigation}>Let&apos;s Talk <span aria-hidden="true">→</span></Link>
           </div>
         </nav>
 
         <div className="desktop-contact">
-          <WhatsAppCta label="Let's Grow" variant="small" />
+          <Link href="/contact" className="nav-talk-cta" onClick={closeNavigation}>Let&apos;s Talk <span aria-hidden="true">→</span></Link>
         </div>
         <button
           ref={menuButtonRef}

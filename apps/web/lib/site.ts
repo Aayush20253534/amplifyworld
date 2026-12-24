@@ -1,4 +1,5 @@
 import { serviceGuides } from "./service-guides";
+import { brandingOfferings, brandingPath } from "./branding-solutions";
 
 /**
  * Use the official AmplifyWorld domain on production so the sitemap and
@@ -31,7 +32,7 @@ export function absolutePublicUrl(path = "/", env: Partial<NodeJS.ProcessEnv> = 
   if (!origin || !path.startsWith("/") || path.startsWith("//") || path.includes("?") || path.includes("#")) return null;
   return new URL(path, origin).href;
 }
-export const marketingRoutes = ["/", "/about", "/services", "/prayagraj", "/contact", ...serviceGuides.map(guide => "/services/" + guide.slug)];
+export const marketingRoutes = ["/", "/about", "/services", "/prayagraj", "/contact", "/branding", ...brandingOfferings.map(item => brandingPath(item.id)), ...serviceGuides.map(guide => "/services/" + guide.slug)];
 
 export function structuredEntity(json: Record<string, unknown>) {
   // JSON-LD is first-party server-owned data; escape HTML-sensitive characters.

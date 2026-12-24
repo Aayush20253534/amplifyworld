@@ -159,7 +159,7 @@ export default function ServicesPage() {
         <div className="services-ending" aria-labelledby="services-ending-title">
           <p className="eyebrow">Let&apos;s build together</p><h2 id="services-ending-title">Tell us the target. <span className="gradient-text">We’ll plan the way forward.</span></h2>
           <p>Tell us what your business is working towards. We&apos;ll discuss the scope, priorities and next steps for a growth plan that fits.</p>
-          <div className="services-ending-actions"><Link href="/contact?intent=consultation" className="services-button services-button-primary">Book a strategy call <span aria-hidden="true">→</span></Link><Link href="#content" className="services-button services-button-outline">See branding &amp; content</Link></div>
+          <div className="services-ending-actions"><Link href="/contact?intent=consultation" className="services-button services-button-primary">Book a strategy call <span aria-hidden="true">→</span></Link><Link href="/branding" className="services-button services-button-outline">See branding &amp; content</Link></div>
           <div className="services-ending-contact"><h3>Prefer a conversation?</h3><WhatsAppCta label="WhatsApp us" intent="consultation" /></div>
         </div>
       </section>

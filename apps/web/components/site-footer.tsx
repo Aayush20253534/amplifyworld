@@ -14,7 +14,7 @@ function approvedUrl(value: string | undefined): string | null {
 }
 
 const explore = [
-  { title: "Branding", href: "/work#branding" },
+  { title: "Branding", href: "/branding" },
   { title: "Digital & Performance", href: "/services" },
   { title: "Sample Work", href: "/work" },
   { title: "Our Clients", href: "/clients" }

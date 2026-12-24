@@ -20,7 +20,10 @@ test("SEO indexing fails closed in previews and without verified explicit activa
 
 test("canonical URL helper includes only approved, query-free local routes", () => {
   assert.deepEqual(marketingRoutes, [
-    "/", "/about", "/services", "/prayagraj", "/contact", "/services/seo-local-search",
+    "/", "/about", "/services", "/prayagraj", "/contact", "/branding",
+    "/branding/strategy-positioning", "/branding/rebranding", "/branding/brand-conformance",
+    "/branding/brand-identity", "/branding/brand-communication", "/branding/brand-experience",
+    "/branding/corporate-communications", "/branding/public-relations", "/branding/content-development", "/branding/photo-video", "/services/seo-local-search",
     "/services/website-development", "/services/paid-ads-lead-generation",
     "/services/social-media-video", "/services/crm-ai-automation"
   ]);
