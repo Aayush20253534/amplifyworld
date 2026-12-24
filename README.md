@@ -2,7 +2,9 @@
 
 **We Amplify Your Business Growth.**
 
-AmplifyWorld helps businesses grow through strategic marketing, technology, branding, web development, SEO, GEO and AI automation. This repository is the planned production website for the agency.
+AmplifyWorld helps startups, ecommerce brands and established businesses grow through digital marketing, performance marketing, SEO, social media, branding, website and app development, and AI automation. This is the source repository for the [official AmplifyWorld website](https://www.amplifyworld.in/).
+
+For business enquiries, visit the official website. This repository contains implementation and historical engineering documentation.
 
 > **Development status:** **Modules 0–16 merged and CI-verified**: public experience, database, public APIs, secure inquiry receipts and the opt-in Resend notification/anti-abuse workflow. **All Modules 0–18 have merged repository deliverables and CI-verified implementation. Module 17's actual production deployment and Module 18's production acceptance are NOT complete due to hosting authorization, unapplied Neon migrations and pending operational approvals.** The dedicated Neon project exists but is not migrated or connected to a live API; no verified Resend sender or production message delivery is claimed.
 
@@ -12,8 +14,8 @@ Modules 11–13 passed PostgreSQL integration, application checks and browser re
 
 - **Homepage**: cinematic black/violet hero with a glowing mountain road, sequential **Strategy → Marketing → Technology → Scalable Growth** milestones, an animated AmplifyWorld mark whose arrow points toward a continuously revolving Earth, service cards and featured projects.
 - **About**: uncluttered brand story, mission, vision, values and differentiators.
-- **Portfolio**: animated project carousel, category filters, interactive previews and detail views. Show only authorized projects and substantiated metrics.
-- **Blog**: articles, topic filters, search and **full inline article reading on the blog page**, not redirecting users to separate pages.
+- **Work and Clients**: published project showcases, category navigation and project studies. Show only authorized projects and substantiated metrics.
+- **Branding and Digital & Performance**: service catalogues and detailed service pages. The former public blog has been retired.
 - **Contact**: accessible inquiry form with local/server validation and a typed HTTP adapter for durable database receipts when both frontend and server are explicitly configured. Resend notifications are pending Module 13. Direct WhatsApp links require a configured, verified business number.
 
 ### Branding and contact CTAs
@@ -58,7 +60,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The frontend with homepage, About, Portfolio, inline Blog reader and Contact runs at `http://localhost:3000` and the Express health endpoint at `http://localhost:4000/health`. Run `pnpm check` for build, typecheck, lint and tests. After building, run `pnpm --filter @amplifyworld/web exec playwright install chromium` then `pnpm --filter @amplifyworld/web test:browser` for browser interaction, accessibility and responsive checks. CI runs both suites and saves browser screenshots. The workspace source lives in `apps/web`, `apps/api` and `packages/shared`.
+The frontend with homepage, About, Work, Clients, Branding, Digital & Performance and Contact runs at `http://localhost:3000` and the Express health endpoint at `http://localhost:4000/health`. Run `pnpm check` for build, typecheck, lint and tests. After building, run `pnpm --filter @amplifyworld/web exec playwright install chromium` then `pnpm --filter @amplifyworld/web test:browser` for browser interaction, accessibility and responsive checks. CI runs both suites and saves browser screenshots. The workspace source lives in `apps/web`, `apps/api` and `packages/shared`.
 
 The Contact form stays in **Check Inquiry** (local-only) mode by default. The Module 12 Express API implements `GET /api/v1/posts`, `/projects`, slug details, `/ready`, and `POST /api/v1/inquiries` with validated idempotent storage. To enable real collection, operators must first migrate a real Neon database and provide an approved privacy/retention policy, then deliberately configure `INQUIRY_COLLECTION_ENABLED=true`, `INQUIRY_PRIVACY_POLICY_APPROVED=true`, `INQUIRY_RETENTION_DAYS` (1–365), `DATABASE_URL`, `NEXT_PUBLIC_API_URL`, and `NEXT_PUBLIC_INQUIRIES_ENABLED=true`. **Receipt means stored, not emailed.** Module 13 implements an opt-in, private Resend worker, distributed rate limiting and scheduled retention cleanup, **but these do not run until configured and deployed**. Live delivery testing remains pending. WhatsApp contact defaults to the user-supplied official AmplifyWorld number (+91 8931801405); set `NEXT_PUBLIC_WHATSAPP_NUMBER` only to deliberately override it with another verified number.
 
@@ -110,4 +112,4 @@ The independently reviewable design kit lives in [`design-assets/`](design-asset
 
 Implement sequentially; use screenshot comparison against approved mockups to guide layout and content; treat those mockups as reference, **not** as flattened page backgrounds. Keep production secrets out of source control. Each module ends with build/test and repository review.
 
-Project repository: [ayush-jha-NIT/amplifyworld](https://github.com/ayush-jha-NIT/amplifyworld).
+Project repository: [Aayush20253534/amplifyworld](https://github.com/Aayush20253534/amplifyworld).
