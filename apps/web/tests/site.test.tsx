@@ -26,6 +26,9 @@ test("canonical URL helper includes only approved, query-free local routes", () 
     assert.equal(absolutePublicUrl("/prayagraj", { VERCEL_ENV: "production", NEXT_PUBLIC_SITE_URL: origin }),
       "https://www.amplifyworld.in/prayagraj");
   }
+  assert.equal(absolutePublicUrl("/", { VERCEL_ENV: "production", NEXT_PUBLIC_SITE_URL: "https://wrong.example/" }), "https://www.amplifyworld.in/");
+  assert.equal(absolutePublicUrl("/", { VERCEL_ENV: "production", SITE_INDEXING_ENABLED: "false" }), null);
+  assert.ok(marketingRoutes.includes("/sitemap"));
   assert.equal(absolutePublicUrl("/about", configured), "https://amplify.example/about");
   assert.equal(absolutePublicUrl("/contact", configured), "https://amplify.example/contact");
   assert.equal(absolutePublicUrl("/", configured), "https://amplify.example/");

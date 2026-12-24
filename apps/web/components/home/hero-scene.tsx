@@ -21,7 +21,7 @@ const MILESTONES = [
 ] as const;
 
 type HeroControls = { pause: (paused: boolean) => void; replay: () => void };
-type Connection = { saveData?: boolean };
+type Connection = { saveData?: boolean; effectiveType?: string };
 
 function supportsWebGL() {
   try {
@@ -64,7 +64,7 @@ export function HeroScene() {
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const connection = (navigator as Navigator & { connection?: Connection }).connection;
-    const saveData = Boolean(connection?.saveData);
+    const saveData = Boolean(connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType ?? ""));
     const totalLength = road.getTotalLength();
 
     let currentTimeline: gsap.core.Timeline | null = null;

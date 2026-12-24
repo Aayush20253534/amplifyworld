@@ -13,8 +13,8 @@ export function siteOrigin(env: Partial<NodeJS.ProcessEnv> = process.env): URL |
   if (env.VERCEL_ENV !== "production" && env.SITE_INDEXING_ENABLED !== "true") return null;
   // Render the official canonical URLs in production even when the optional
   // indexing flag and URL variable have not been configured in Vercel.
-  const raw = env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    (env.VERCEL_ENV === "production" ? "https://www.amplifyworld.in" : "");
+  // Production always uses the official public domain, never a Vercel preview URL.
+  const raw = env.VERCEL_ENV === "production" ? "https://www.amplifyworld.in" : env.NEXT_PUBLIC_SITE_URL?.trim() || "";
   if (!raw || raw.length > 300) return null;
   try {
     const url = new URL(raw);
@@ -33,7 +33,7 @@ export function absolutePublicUrl(path = "/", env: Partial<NodeJS.ProcessEnv> = 
   if (!origin || !path.startsWith("/") || path.startsWith("//") || path.includes("?") || path.includes("#")) return null;
   return new URL(path, origin).href;
 }
-export const marketingRoutes = ["/", "/about", "/services", "/prayagraj", "/contact", "/work", "/clients", ...seoLandings.map(page=>page.path), "/branding", ...brandingOfferings.map(item => brandingPath(item.id)), ...serviceGuides.map(guide => "/services/" + guide.slug)];
+export const marketingRoutes = ["/", "/about", "/services", "/prayagraj", "/contact", "/work", "/clients", "/sitemap", ...seoLandings.map(page=>page.path), "/branding", ...brandingOfferings.map(item => brandingPath(item.id)), ...serviceGuides.map(guide => "/services/" + guide.slug)];
 
 export function structuredEntity(json: Record<string, unknown>) {
   // JSON-LD is first-party server-owned data; escape HTML-sensitive characters.
@@ -49,6 +49,6 @@ export function marketingWebPage(path: (typeof marketingRoutes)[number], title: 
     "@id": url + "#webpage",
     url, name: title, description,
     isPartOf: { "@id": root + "#website" },
-    inLanguage: "en"
+    inLanguage: "en-IN"
   };
 }

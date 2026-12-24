@@ -10,10 +10,10 @@ test("home renders the production cinematic hero without removing other sections
   assert.match(read("components/home/home-sections.tsx"), /id="services"/);
   assert.match(read("components/home/home-sections.tsx"), /id="process"/);
   const hero = read("components/home/home-hero.tsx");
-  assert.match(hero, /We Amplify/);
-  assert.match(hero, /Your Business Growth/);
+  assert.match(hero, /Digital Marketing Agency/);
+  assert.match(hero, /Built for Business Growth/);
   assert.match(hero, /Talk to Amplify World/);
-  assert.match(hero, /\/portfolio/);
+  assert.match(hero, /\/work/);
 });
 
 test("scene uses all four ordered milestones, authentic assets, and exposes controls", () => {

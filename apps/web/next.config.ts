@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
+  trailingSlash: false,
+  images: { minimumCacheTTL: 86400 },
   async redirects() {
     return [
       { source: "/portfolio", destination: "/clients", permanent: true },
@@ -22,6 +25,9 @@ const nextConfig: NextConfig = {
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" }
       ]
+    }, {
+      source: "/admin/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
     }];
   }
 };

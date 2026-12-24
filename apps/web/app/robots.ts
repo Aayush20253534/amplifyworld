@@ -12,10 +12,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Public marketing pages are discoverable; exclude private and API paths.
-      disallow: ["/admin", "/api"]
+      // Allow crawlers to see the admin noindex directive; protect data via authorization.
+      disallow: ["/api/"]
     },
-    sitemap: absolutePublicUrl("/sitemap.xml") ?? undefined,
-    host: origin.origin
+    sitemap: absolutePublicUrl("/sitemap.xml") ?? undefined
   };
 }

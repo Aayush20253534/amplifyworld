@@ -135,6 +135,7 @@ export function SiteFooter() {
         <div className="aw-footer-bottom">
           <nav aria-label="Legal and help" className="aw-footer-legal">
             <Link href="/services#services-faq-title">FAQs</Link>
+            <Link href="/sitemap">Sitemap</Link>
             {privacy ? <a href={privacy}>Privacy Policy</a> : <span title="Approved privacy policy not yet published">Privacy Policy</span>}
             <CookiePreferences />
             {terms ? <a href={terms}>Terms &amp; Conditions</a> : <span title="Approved terms not yet published">Terms &amp; Conditions</span>}

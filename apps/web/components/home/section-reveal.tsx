@@ -24,16 +24,16 @@ export function SectionReveal({ children, className = "" }: { children: ReactNod
     const context = gsap.context(() => {
       const animation = gsap.fromTo(
         items,
-        { autoAlpha: 0, y: 12 },
+        { opacity: 0.7, y: 8 },
         { autoAlpha: 1, y: 0, duration: 0.56, stagger: 0.06,
-          ease: "power3.out", paused: true, clearProps: "opacity,visibility,transform" }
+          ease: "power3.out", paused: true, immediateRender: false, clearProps: "opacity,visibility,transform" }
       );
       observer = new IntersectionObserver(([entry]) => {
         if (!entry?.isIntersecting || stopped) return;
         stopped = true;
         animation.play();
         observer?.disconnect();
-      }, { threshold: 0.15 });
+      }, { threshold: 0.01 });
       observer.observe(section);
     }, section);
 

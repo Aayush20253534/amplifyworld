@@ -85,7 +85,7 @@ export function WorkShowcase() {
     </nav>
 
     <section id="websites" className="content-shell work-section">
-      <SectionIntro label="Websites & Apps" title="Digital experiences designed to deliver." description="From retail storefronts to hospitality and education, explore published websites and the decisions behind them." href="/services#website" action="Explore Website Services" />
+      <SectionIntro label="Websites & Apps" title="Digital experiences designed to deliver." description="From retail storefronts to hospitality and education, explore published websites and the decisions behind them." href="/services/website-development" action="Explore Website Services" />
       <div className="work-websites">
         {portfolioProjects.map(site => <article className="work-website" key={site.id}>
           <Cover src={site.image} alt={site.imageAlt} />
@@ -103,12 +103,12 @@ export function WorkShowcase() {
     </section>
 
     <section id="social" className="work-band"><div className="content-shell work-section">
-      <SectionIntro label="Social Media Marketing" title="Brands with a recognizable presence." description="Explore published content and the original social channels for businesses we have worked with." href="/services#social" action="Explore Social Media Services" />
+      <SectionIntro label="Social Media Marketing" title="Brands with a recognizable presence." description="Explore published content and the original social channels for businesses we have worked with." href="/services/social-media-video" action="Explore Social Media Services" />
       <div className="work-social-grid">{social.map(project => <article className="work-social" key={project.id}>{project.poster && <Cover src={project.poster} alt={project.posterAlt ?? project.name} sizes="(max-width: 640px) 45vw, 24vw" />}<div className="work-card-copy"><h3>{project.name}</h3><p>{project.industry}</p>{(project.instagram || project.video) && <a href={project.instagram ?? project.video?.link} target="_blank" rel="noopener noreferrer">Instagram ↗</a>}</div></article>)}</div>
     </div></section>
 
     <section id="performance" className="content-shell work-section">
-      <SectionIntro label="Performance Marketing" title="Campaigns with measurable objectives." description="We connect media, creative and conversion tracking around business outcomes." href="/services#performance" action="Explore Performance Services" />
+      <SectionIntro label="Performance Marketing" title="Campaigns with measurable objectives." description="We connect media, creative and conversion tracking around business outcomes." href="/services/paid-ads-lead-generation" action="Explore Performance Services" />
       {measured.length ? <div className="work-metric-grid">{measured.map(project => <article className="work-metric" key={project.id}><h3>{project.name}</h3>{project.results?.map(result => <div key={result.label}><strong>{result.value}</strong><p>{result.label}</p><small>{result.period} · {result.source}</small></div>)}</article>)}</div> :
         <div className="work-empty"><p className="work-kicker">Results & reporting</p><h3>Verified campaign results are not published here yet.</h3><p>Speak with us about measurement, attribution and the reporting approach for your business.</p><Link href="/contact#consultation" className="work-action">Discuss a campaign →</Link></div>}
     </section>
@@ -119,12 +119,12 @@ export function WorkShowcase() {
     </div></section>
 
     <section id="search" className="content-shell work-section">
-      <SectionIntro label="SEO · AEO · GEO" title="Build a stronger foundation for discovery." description="Search visibility work with a focus on useful business information and discoverability." href="/services#seo-geo" action="Explore SEO Services" />
+      <SectionIntro label="SEO · AEO · GEO" title="Build a stronger foundation for discovery." description="Search visibility work with a focus on useful business information and discoverability." href="/services/seo" action="Explore SEO Services" />
       <div className="work-metric-grid">{search.map(project => <article className="work-metric" key={project.id}><p className="work-kicker">{project.industry}</p><h3>{project.name}</h3><p>{project.summary}</p><Tags tags={project.services} />{project.website && <a href={project.website} target="_blank" rel="noopener noreferrer">Visit website ↗</a>}<small>Traffic and ranking figures are not published.</small></article>)}</div>
     </section>
 
     <section id="branding" className="work-band"><div className="content-shell work-section">
-      <SectionIntro label="Branding & Identity" title="A consistent look across touchpoints." description="Selected brand communication and social creative examples. These showcases describe published content, not a claim of original logo or identity design." href="/services#content" action="Explore Branding & Content" />
+      <SectionIntro label="Branding & Identity" title="A consistent look across touchpoints." description="Selected brand communication and social creative examples. These showcases describe published content, not a claim of original logo or identity design." href="/branding" action="Explore Branding & Content" />
       <div className="work-brand-grid">{brandExamples.map(project => <article className="work-social" key={project.id}>{project.poster && <Cover src={project.poster} alt={project.posterAlt ?? project.name} sizes="(max-width: 640px) 45vw, 24vw" />}<div className="work-card-copy"><p className="work-kicker">Brand communication</p><h3>{project.name}</h3><p>{project.summary}</p><Tags tags={project.services} />{project.video && <a href={project.video.link} target="_blank" rel="noopener noreferrer">View creative ↗</a>}</div></article>)}</div>
     </div></section>
 
