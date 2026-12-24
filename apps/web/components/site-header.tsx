@@ -25,7 +25,7 @@ const solutionGroups = [
     { title: "Social Media Marketing", description: "Build a brand people want to follow.", id: "social" },
     { title: "Search Engine Optimisation (SEO)", description: "Be discoverable across search and AI answers.", id: "seo-geo" },
     { title: "Content Marketing", description: "Earn attention with useful brand stories.", id: "content" },
-    { title: "Influencer Marketing", description: "Explore creator-led brand storytelling.", id: "social" }
+    { title: "Influencer Marketing", description: "Explore creator-led brand storytelling.", id: "influencer" }
   ]},
   { title: "Channels & Build", items: [
     { title: "Website & Mobile App Development", description: "Digital experiences designed around users.", id: "website" },
@@ -120,20 +120,24 @@ export function SiteHeader() {
                     if (!event.currentTarget.contains(event.relatedTarget)) setSolutionsOpen(false);
                   }}
                 >
-                  <button
-                    ref={solutionsButtonRef}
-                    type="button"
-                    className="nav-solutions-trigger"
-                    aria-expanded={solutionsOpen}
-                    aria-controls="digital-performance-menu"
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setSolutionsOpen(open => !open)}
-                  >
-                    {item.label}
-                    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
-                      <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </button>
+                  <div className="nav-solutions-control">
+                    <Link href={item.href} className="nav-solutions-label" aria-current={active ? "page" : undefined} onClick={closeNavigation}>
+                      {item.label}
+                    </Link>
+                    <button
+                      ref={solutionsButtonRef}
+                      type="button"
+                      className="nav-solutions-trigger"
+                      aria-label="Digital & Performance menu"
+                      aria-expanded={solutionsOpen}
+                      aria-controls="digital-performance-menu"
+                      onClick={() => setSolutionsOpen(open => !open)}
+                    >
+                      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                        <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </button>
+                  </div>
                   <div className="nav-solutions-panel" id="digital-performance-menu" ref={solutionsPanelRef} hidden={!solutionsOpen}>
                     <div className="nav-solutions-inner">
                       <div className="nav-solutions-grid">

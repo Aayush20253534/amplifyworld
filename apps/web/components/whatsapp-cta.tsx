@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ContactIntent } from "@/lib/lead-events";
 
 type WhatsAppCtaProps = {
-  label: "Let's Grow" | "Talk to Amplify World";
+  label: "Let's Grow" | "Talk to Amplify World" | "WhatsApp us";
   intent?: ContactIntent;
   variant?: "small" | "large";
   className?: string;
