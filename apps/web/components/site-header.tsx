@@ -243,12 +243,12 @@ export function SiteHeader() {
             );
           })}
           <div className="mobile-contact">
-            <Link href="/contact" className="nav-talk-cta" onClick={closeNavigation}>Let&apos;s Talk <span aria-hidden="true">→</span></Link>
+            <Link href="/contact" className="nav-talk-cta" onClick={closeNavigation}><Image className="nav-talk-whatsapp" src="/design/icons/whatsapp.svg" alt="" aria-hidden="true" width={21} height={21} />Let&apos;s Talk <span aria-hidden="true">→</span></Link>
           </div>
         </nav>
 
         <div className="desktop-contact">
-          <Link href="/contact" className="nav-talk-cta" onClick={closeNavigation}>Let&apos;s Talk <span aria-hidden="true">→</span></Link>
+          <Link href="/contact" className="nav-talk-cta" onClick={closeNavigation}><Image className="nav-talk-whatsapp" src="/design/icons/whatsapp.svg" alt="" aria-hidden="true" width={21} height={21} />Let&apos;s Talk <span aria-hidden="true">→</span></Link>
         </div>
         <button
           ref={menuButtonRef}

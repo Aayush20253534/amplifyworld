@@ -1577,3 +1577,7 @@ body:has(.portfolio-page) .footer-invitation{display:none}
 .nav-talk-cta span{font-size:18px;line-height:1}
 @media(max-width:1099px){.nav-links .mobile-contact .nav-talk-cta{display:flex;width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.nav-talk-cta{transition:none}}
+
+/* WhatsApp mark in the desktop and mobile navigation contact CTA. */
+.nav-talk-cta{gap:9px}
+.nav-talk-cta .nav-talk-whatsapp{display:block;width:21px;height:21px;flex:0 0 21px;object-fit:contain;filter:brightness(0) invert(1)}
