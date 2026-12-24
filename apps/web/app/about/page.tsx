@@ -6,8 +6,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { SERVICES } from "@amplifyworld/shared";
 import { SectionReveal } from "@/components/home/section-reveal";
-import { serviceDetails } from "@/components/home/home-content";
+import { growthProcess, serviceDetails } from "@/components/home/home-content";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
+import { clientWork } from "@/components/portfolio/client-work-data";
+import { portfolioProjects } from "@/components/portfolio/portfolio-data";
 
 const pageDescription = "Meet the Prayagraj agency connecting creative production, search, paid marketing and web development. Learn how AmplifyWorld approaches a business project.";
 const canonical = absolutePublicUrl("/about");
@@ -63,6 +65,22 @@ const advantages = [
     description: "Clear conversations, shared priorities and room to improve."
   }
 ] as const;
+
+const founders = ["Ayush Thakur", "Ayush Kumar Jha", "Devraj"] as const;
+
+const industries = [
+  { title: "Fashion & Retail", examples: "Style Club, Fish Pond Aquarium", image: "/portfolio/style-club.webp" },
+  { title: "Food & Beverage", examples: "Rouché Café, La Vida, Barcode Varanasi", image: "/portfolio/reels/rouche.webp" },
+  { title: "Hospitality", examples: "CASA Hotel", image: "/portfolio/casa-de-grande.webp" },
+  { title: "Fragrance & Consumer Brands", examples: "Mealoney Perfumes", image: "/portfolio/reels/mealoney.webp" },
+  { title: "Education", examples: "Ignited Brains", image: "/portfolio/ignited-brains.webp" },
+  { title: "Automotive", examples: "Rovauto", image: "/portfolio/rovauto.webp" },
+  { title: "Healthcare", examples: "Lotus Family Dental", image: "/portfolio/lotus-family-dental.webp" },
+  { title: "Interior Design", examples: "Vriddhi Interior Designer", image: "/portfolio/vriddhi-interior.webp" }
+] as const;
+
+const additionalProjects = portfolioProjects.filter(project =>
+  ["big-mos", "ignited-brains", "rovauto", "lotus-family-dental"].includes(project.id));
 
 function AboutIcon({ name, className = "" }: { name: string; className?: string }) {
   return (
@@ -132,7 +150,7 @@ export default function AboutPage() {
 
       <div className="content-shell">
         <SectionReveal>
-          <section className="about-section about-story" aria-labelledby="about-story-title">
+          <section className="about-section about-story" id="who-we-are" aria-labelledby="about-story-title">
             <div className="about-story-intro" data-reveal>
               <p className="eyebrow">Who we are</p>
               <h2 id="about-story-title">We Build Brands <span className="gradient-text">That Scale.</span></h2>
@@ -228,6 +246,70 @@ export default function AboutPage() {
             </div>
           </section>
         </SectionReveal>
+
+        <section className="about-section about-menu-destination" id="leadership" aria-labelledby="about-leadership-title">
+          <div className="about-section-heading">
+            <p className="eyebrow">Our leadership</p>
+            <h2 id="about-leadership-title">Meet the <span className="gradient-text">Founders.</span></h2>
+            <p>The team behind AmplifyWorld, bringing strategy, technology and creative execution together.</p>
+          </div>
+          <div className="about-destination-grid about-leadership-grid">
+            {founders.map(name => <article className="about-destination-card" key={name}>
+              <span className="about-founder-monogram" aria-hidden="true">{name.split(" ").map(part => part[0]).join("")}</span>
+              <h3>{name}</h3><p>Co-founder</p>
+            </article>)}
+          </div>
+        </section>
+
+        <section className="about-section about-menu-destination" id="how-we-work" aria-labelledby="about-process-title">
+          <div className="about-section-heading">
+            <p className="eyebrow">How we work</p>
+            <h2 id="about-process-title">From the first conversation <span className="gradient-text">to delivery.</span></h2>
+            <p>Four connected steps, with a clear direction and room to improve at every stage.</p>
+          </div>
+          <ol className="about-destination-grid about-process-list">
+            {growthProcess.map(step => <li className="about-destination-card" key={step.id}>
+              <span className="about-step-number">{step.number}</span><AboutIcon name={step.icon} />
+              <h3>{step.title}</h3><p>{step.description}</p>
+            </li>)}
+          </ol>
+          <Link className="about-secondary-action" href="/services#services-process-title">Explore our growth roadmap <span aria-hidden="true">↗</span></Link>
+        </section>
+
+        <section className="about-section about-menu-destination" id="our-clients" aria-labelledby="about-clients-title">
+          <div className="about-section-heading">
+            <p className="eyebrow">The proof</p>
+            <h2 id="about-clients-title">Brands we have <span className="gradient-text">worked with.</span></h2>
+            <p>Explore the businesses and published projects in our portfolio.</p>
+          </div>
+          <div className="about-destination-grid about-client-roster">
+            {clientWork.map(client => <article className="about-destination-card" key={client.id}>
+              <h3>{client.name}</h3><p>{client.industry}</p>
+              {client.website ? <a href={client.website} target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a> :
+               client.instagram ? <a href={client.instagram} target="_blank" rel="noopener noreferrer">View Instagram <span aria-hidden="true">↗</span></a> : null}
+            </article>)}
+            {additionalProjects.map(project => <article className="about-destination-card" key={project.id}>
+              <h3>{project.title}</h3><p>{project.category}</p>
+              <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
+            </article>)}
+          </div>
+          <Link className="about-secondary-action" href="/portfolio#client-work">View sample work <span aria-hidden="true">↗</span></Link>
+        </section>
+
+        <section className="about-section about-menu-destination" id="industries" aria-labelledby="about-industries-title">
+          <div className="about-section-heading">
+            <p className="eyebrow">Industries we serve</p>
+            <h2 id="about-industries-title">Different industries. <span className="gradient-text">One growth mindset.</span></h2>
+            <p>Examples of the sectors represented in our published work.</p>
+          </div>
+          <div className="about-destination-grid about-industries-grid">
+            {industries.map(industry => <article className="about-destination-card about-industry-card" key={industry.title}>
+              <div className="about-industry-image"><Image src={industry.image} alt="" fill sizes="(max-width: 639px) 90vw, (max-width: 1099px) 44vw, 25vw" /></div>
+              <div className="about-industry-copy"><h3>{industry.title}</h3><p>{industry.examples}</p></div>
+            </article>)}
+          </div>
+          <Link className="about-secondary-action" href="/contact">Discuss your industry <span aria-hidden="true">↗</span></Link>
+        </section>
 
         <SectionReveal>
           <section className="about-final-cta" aria-labelledby="about-final-title" data-reveal>

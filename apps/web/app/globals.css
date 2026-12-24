@@ -1653,3 +1653,27 @@ body:has(.blog-page) .footer-invitation{display:none}
 .nav-solutions:has(.nav-solutions-trigger[aria-expanded="true"]) .nav-solutions-label{color:#ed80ff}
 @media(min-width:1100px){.nav-solutions-control .nav-solutions-trigger{min-width:26px}.nav-links{gap:clamp(10px,1.3vw,22px)}}
 @media(max-width:1099px){.nav-solutions-control{width:100%;gap:3px}.nav-links .nav-solutions-label{flex:1;min-width:0;white-space:normal}.nav-solutions-control .nav-solutions-trigger{width:44px;min-width:44px;flex:0 0 44px;border:1px solid #513166}}
+
+/* Functional destinations for the About mega navigation. */
+.about-menu-destination,.about-page #who-we-are,.contact-page #consultation{scroll-margin-top:100px}
+.about-destination-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.about-leadership-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.about-destination-card{min-width:0;padding:24px;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--glass)}
+.about-destination-card h3{margin:16px 0 8px;color:var(--text);font-size:18px}
+.about-destination-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.about-founder-monogram{display:grid;place-items:center;width:64px;height:64px;border:1px solid #8050a2;border-radius:50%;background:linear-gradient(135deg,#411466,#1b0e2b);color:#edb7ff;font-weight:800;font-size:23px}
+.about-step-number{display:block;color:#e5adff;letter-spacing:.13em;font-size:12px;font-weight:800;margin-bottom:16px}
+.about-client-roster h3{margin-top:0}
+.about-client-roster a{display:inline-block;margin-top:14px;color:#e9b2ff;font-size:13px;font-weight:700;padding:6px 0}
+.about-client-roster a:hover{text-decoration:underline}
+.about-industry-card{padding:0;overflow:hidden}
+.about-industry-image{position:relative;aspect-ratio:1.65;background:#160f22}
+.about-industry-image img{object-fit:cover;object-position:center}
+.about-industry-copy{padding:18px}
+.about-industry-copy h3{margin:0 0 8px}
+.about-menu-destination>.about-secondary-action{margin-top:24px}
+.contact-consultation .contact-card{background:radial-gradient(ellipse at 90% 20%,#48166b66,transparent 70%),var(--surface)}
+.contact-consultation .contact-card p:not(.eyebrow){max-width:680px}
+@media(min-width:1100px) and (max-width:1240px){.nav-links{gap:9px;font-size:12px}.nav-solutions-control .nav-solutions-trigger{min-width:23px;padding-inline:3px}.site-brand{width:184px}}
+@media(max-width:1099px){.about-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:639px){.about-destination-grid{grid-template-columns:1fr;gap:12px}.about-destination-card:not(.about-industry-card){padding:20px}}

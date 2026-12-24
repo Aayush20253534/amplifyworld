@@ -89,6 +89,18 @@ export default function ContactPage() {
           </section>
         </SectionReveal>
 
+        <section className="contact-section contact-consultation" id="consultation" aria-labelledby="consultation-title">
+          <div className="contact-card">
+            <p className="eyebrow">Book a consultation</p>
+            <h2 id="consultation-title">Let's discuss <span className="gradient-text">your growth.</span></h2>
+            <p>Request a strategy conversation about your business, priorities and next steps. Our team can confirm an available time with you directly.</p>
+            <div className="contact-actions">
+              <WhatsAppCta label="Talk to Amplify World" intent="consultation" />
+              <a className="contact-secondary" href="#inquiry">Share your requirements <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </section>
+
         <section className="contact-section contact-form-section" id="inquiry" aria-labelledby="inquiry-title">
           <div className="contact-grid">
             <ContactInquiry />
