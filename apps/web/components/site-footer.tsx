@@ -73,7 +73,7 @@ export function SiteFooter() {
             </div>
           </div>
           <div className="aw-proof-item">
-            <p className="aw-proof-label">{recognisedPartners ? "Recognised Partner" : "Platforms We Work With"}</p>
+            <p className="aw-proof-label">Recognised Partner</p>
             <div className="aw-platforms aw-platform-logos">
               {recognisedPartners && googlePartnerProfile && metaPartnerProfile && googlePartnerBadge && metaPartnerBadge ? <>
                 <a className="aw-platform-badge" href={googlePartnerProfile} target="_blank" rel="noopener noreferrer"><Image src={googlePartnerBadge} alt="Google Partner" width={140} height={60} unoptimized /></a>
