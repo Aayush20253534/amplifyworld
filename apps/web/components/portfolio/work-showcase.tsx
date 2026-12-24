@@ -138,6 +138,6 @@ export function WorkShowcase() {
       <SectionIntro label="Yet To See The Light · Unreleased" title="More work is waiting for its moment." description="New creative and concepts will appear here when cleared for public release." />
       <div className="work-empty work-unreleased"><p className="work-kicker">Coming soon</p><h3>No unreleased projects have been approved for display.</h3><p>Explore our published work in the meantime.</p><a href="#websites" className="work-action">Back to published work ↑</a></div>
     </div></section>
-    <section className="content-shell work-final"><p className="eyebrow">Your next project</p><h2>Let's create <span className="gradient-text">something meaningful.</span></h2><p>Tell us what you want to achieve. We can discuss the right strategy and execution for your business.</p><Link className="work-action work-primary" href="/contact#consultation">Book a Consultation →</Link></section>
+    <section className="content-shell work-final"><p className="eyebrow">Your next project</p><h2>Let&apos;s create <span className="gradient-text">something meaningful.</span></h2><p>Tell us what you want to achieve. We can discuss the right strategy and execution for your business.</p><Link className="work-action work-primary" href="/contact#consultation">Book a Consultation →</Link></section>
   </main>;
 }
