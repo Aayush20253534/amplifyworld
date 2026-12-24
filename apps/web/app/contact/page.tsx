@@ -131,7 +131,7 @@ export default function ContactPage() {
             <p>Let’s build a thoughtful path to growth through strategy, technology and marketing.</p>
             <div className="contact-actions">
               <WhatsAppCta label="Talk to Amplify World" />
-              <Link className="contact-secondary" href="/portfolio">Explore Our Work <span aria-hidden="true">↗</span></Link>
+              <Link className="contact-secondary" href="/clients">Explore Our Work <span aria-hidden="true">↗</span></Link>
             </div>
             {!whatsappAvailable && <p className="contact-availability">WhatsApp is awaiting a verified business number.</p>}
           </section>

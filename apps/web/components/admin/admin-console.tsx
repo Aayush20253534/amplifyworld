@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type Actor = { id: string; role: "ADMIN" | "EDITOR" };
-type ContentKind = "posts" | "projects";
 type Category = { id: string; name: string; slug: string };
 type Content = Record<string, string | null | undefined> & { id: string; slug: string; status: string };
 type Editor = Record<string, string>;
@@ -13,7 +12,6 @@ const clientId = process.env.NEXT_PUBLIC_ADMIN_OIDC_CLIENT_ID;
 const authorizeUrl = process.env.NEXT_PUBLIC_ADMIN_OIDC_AUTH_URL;
 const tokenUrl = process.env.NEXT_PUBLIC_ADMIN_OIDC_TOKEN_URL;
 const identityReady = !!(apiOrigin && clientId && authorizeUrl && tokenUrl);
-const postFields = ["slug", "title", "excerpt", "body", "categoryId", "coverImageUrl", "coverImageAlt", "seoTitle", "seoDescription"];
 const projectFields = ["slug", "name", "description", "body", "clientName", "websiteUrl", "seoTitle", "seoDescription"];
 
 function isSafeEndpoint(url: string) {
@@ -77,7 +75,7 @@ export function AdminConsole() {
   const callbackStarted=useRef(false);
   const [token,setToken]=useState("");
   const [actor,setActor]=useState<Actor|null>(null);
-  const [kind,setKind]=useState<ContentKind>("posts");
+  const kind = "projects";
   const [items,setItems]=useState<Content[]>([]);
   const [categories,setCategories]=useState<Category[]>([]);
   const [editor,setEditor]=useState<Editor>({});
@@ -102,8 +100,8 @@ export function AdminConsole() {
     return json as Record<string,unknown>;
   },[]);
 
-  const refresh=useCallback(async (access:string, currentKind:ContentKind)=>{
-    const [records,taxonomy]=await Promise.all([request(access,currentKind),request(access,"categories")]);
+  const refresh=useCallback(async (access:string)=>{
+    const [records,taxonomy]=await Promise.all([request(access,"projects"),request(access,"categories")]);
     setItems(Array.isArray(records.items)?records.items as Content[]:[]);
     setCategories(Array.isArray(taxonomy.items)?taxonomy.items as Category[]:[]);
   },[request]);
@@ -117,27 +115,23 @@ export function AdminConsole() {
       const identity=data.actor as Actor;
       if (!identity || !["ADMIN","EDITOR"].includes(identity.role)) throw new Error("No active administrator role.");
       setToken(access);setActor(identity);
-      await refresh(access,"posts");
+      await refresh(access);
     }).catch(err=>setNotice(err instanceof Error?err.message:"Sign-in could not be completed."));
   },[refresh,request]);
 
-  const switchKind=(next:ContentKind)=>{
-    setKind(next);setEditing(null);setEditor({});setNotice("");
-    if (token) void refresh(token,next).catch(()=>setNotice("Content could not be loaded."));
-  };
   const modify=async (path:string,method:"POST"|"PATCH",body:unknown)=>{
     if (!token || busy) return;
     setBusy(true);setNotice("");
     try {
       await request(token,path,{method,body:JSON.stringify(body)});
-      await refresh(token,kind);
+      await refresh(token);
       setNotice("The change was saved and audited.");
       setEditor({});setEditing(null);
     }catch(e){setNotice(e instanceof Error?e.message:"The change was not saved.");}
     finally {setBusy(false);}
   };
   const submit=()=>{
-    const allow=kind==="posts"?postFields:projectFields;
+    const allow=projectFields;
     const fields=Object.fromEntries(allow.filter(field=>editor[field]!==undefined).map(field=>[field,editor[field]]));
     if (!fields.slug && !editing) {setNotice("A slug is required.");return;}
     void modify(editing?kind+"/"+editing:kind,editing?"PATCH":"POST",fields);
@@ -176,15 +170,14 @@ export function AdminConsole() {
       </button>
     </div>:<>
       <nav className="admin-tabs" aria-label="Content type">
-        <button aria-pressed={kind==="posts"} onClick={()=>switchKind("posts")}>Blog articles</button>
-        <button aria-pressed={kind==="projects"} onClick={()=>switchKind("projects")}>Portfolio projects</button>
+        <button type="button" aria-pressed="true" onClick={()=>{if(token) void refresh(token).catch(()=>setNotice("Content could not be loaded."));}}>Client projects</button>
         {actor.role==="ADMIN"?<button onClick={()=>{void showAudit();}}>Recent audit events</button>:null}
       </nav>
       <div className="admin-grid">
         <div className="admin-panel">
           <h2>{editing?"Edit draft":"New draft"}</h2>
           <p>Plain text or Markdown only. Never add unverified claims or personal data.</p>
-          {(kind==="posts"?postFields:projectFields).map(field=><label className="admin-field" key={field}>
+          {(projectFields).map(field=><label className="admin-field" key={field}>
             <span>{field}</span>
             {field==="categoryId"?<select value={editor[field]??""} onChange={e=>setEditor(p=>({...p,[field]:e.target.value}))}>
               <option value="">Choose a category</option>{categories.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
@@ -196,17 +189,17 @@ export function AdminConsole() {
           {editing?<button disabled={busy} onClick={()=>{setEditing(null);setEditor({});}}>Cancel edit</button>:null}</div>
         </div>
         <div className="admin-panel">
-          <h2>{kind==="posts"?"Article drafts and releases":"Portfolio drafts and releases"}</h2>
+          <h2>Client drafts and releases</h2>
           <div className="admin-records">{items.map(item=><article key={item.id} className="admin-record">
             <div><strong>{item.title||item.name||item.slug}</strong><p>{item.slug}</p>
               <small>{item.status} · {new Date(item.updatedAt??0).toLocaleDateString()}</small></div>
             <div className="admin-actions">
               {item.status==="DRAFT"?<button disabled={busy} onClick={()=>{
-                const fields=kind==="posts"?postFields:projectFields;
+                const fields=projectFields;
                 setEditor(Object.fromEntries(fields.map(f=>[f,item[f]??""])));setEditing(item.id);
               }}>Edit</button>:null}
               {actor.role==="ADMIN"?<>
-                {kind==="projects"&&item.status==="DRAFT"&&!item.claimsReviewedAt?
+                {item.status==="DRAFT"&&!item.claimsReviewedAt?
                   <button disabled={busy} onClick={()=>void runAction(item.id,"review")}>Review claims</button>:null}
                 {item.status==="DRAFT"?<button disabled={busy} onClick={()=>void runAction(item.id,"publish")}>Publish</button>:null}
                 {item.status==="PUBLISHED"?<button disabled={busy} onClick={()=>void runAction(item.id,"unpublish")}>Unpublish</button>:null}

@@ -88,7 +88,7 @@ export function ClientWorkGallery() {
   return (
     <section id="client-work" className={`content-shell ${styles.section}`} aria-labelledby="client-work-title">
       <div className={styles.sectionHead}>
-        <div><p className="eyebrow">The portfolio</p><h2 id="client-work-title">Client stories<span>.</span></h2></div>
+        <div><p className="eyebrow">Our clients</p><h2 id="client-work-title">Client stories<span>.</span></h2></div>
         <p>Explore the creative, meet the brands, and watch the original reels on Instagram.</p>
       </div>
       <div className={styles.filterbar}>

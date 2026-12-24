@@ -10,8 +10,7 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Digital & Performance" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/blog", label: "Blog" },
+  { href: "/clients", label: "Clients" },
   { href: "/contact", label: "Contact" }
 ] as const;
 
@@ -48,7 +47,7 @@ const aboutGroups = [
   ]},
   { title: "The Proof", items: [
     { title: "Our Clients", description: "Explore the brands we have worked with.", href: "/about#our-clients" },
-    { title: "Sample Work", description: "Explore our published projects.", href: "/portfolio#client-work" },
+    { title: "Sample Work", description: "Explore our published projects.", href: "/clients#client-work" },
     { title: "Industries We Serve", description: "Experience across diverse business sectors.", href: "/about#industries" }
   ]},
   { title: "Talk to Us", items: [
@@ -70,7 +69,7 @@ const menus: Record<MegaMenu, { id: string; groups: readonly MenuGroup[]; featur
     id: "digital-performance-menu", groups: solutionGroups,
     features: [
       { title: "Who We Are?", kicker: "The agency", href: "/about", image: "/design/artwork/editorial-strategy-640.webp" },
-      { title: "Sample Work", kicker: "Portfolio", href: "/portfolio", image: "/portfolio/style-club.webp" }
+      { title: "Sample Work", kicker: "Clients", href: "/clients", image: "/portfolio/style-club.webp" }
     ],
     allLabel: "All digital & performance solutions", allHref: "/services"
   }

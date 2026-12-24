@@ -9,7 +9,7 @@ test("Marketing routes have truthful canonical and structured metadata",()=>{
   assert.match(content,/openGraph:/);
   assert.match(content,/StructuredData/);
  }
- for(const p of ["app/blog/page.tsx","app/portfolio/page.tsx","app/admin/page.tsx"]){
+ for(const p of ["app/clients/page.tsx","app/admin/page.tsx"]){
   assert.match(read(p),/index: false/);
  }
 });
@@ -18,5 +18,5 @@ test("Preview routing, late motion and image priority are safe",()=>{
  assert.match(read("app/sitemap.ts"),/marketingRoutes/);
  assert.match(read("components/home/section-reveal.tsx"),/observer\?\.disconnect/);
  assert.match(read("components/home/section-reveal.tsx"),/motion.removeEventListener/);
- assert.match(read("app/portfolio/page.tsx"),/loading="lazy"/);
+ assert.match(read("app/clients/page.tsx"),/loading="lazy"/);
 });

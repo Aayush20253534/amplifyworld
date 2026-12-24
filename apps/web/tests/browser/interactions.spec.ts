@@ -13,13 +13,13 @@ test.describe("Module 16 keyboard, motion and functional regressions", () => {
     await expect(page.getByRole("button", { name: "Open navigation" })).toBeFocused();
     await expect(page.getByRole("button", { name: "Open navigation" })).toHaveAttribute("aria-expanded", "false");
     await page.getByRole("button", { name: "Open navigation" }).click();
-    await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Portfolio" }).click();
-    await expect(page).toHaveURL(/\/portfolio$/);
+    await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Clients" }).click();
+    await expect(page).toHaveURL(/\/clients$/);
     await expect(page.getByRole("button", { name: "Open navigation" })).toHaveAttribute("aria-expanded", "false");
   });
 
   test("portfolio keyboard filters keep one client gallery and preserve website links", async ({ page }) => {
-    await page.goto("/portfolio");
+    await page.goto("/clients");
     const gallery = page.locator("#client-work");
     await expect(gallery.getByRole("article")).toHaveCount(9);
     await expect(page.getByRole("region", { name: /Portfolio projects/ })).toHaveCount(0);
@@ -32,38 +32,6 @@ test.describe("Module 16 keyboard, motion and functional regressions", () => {
     await expect(styleClub.getByRole("link", { name: "Visit website" })).toHaveAttribute("href", "https://www.styleclub.fashion/");
     await expect(gallery.getByRole("article", { name: "Mealoney Perfumes" })).toHaveCount(0);
     await expect(gallery.getByRole("article", { name: "Vriddhi Interior Designer" })).toBeVisible();
-  });
-
-  test("blog inline reader keeps same URL path, history Back/Forward, TOC and focus", async ({ page }) => {
-    await page.goto("/blog");
-    await expect(page.getByText("4 articles found")).toBeVisible();
-    await page.locator(".blog-card").first().click();
-    await expect(page).toHaveURL(/\/blog\?article=/);
-    const article = page.getByRole("article", { name: /A clearer path from search/i });
-    await expect(article).toBeVisible();
-    await expect(article.getByRole("heading", { level: 2 })).toBeFocused();
-    await expect(page.getByRole("navigation", { name: "In this article" }).getByRole("link").first()).toHaveAttribute("href", /^#article-section-/);
-    await page.goBack();
-    await expect(page).toHaveURL(/\/blog$/);
-    await expect(page.locator(".blog-reader-placeholder")).toHaveCount(1);
-    await page.goForward();
-    await expect(page).toHaveURL(/\/blog\?article=/);
-    await expect(article).toBeVisible();
-    await page.getByRole("button", { name: "Back to articles" }).click();
-    await expect(page).toHaveURL(/\/blog$/);
-    await page.getByRole("searchbox", { name: "Search articles" }).fill("never-matching-query-999");
-    await expect(page.getByText("No matching articles")).toBeVisible();
-    await page.getByRole("button", { name: "Clear filters" }).click();
-    await expect(page.getByText("4 articles found")).toBeVisible();
-  });
-
-  test("direct sample article and unavailable slug stay honest", async ({ page }) => {
-    await page.goto("/blog?article=search");
-    await expect(page.getByRole("article", { name: /A clearer path from search/i })).toBeVisible();
-    await page.goto("/blog?article=does-not-exist");
-    await expect(page.getByRole("heading", { name: "Article unavailable" })).toBeVisible();
-    await page.getByRole("button", { name: "Back to articles" }).click();
-    await expect(page).toHaveURL(/\/blog$/);
   });
 
   test("reduced motion and keyboard skip are usable without a spinning WebGL scene", async ({ page }) => {

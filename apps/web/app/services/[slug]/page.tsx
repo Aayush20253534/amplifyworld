@@ -56,14 +56,14 @@ export default async function ServicePage(props: Props) {
     </section>
     <section className="guide-example"><h2>{guide.example[0]}</h2><p>{guide.example[1]}</p></section>
     {guide.slug === "website-development" && <section aria-labelledby="published-work">
-      <h2 id="published-work">Two websites from our published portfolio</h2>
+      <h2 id="published-work">Two websites from our published client work</h2>
       <div className="guide-grid">{portfolioProjects.filter(project => project.id === "style-club" || project.id === "casa-de-grande").map(project =>
         <article className="guide-card" key={project.id}>
           <h3>{project.title}</h3><p>{project.objective}</p>
           <a href={project.websiteUrl}>Visit {project.title}</a>
         </article>
       )}</div>
-      <p><Link href="/portfolio#client-work">View the project details in our portfolio</Link></p>
+      <p><Link href="/clients#client-work">View the project details in our client showcase</Link></p>
     </section>}
     <section aria-labelledby="questions"><h2 id="questions">Questions about {guide.name.toLowerCase()}</h2>
       {guide.faqs.map(([question, answer]) => <details className="guide-question" key={question}>

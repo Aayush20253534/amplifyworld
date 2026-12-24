@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [{ source: "/portfolio", destination: "/clients", permanent: true }];
+  },
   async headers() {
     return [{
       source: "/:path*",

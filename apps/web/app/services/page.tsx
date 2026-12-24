@@ -84,7 +84,7 @@ export default function ServicesPage() {
             <p className="services-hero-description">Eleven connected services for visibility, acquisition and conversion. Together, we set business objectives, plan the work and track the progress that matters.</p>
             <div className="services-actions">
               <Link className="services-button services-button-primary" href="/contact?intent=consultation">Book a 30 min strategy call <span aria-hidden="true">→</span></Link>
-              <Link className="services-button services-button-outline" href="/portfolio">See growth work</Link>
+              <Link className="services-button services-button-outline" href="/clients">See growth work</Link>
             </div>
           </div>
           <nav className="services-hero-index" aria-label="Explore services">
@@ -144,9 +144,9 @@ export default function ServicesPage() {
 
       <section className="services-section services-proof" aria-labelledby="services-proof-title">
         <div className="content-shell">
-          <div className="services-section-heading"><div><p className="eyebrow">Proof</p><h2 id="services-proof-title">Growth work, <span className="gradient-text">built for real businesses.</span></h2></div><p>Explore examples from our published portfolio across retail, hospitality and education.</p></div>
-          <div className="services-project-grid">{featured.map(project => <article className="services-project" key={project.id}><div className="services-project-image"><Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 24vw" /></div><div className="services-project-copy"><span className="services-kicker">{project.category}</span><h3>{project.title}</h3><p>{project.summary}</p><Link href="/portfolio#client-work">View portfolio <span aria-hidden="true">↗</span></Link></div></article>)}</div>
-          <Link href="/portfolio" className="services-button services-button-outline services-view-work">View all work <span aria-hidden="true">→</span></Link>
+          <div className="services-section-heading"><div><p className="eyebrow">Proof</p><h2 id="services-proof-title">Growth work, <span className="gradient-text">built for real businesses.</span></h2></div><p>Explore examples from our published client work across retail, hospitality and education.</p></div>
+          <div className="services-project-grid">{featured.map(project => <article className="services-project" key={project.id}><div className="services-project-image"><Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 24vw" /></div><div className="services-project-copy"><span className="services-kicker">{project.category}</span><h3>{project.title}</h3><p>{project.summary}</p><Link href="/clients#client-work">View client work <span aria-hidden="true">↗</span></Link></div></article>)}</div>
+          <Link href="/clients" className="services-button services-button-outline services-view-work">View all work <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 

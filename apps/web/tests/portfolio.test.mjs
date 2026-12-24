@@ -6,7 +6,7 @@ const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 
 test("Portfolio has a real page, approved hero and server metadata", () => {
-  const page = read("app/portfolio/page.tsx");
+  const page = read("app/clients/page.tsx");
   for (const token of ["export const metadata", "<ClientWorkGallery />", "portfolio-hero", "Projects", "/contact", "portfolio-process", "portfolio-final-cta"]) {
     assert.ok(page.includes(token), token);
   }
@@ -88,7 +88,7 @@ test("Responsive 3D carousel supports reduced-motion and missing-media/loading f
   for (const selector of [".portfolio-card-active", ".portfolio-card-next", ".portfolio-card-previous", ".portfolio-mini-rail", ".portfolio-detail-dialog", ".portfolio-media-unavailable", "@media (prefers-reduced-motion: reduce)"]) {
     assert.ok(css.includes(selector), selector);
   }
-  assert.ok(existsSync(new URL("app/portfolio/loading.tsx", root)));
+  assert.ok(existsSync(new URL("app/clients/loading.tsx", root)));
   assert.match(read("components/portfolio/portfolio-gallery.tsx"), /onError=\{\(\) => setFailed\(true\)\}/);
 });
 

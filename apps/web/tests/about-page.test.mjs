@@ -37,7 +37,7 @@ test("About page keeps useful CTA navigation when WhatsApp is unconfigured", () 
   const page = read("app/about/page.tsx");
   assert.match(page, /href="\/#services"/);
   assert.match(page, /href="\/contact"/);
-  assert.match(page, /href="\/portfolio"/);
+  assert.match(page, /href="\/clients"/);
   assert.match(page, /WhatsAppCta label="Talk to Amplify World"/);
   assert.ok(!page.includes("9999999999"));
 });

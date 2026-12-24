@@ -11,7 +11,7 @@ test("About mega menu has all nine links, two features and working destinations"
   await expect(panel.locator(".nav-solution-link")).toHaveCount(9);
   await expect(panel.locator(".nav-solutions-feature")).toHaveCount(2);
   await expect(panel.getByRole("heading", { name: "The Proof" })).toBeVisible();
-  const targets = ["/about#who-we-are", "/about#leadership", "/about#how-we-work", "/services", "/about#our-clients", "/portfolio#client-work", "/about#industries", "/contact", "/contact#consultation"];
+  const targets = ["/about#who-we-are", "/about#leadership", "/about#how-we-work", "/services", "/about#our-clients", "/clients#client-work", "/about#industries", "/contact", "/contact#consultation"];
   for (const [i, target] of targets.entries()) {
     await expect(panel.locator(".nav-solution-link").nth(i)).toHaveAttribute("href", target);
   }

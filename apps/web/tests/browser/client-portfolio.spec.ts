@@ -7,7 +7,7 @@ test("featured portfolio is responsive and loads the venue preview only on reque
     videoRequests.push(route.request().url());
     return route.abort();
   });
-  await page.goto("/portfolio");
+  await page.goto("/clients");
   const section = page.locator("#client-work");
   await expect(section.getByRole("article")).toHaveCount(9);
   await expect(section.locator("article img")).toHaveCount(9);
@@ -35,7 +35,7 @@ test("featured portfolio is responsive and loads the venue preview only on reque
 test("wide portfolio keeps reel covers compact and reveals later cards as they enter view", async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/portfolio");
+  await page.goto("/clients");
   const section = page.locator("#client-work");
   const first = section.getByRole("article", { name: "Style Club" });
   const last = section.getByRole("article", { name: "Vriddhi Interior Designer" });

@@ -7,7 +7,7 @@ import styles from "@/components/portfolio/client-work.module.css";
 import { SectionReveal } from "@/components/home/section-reveal";
 
 export const metadata: Metadata = {
-  title: "Our Portfolio",
+  title: "Our Clients",
   description: "Explore AmplifyWorld’s social creative, client work and websites across retail, cafés and hospitality.",
   robots: { index: false, follow: true }
 };
@@ -19,13 +19,13 @@ const process = [
   { label: "Grow", icon: "growth", detail: "Review, refine and build on what works." }
 ];
 
-export default function PortfolioPage() {
+export default function ClientsPage() {
   return (
     <main className="portfolio-page">
       <section className={styles.hero} data-portfolio-hero aria-labelledby="portfolio-hero-heading">
         <div className={`content-shell ${styles.heroLayout}`}>
           <div className={styles.heroCopy}>
-            <p className="eyebrow">AmplifyWorld / Selected work</p>
+            <p className="eyebrow">AmplifyWorld / Our clients</p>
             <h1 id="portfolio-hero-heading">
               See the work. <span className="gradient-text">See what changed.</span>
             </h1>

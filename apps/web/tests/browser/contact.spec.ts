@@ -61,7 +61,7 @@ test("no JavaScript cannot submit personal data through a native GET", async ({ 
 });
 
 test("existing public routes still render their main heading", async ({ page }) => {
-  for (const path of ["/", "/about", "/portfolio", "/blog", "/blog?article=search"]) {
+  for (const path of ["/", "/about", "/clients", "/services"]) {
     await page.goto(path);
     await expect(page.locator("main h1")).toBeVisible();
     await expect(page.locator("main")).toBeVisible();

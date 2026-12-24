@@ -280,7 +280,7 @@ export default function AboutPage() {
           <div className="about-section-heading">
             <p className="eyebrow">The proof</p>
             <h2 id="about-clients-title">Brands we have <span className="gradient-text">worked with.</span></h2>
-            <p>Explore the businesses and published projects in our portfolio.</p>
+            <p>Explore the businesses and published projects in our client showcase.</p>
           </div>
           <div className="about-destination-grid about-client-roster">
             {clientWork.map(client => <article className="about-destination-card" key={client.id}>
@@ -293,7 +293,7 @@ export default function AboutPage() {
               <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
             </article>)}
           </div>
-          <Link className="about-secondary-action" href="/portfolio#client-work">View sample work <span aria-hidden="true">↗</span></Link>
+          <Link className="about-secondary-action" href="/clients#client-work">View sample work <span aria-hidden="true">↗</span></Link>
         </section>
 
         <section className="about-section about-menu-destination" id="industries" aria-labelledby="about-industries-title">
@@ -321,7 +321,7 @@ export default function AboutPage() {
             </p>
             <div className="about-final-actions">
               <WhatsAppCta label="Talk to Amplify World" />
-              <Link href="/portfolio" className="about-secondary-action">
+              <Link href="/clients" className="about-secondary-action">
                 Explore Our Work <span aria-hidden="true">↗</span>
               </Link>
             </div>
