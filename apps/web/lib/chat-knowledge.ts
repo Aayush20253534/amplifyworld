@@ -29,7 +29,7 @@ const topics: Topic[] = [
 
 export function knowledgeAnswer(question: string): ChatAnswer {
   const q = question.toLowerCase().normalize("NFKC");
-  if (/^(hi|hey|hello|namaste|hii|hola|नमस्ते)[!. ]*$/i.test(q.trim())) return {text:"Hi! I'm AmplifyWorld's website assistant. Ask me about marketing, branding, ads, websites, automation, our work or how to get started.",links:[services,consultation],mode:"knowledge"};
+  if (/^(hi|hey|hello|namaste|hii|hola|नमस्ते)[!. ]*$/i.test(q.trim())) return {text:"Hi! I'm Amply, your growth companion from AmplifyWorld. Ask me about marketing, branding, ads, websites, automation, our work or how to get started.",links:[services,consultation],mode:"knowledge"};
   const exact = brandingOfferings.find(item => q.includes(item.menuTitle.toLowerCase()) || q.includes(item.title.toLowerCase()));
   if (exact) return {text:exact.description+" Potential deliverables: "+exact.deliverables.join("; ")+".",links:[link(exact.title,brandingPath(exact.id)),consultation],mode:"knowledge"};
   const ranked = topics.map(topic=>({topic,score:topic.keys.reduce((n,key)=>n+(q.includes(key)?(key.includes(" ")?3:1):0),0)})).sort((a,b)=>b.score-a.score);

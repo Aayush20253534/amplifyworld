@@ -8,7 +8,7 @@ import type { ChatAnswer, ChatLink, ChatMessage } from "@/lib/chat-knowledge";
 import "./floating-chat.css";
 
 type Entry = ChatMessage & { links?:ChatLink[]; mode?:ChatAnswer["mode"] };
-const welcome:Entry={role:"assistant",content:"Hi! I'm your AmplifyWorld assistant. Ask me anything about marketing, branding, websites, automation or our services. How can I help?"};
+const welcome:Entry={role:"assistant",content:"Hey! I'm Amply, your growth companion from AmplifyWorld. Let's turn your business questions into growth opportunities. Ask me about marketing, branding, websites or automation!"};
 const quick=["Which services do you offer?","How much does marketing cost?","How can I generate more leads?","Show me your client work"];
 export function FloatingChat(){
   const pathname=usePathname();
@@ -44,16 +44,16 @@ export function FloatingChat(){
   }
   if(pathname?.startsWith("/admin"))return null;
   return <aside className="aw-chat" aria-label="AmplifyWorld website chat">
-    {open && <section className="aw-chat-panel" id="aw-chat-panel" aria-label="Chat with AmplifyWorld">
+    {open && <section className="aw-chat-panel" id="aw-chat-panel" aria-label="Chat with Amply">
       <header className="aw-chat-header">
         <div className="aw-chat-avatar"><Image src="/design/brand/favicon.png" width={32} height={32} alt="" /></div>
-        <div className="aw-chat-heading"><strong>Amplify AI</strong><span><i/> Website assistant</span></div>
+        <div className="aw-chat-heading"><strong>Amply</strong><span><i/> Your AI growth companion</span></div>
         <button type="button" className="aw-chat-tool" title="New conversation" aria-label="New conversation" onClick={reset}>↻</button>
         <button type="button" className="aw-chat-tool" aria-label="Close chat" onClick={()=>{setOpen(false);launch.current?.focus();}}>×</button>
       </header>
       <div className="aw-chat-messages" ref={list} role="log" aria-live="polite" aria-label="Conversation">
         {entries.map((entry,index)=><div key={index} className={"aw-chat-row "+entry.role}>
-          <span className="aw-chat-speaker">{entry.role==="assistant"?"Amplify AI":"You"}</span>
+          <span className="aw-chat-speaker">{entry.role==="assistant"?"Amply":"You"}</span>
           <div className="aw-chat-bubble">{entry.content}
             {!!entry.links?.length&&<div className="aw-chat-links">{entry.links.filter(l=>l.href.startsWith("/")&&!l.href.startsWith("//")).map(l=><Link key={l.href} href={l.href} onClick={()=>setOpen(false)}>{l.label} <span aria-hidden="true">↗</span></Link>)}</div>}
           </div>
@@ -70,8 +70,8 @@ export function FloatingChat(){
       </form>
       <div className="aw-chat-foot"><span>AI can make mistakes. Avoid sharing sensitive details.</span><Link href="/contact#consultation" onClick={()=>setOpen(false)}>Talk to our team ↗</Link></div>
     </section>}
-    <button ref={launch} type="button" className="aw-chat-launch" aria-label={open?"Minimise chat":"Open AmplifyWorld chat"} aria-expanded={open} aria-controls={open?"aw-chat-panel":undefined} onClick={()=>setOpen(v=>!v)}>
-      {open?<span className="aw-chat-down" aria-hidden="true">⌄</span>:<><svg viewBox="0 0 32 32" width="29" height="29" fill="none" aria-hidden="true"><path d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H14l-7 4v-4H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M11 15h.1M16 15h.1M21 15h.1" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/><path d="m23 1 1.3 3.7L28 6l-3.7 1.3L23 11l-1.3-3.7L18 6l3.7-1.3L23 1Z" fill="#f2d5ff"/></svg><span>Ask AI</span></>}
+    <button ref={launch} type="button" className="aw-chat-launch" aria-label={open?"Minimise chat":"Open Amply chat"} aria-expanded={open} aria-controls={open?"aw-chat-panel":undefined} onClick={()=>setOpen(v=>!v)}>
+      {open?<span className="aw-chat-down" aria-hidden="true">⌄</span>:<><svg viewBox="0 0 32 32" width="29" height="29" fill="none" aria-hidden="true"><path d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H14l-7 4v-4H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M11 15h.1M16 15h.1M21 15h.1" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/><path d="m23 1 1.3 3.7L28 6l-3.7 1.3L23 11l-1.3-3.7L18 6l3.7-1.3L23 1Z" fill="#f2d5ff"/></svg><span>Ask Amply</span></>}
     </button>
   </aside>;
 }
