@@ -65,6 +65,30 @@ export default async function ServicePage(props: Props) {
       )}</div>
       <p><Link href="/clients#client-work">View the project details in our client showcase</Link></p>
     </section>}
+    {guide.slug === "seo" && <section aria-labelledby="seo-evidence">
+      <h2 id="seo-evidence">SEO work and what we measure</h2>
+      <div className="guide-grid">
+        <article className="guide-card"><h3>Rouché Café — local search</h3><p>Our published work includes the café website and local search support in Prayagraj. The objective was to help people find the café and plan a visit. Review the project rather than assuming a particular ranking or traffic increase.</p><Link href="/work#search">Explore our published search work</Link></article>
+        <article className="guide-card"><h3>First audit and keyword map</h3><p>Find crawl errors, missing service pages and search topics that overlap. Agree which pages should target each query. Set a starting point using Search Console and fix the issues that affect discovery.</p></article>
+        <article className="guide-card"><h3>Ongoing search reporting</h3><p>Track non-brand clicks, impressions, relevant queries and landing pages. Check which enquiries turn into qualified leads. Use the data to decide the next content and technical priorities.</p></article>
+        <article className="guide-card"><h3>SEO fees and account ownership</h3><p>Ask for a scope that states what work is included, who approves the content and what gets reported. Keep ownership of your site and Search Console. Costs depend on your site and the work needed.</p><Link href="/pricing">Explore SEO pricing factors</Link></article>
+      </div>
+    </section>}
+    {guide.slug === "paid-ads-lead-generation" && <section aria-labelledby="paid-plan">
+      <h2 id="paid-plan">How we plan and evaluate paid campaigns</h2>
+      <div className="guide-grid">
+        <article className="guide-card"><h3>Google Ads and Meta Ads</h3><p>Use search ads when buyers are already looking for a product or service. Use social ads to show an offer to a new audience. Agree the campaign goal and how a sale or lead will be tracked before launch.</p></article>
+        <article className="guide-card"><h3>Creative and landing pages</h3><p>Test a few distinct messages, link each to a useful page and check the experience on a phone. Our published creative work illustrates the visual formats we can discuss for a campaign; it is not a claim of paid campaign results.</p><Link href="/work#performance-content">View published creative work</Link></article>
+        <article className="guide-card"><h3>Cost per lead and return on ad spend</h3><p>Compare the cost of good leads, orders and sales with the campaign goal. For online stores, check profit after product, delivery and advertising costs. Revenue attributed to ads is not the same as profit.</p></article>
+        <article className="guide-card"><h3>Transparent budgets</h3><p>Agree media spend, agency fees, creative work and reporting in writing. Retain ownership of your ad accounts. Scale a campaign only when the data and business capacity support it.</p><Link href="/pricing">Explore campaign pricing factors</Link></article>
+      </div>
+      <p><Link href="/work#performance">See our performance marketing portfolio and the current availability of published results.</Link></p>
+    </section>}
+    {(guide.slug === "seo" || guide.slug === "paid-ads-lead-generation") && <section aria-labelledby="initial-markets">
+      <h2 id="initial-markets">Our initial service markets in India</h2>
+      <p>Our established project experience is in Prayagraj. We are expanding to Delhi, Noida, Gurugram, Lucknow and Kanpur. Contact us to confirm scope and availability for your business.</p>
+      <div className="guide-actions"><Link href="/locations/delhi-ncr">Delhi NCR</Link><Link href="/locations/uttar-pradesh">Lucknow and Kanpur</Link><Link href="/prayagraj">Prayagraj</Link><Link href="/contact#consultation">Discuss your project</Link></div>
+    </section>}
     <section aria-labelledby="questions"><h2 id="questions">Questions about {guide.name.toLowerCase()}</h2>
       {guide.faqs.map(([question, answer]) => <details className="guide-question" key={question}>
         <summary>{question}</summary><p>{answer}</p>

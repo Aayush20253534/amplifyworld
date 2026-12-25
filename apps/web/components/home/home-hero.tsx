@@ -9,7 +9,7 @@ export function HomeHero() {
         <div className="cinematic-hero-copy">
           <p className="eyebrow">Strategy | Technology | Marketing</p>
           <h1 id="home-hero-heading">
-            Digital Marketing Agency <span className="gradient-text">Built for Business Growth.</span>
+            Digital Marketing Agency in India <span className="gradient-text">Built for Business Growth.</span>
           </h1>
           <p className="cinematic-hero-subheading">
             One Connected World of Growth.

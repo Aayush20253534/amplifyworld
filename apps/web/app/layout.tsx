@@ -20,7 +20,7 @@ const jakarta = localFont({
 const origin = siteOrigin();
 const measurementId = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID?.trim();
 export const metadata: Metadata = {
-  title: { default: "Digital Marketing Agency for Growth | AmplifyWorld", template: "%s | AmplifyWorld" },
+  title: { default: "Digital Marketing Agency in India | AmplifyWorld", template: "%s | AmplifyWorld" },
   description: "AmplifyWorld helps startups, ecommerce brands and businesses grow with SEO, paid media, branding, websites and AI automation.",
   metadataBase: origin ?? undefined,
   icons: {
