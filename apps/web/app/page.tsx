@@ -8,7 +8,7 @@ import { HomeHero } from "@/components/home/home-hero";
 import { HomeSections } from "@/components/home/home-sections";
 
 const title = "Digital Marketing Agency in India | AmplifyWorld";
-const description = "AmplifyWorld is a digital marketing agency in India offering SEO, performance marketing, branding and web development for startups and growing businesses.";
+const description = "Digital marketing agency in India for startups and businesses. Explore SEO, performance marketing, branding and web development.";
 const url = absolutePublicUrl("/");
 export const metadata: Metadata = {
   title: { absolute: title }, description,

@@ -37,7 +37,7 @@ export default function ContactPage() {
           <div className="contact-hero-copy">
             <p className="eyebrow">Let’s connect</p>
             <h1 id="contact-title">Book a Digital Marketing <span className="gradient-text">Consultation</span></h1>
-            <p className="contact-intro">Request a digital marketing consultation with AmplifyWorld. Tell us your goals, project requirements, target location, budget and timeline. We can discuss marketing, websites and automation.</p>
+            <p className="contact-intro">Tell us what you want to achieve. Share your city, budget and ideal launch date. We can help plan your marketing, website or automation project.</p>
             <div className="contact-actions">
               <WhatsAppCta label="Talk to Amplify World" />
               {phone && <a className="contact-secondary" href={`tel:${phone}`}>Call {phone}</a>}
@@ -49,7 +49,7 @@ export default function ContactPage() {
             </p>
           </div>
           <div className="contact-art" aria-hidden="true">
-            <Image src="/design/about/earth-beauty-1200.webp" quality={45} alt="" width={1200} height={1200}
+            <Image src="/design/about/earth-beauty-1200.webp" quality={30} alt="" width={1200} height={1200}
               className="contact-earth" priority sizes="(max-width: 639px) 82vw, 45vw" />
             <Image src="/design/scene/orbits.svg" alt="" width={800} height={600} className="contact-orbits" />
             <Image src="/design/scene/mountain-main-640.webp" alt="" width={640} height={480}
@@ -92,7 +92,7 @@ export default function ContactPage() {
           <div className="contact-card">
             <p className="eyebrow">Book a consultation</p>
             <h2 id="consultation-title">Let&apos;s discuss <span className="gradient-text">your growth.</span></h2>
-            <p>Request a strategy conversation about your business, priorities and next steps. Our team can confirm an available time with you directly.</p>
+            <p>Tell us what your business needs. Our team can agree a time to talk and help you plan the next step.</p>
             <div className="contact-actions">
               <WhatsAppCta label="Talk to Amplify World" intent="consultation" />
               <a className="contact-secondary" href="#inquiry">Share your requirements <span aria-hidden="true">↓</span></a>

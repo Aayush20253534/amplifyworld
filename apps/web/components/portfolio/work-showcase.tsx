@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { FramedImage } from "@/components/framed-image";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { clientWork, type ClientWork } from "./client-work-data";
@@ -24,7 +25,7 @@ function SectionIntro({ label, title, description, href, action }: { label: stri
 }
 
 function Cover({ src, alt, sizes = "(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 33vw" }: { src: string; alt: string; sizes?: string }) {
-  return <div className="work-cover"><Image src={src} alt={alt} title={alt} quality={65} fill sizes={sizes} /></div>;
+  return <div className="work-cover"><FramedImage src={src} alt={alt} title={alt} quality={65} sizes={sizes} /></div>;
 }
 
 function Tags({ tags }: { tags: readonly string[] }) {
@@ -38,7 +39,7 @@ function Reel({ project, playing, onPlay }: { project: ClientWork; playing: bool
       {playing && project.video && !failed ?
         <video controls autoPlay muted playsInline preload="metadata" src={project.video.src} aria-label={project.video.title} onError={() => setFailed(true)} /> :
         <>
-          {project.poster && <Image src={project.poster} alt={project.posterAlt ?? project.name} title={project.name} quality={65} fill sizes="(max-width: 640px) 44vw, (max-width: 1000px) 28vw, 18vw" />}
+          {project.poster && <FramedImage src={project.poster} alt={project.posterAlt ?? project.name} title={project.name} quality={65} sizes="(max-width: 640px) 44vw, (max-width: 1000px) 28vw, 18vw" />}
           {project.video && !failed && <button type="button" className="work-play" aria-label={"Play preview: " + project.name} onClick={onPlay}>▶</button>}
         </>}
     </div>
@@ -74,7 +75,7 @@ export function WorkShowcase() {
       <div className="content-shell">
         <p className="eyebrow">Selected work · AmplifyWorld</p>
         <h1>Digital Marketing &amp; Development <span className="gradient-text">Portfolio</span></h1>
-        <p className="work-lead">Explore AmplifyWorld’s digital marketing portfolio across websites, social media, creative and search. Our project studies explain the objectives and implementation behind published work, with measured outcomes only where documented.</p>
+        <p className="work-lead">See the websites, social posts, videos and search work we have published. Each project study explains the goal and the work. We share results only when we have records to support them.</p>
         <div className="work-stats">
           {[[String(clientWork.length).padStart(2, "0"), "Featured clients"], [String(portfolioProjects.length + websiteExtras.length).padStart(2, "0"), "Website projects"], [String(social.length).padStart(2, "0"), "Creative showcases"], ["08", "Work categories"]].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}
         </div>
@@ -98,7 +99,7 @@ export function WorkShowcase() {
       </div>
       <article className="work-spotlight">
         <Cover src="/portfolio/casa-de-grande.webp" alt="CASA Hotel website" sizes="(max-width: 760px) 90vw, 48vw" />
-        <div><p className="work-kicker">Featured project · Hospitality</p><h3>A digital welcome for CASA Hotel.</h3><p>A property-led experience that introduces the hotel and provides a clear route to booking.</p><Tags tags={["Website", "Visual storytelling", "Hospitality"]} /><a href="#study-casa-de-grande" className="work-action">Read the project study →</a></div>
+        <div><p className="work-kicker">Featured project · Hospitality</p><h3>A digital welcome for CASA Hotel.</h3><p>A site that shows the hotel and helps guests find the booking link.</p><Tags tags={["Website", "Visual storytelling", "Hospitality"]} /><a href="#study-casa-de-grande" className="work-action">Read the project study →</a></div>
       </article>
     </section>
 
@@ -108,7 +109,7 @@ export function WorkShowcase() {
     </div></section>
 
     <section id="performance" className="content-shell work-section">
-      <SectionIntro label="Performance Marketing" title="Campaigns with measurable objectives." description="We connect media, creative and conversion tracking around business outcomes." href="/services/paid-ads-lead-generation" action="Explore Performance Services" />
+      <SectionIntro label="Performance Marketing" title="Campaigns with measurable objectives." description="We plan ads and creative around a clear goal. We track leads and sales when the data is available." href="/services/paid-ads-lead-generation" action="Explore Performance Services" />
       {measured.length ? <div className="work-metric-grid">{measured.map(project => <article className="work-metric" key={project.id}><h3>{project.name}</h3>{project.results?.map(result => <div key={result.label}><strong>{result.value}</strong><p>{result.label}</p><small>{result.period} · {result.source}</small></div>)}</article>)}</div> :
         <div className="work-empty"><p className="work-kicker">Results & reporting</p><h3>Verified campaign results are not published here yet.</h3><p>Speak with us about measurement, attribution and the reporting approach for your business.</p><Link href="/contact#consultation" className="work-action">Discuss a campaign →</Link></div>}
     </section>
@@ -119,12 +120,12 @@ export function WorkShowcase() {
     </div></section>
 
     <section id="search" className="content-shell work-section">
-      <SectionIntro label="SEO · AEO · GEO" title="Build a stronger foundation for discovery." description="Search visibility work with a focus on useful business information and discoverability." href="/services/seo" action="Explore SEO Services" />
+      <SectionIntro label="SEO · AEO · GEO" title="Build a stronger foundation for discovery." description="Help people find a business in search and get the facts they need." href="/services/seo" action="Explore SEO Services" />
       <div className="work-metric-grid">{search.map(project => <article className="work-metric" key={project.id}><p className="work-kicker">{project.industry}</p><h3>{project.name}</h3><p>{project.summary}</p><Tags tags={project.services} />{project.website && <a href={project.website} target="_blank" rel="noopener noreferrer">Visit website ↗</a>}<small>Traffic and ranking figures are not published.</small></article>)}</div>
     </section>
 
     <section id="branding" className="work-band"><div className="content-shell work-section">
-      <SectionIntro label="Branding & Identity" title="A consistent look across touchpoints." description="Selected brand communication and social creative examples. These showcases describe published content, not a claim of original logo or identity design." href="/branding" action="Explore Branding & Content" />
+      <SectionIntro label="Branding & Identity" title="A consistent look across touchpoints." description="See real brand posts and creative work. These examples show published content. They do not claim that we designed the original logos." href="/branding" action="Explore Branding & Content" />
       <div className="work-brand-grid">{brandExamples.map(project => <article className="work-social" key={project.id}>{project.poster && <Cover src={project.poster} alt={project.posterAlt ?? project.name} sizes="(max-width: 640px) 45vw, 24vw" />}<div className="work-card-copy"><p className="work-kicker">Brand communication</p><h3>{project.name}</h3><p>{project.summary}</p><Tags tags={project.services} />{project.video && <a href={"#reel-" + project.id}>View {project.name} creative ↗</a>}</div></article>)}</div>
     </div></section>
 

@@ -272,7 +272,7 @@ export const seoLandings:SeoLanding[]=[
   },
   {
     "path": "/locations/delhi-ncr",
-    "title": "Digital Marketing Agency for Delhi, Noida & Gurugram",
+    "title": "Digital Marketing Agency in Delhi NCR",
     "h1": "Digital Marketing Agency Serving Delhi NCR",
     "description": "Explore SEO, performance marketing, branding and websites for Delhi, Noida and Gurugram. See AmplifyWorld's published Prayagraj work.",
     "intro": "AmplifyWorld is expanding its digital marketing services to Delhi, Noida and Gurugram. Our past project experience is in Prayagraj. We help startups, online stores and established firms plan a single project or an ongoing growth campaign.",
@@ -346,7 +346,7 @@ export const seoLandings:SeoLanding[]=[
   },
   {
     "path": "/locations/uttar-pradesh",
-    "title": "Digital Marketing Services in Lucknow & Kanpur",
+    "title": "Digital Marketing in Lucknow & Kanpur",
     "h1": "Digital Marketing Services for Lucknow and Kanpur Businesses",
     "description": "Explore SEO, performance marketing, branding and website development for Lucknow and Kanpur. See our Prayagraj project experience.",
     "intro": "AmplifyWorld has worked with businesses in Prayagraj and is expanding its services to Lucknow and Kanpur. We help startups, ecommerce brands and established companies plan marketing around real business goals.",

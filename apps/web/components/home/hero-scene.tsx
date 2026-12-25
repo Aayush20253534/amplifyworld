@@ -1,7 +1,8 @@
 "use client";
 
+import { FramedImage } from "@/components/framed-image";
+
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { gsap } from "gsap";
 import { useEffect, useRef, useState } from "react";
 
@@ -251,7 +252,7 @@ export function HeroScene() {
           <circle data-travel-light r="9" cx="60" cy="710" fill="#f4c8ff" filter="url(#hero-road-glow)" />
         </svg>
         <div className="hero-scene-mark" data-scene-mark>
-          <Image src="/design/brand/logo-emblem.webp" alt="" fill sizes="(max-width: 640px) 150px, 240px" style={{ objectFit: "contain" }} />
+          <FramedImage src="/design/brand/logo-emblem.webp" alt="" sizes="(max-width: 640px) 150px, 240px" style={{ objectFit: "contain" }} />
         </div>
         <div className="hero-scene-foreground" />
         {MILESTONES.map((item) => (

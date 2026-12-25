@@ -16,8 +16,8 @@ export const brandPageCopy: Record<string,{meta:string;approach:[string,string]}
   "brand-conformance": {
     "meta": "Review brand usage and prepare materials for independent intellectual-property advice. Explore brand conformance support.",
     "approach": [
-      "List the names, symbols and other brand assets your business uses. Check where inconsistent versions appear. Prepare a clear record of the assets for a qualified intellectual-property adviser to review.",
-      "We can help organise brand materials and flag questions for legal review. Trademark searches, registrations and legal opinions must be handled by an appropriately qualified professional."
+      "List the names, logos and other brand files you use. Check where old or wrong versions appear. Keep a clear record for a qualified intellectual-property adviser.",
+      "We can sort your brand files and note issues for legal review. A qualified professional must handle trademark searches, filings and legal advice."
     ]
   },
   "brand-identity": {
@@ -30,29 +30,29 @@ export const brandPageCopy: Record<string,{meta:string;approach:[string,string]}
   "brand-communication": {
     "meta": "Create consistent brand communication for campaigns, packaging, presentations and customer touchpoints. Discuss your design needs.",
     "approach": [
-      "Identify the materials your customers see most often. Set a consistent tone and visual system for those materials, then develop designs that match the intended channel and message.",
-      "Bring your existing packaging, presentations, ads or printed materials. Confirm sizes, deadlines, production needs and required approvals before design starts."
+      "List the things your buyers see most often. Choose a shared look and tone. Create designs that fit each place they will be used.",
+      "Bring your packs, slides, ads or printed items. Agree sizes and due dates. Check who needs to approve the work before we start."
     ]
   },
   "brand-experience": {
     "meta": "Plan a clear brand experience across digital and physical customer touchpoints. Discuss your experience design requirements.",
     "approach": [
-      "Map the moments a customer moves from discovery to a visit, purchase or enquiry. Identify where signs, digital screens, service information and visual identity could make the journey clearer.",
-      "Share floor plans, photos or website examples where relevant. Physical installation, engineering and fabrication are separately scoped."
+      "Think about each step a buyer takes. How do they find you, visit your shop or buy? Check where signs, screens or a clear brand design can help.",
+      "Share floor plans, photos or site examples if you have them. Building, fitting and making physical items need a separate quote."
     ]
   },
   "corporate-communications": {
     "meta": "Develop a clear company narrative and communication materials for staff, customers and partners. Discuss your corporate messaging.",
     "approach": [
-      "List the audiences that need company information, such as staff, buyers, partners and investors. Define what each audience needs to know and how it should be communicated.",
-      "Bring your company profile, approved facts, presentations and review requirements. Agree a message framework and the materials to produce."
+      "List who needs to hear from your firm: staff, buyers, partners or investors. What do they need to know? Choose the best way to reach each group.",
+      "Share your company profile, slides and facts. Agree on the main message, who will check the work and what we need to make."
     ]
   },
   "public-relations": {
     "meta": "Plan publicity, story angles and press-ready materials for your brand. Discuss PR support, scope and specialist requirements.",
     "approach": [
-      "Start with a genuine story or announcement and identify the people who would find it useful. Prepare accurate facts, quotes approved by the company and supporting materials.",
-      "Discuss the intended audience and available evidence before outreach. We can plan press materials; specialist outreach requires agreement and coverage cannot be guaranteed."
+      "Start with a real story or news item. Think about who would want to read it. Gather facts, approved quotes and photos to support the story.",
+      "Agree who to reach and what facts you can share. We can plan press materials. Media outreach needs a separate agreement. No one can promise press coverage."
     ]
   },
   "content-development": {

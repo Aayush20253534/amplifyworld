@@ -1,3 +1,4 @@
+import { FramedImage } from "@/components/framed-image";
 import { socialPreview } from "@/lib/search";
 import type { Metadata } from "next";
 import { StructuredData } from "@/components/structured-data";
@@ -123,20 +124,20 @@ export default function AboutPage() {
             <div className="about-hero-orbit about-hero-orbit-outer" />
             <div className="about-hero-orbit about-hero-orbit-inner" />
             <div className="about-hero-planet">
-              <Image
-                src="/design/about/earth-beauty-1200.webp" quality={45}
+              <FramedImage
+                src="/design/about/earth-beauty-1200.webp" quality={30}
                 alt=""
-                fill
+               
                 sizes="(max-width: 639px) 300px, (max-width: 1099px) 440px, 610px"
                 priority
                 className="about-planet-image"
               />
             </div>
             <div className="about-hero-brand">
-              <Image
+              <FramedImage
                 src="/design/brand/logo-emblem.webp"
                 alt=""
-                fill
+               
                 sizes="(max-width: 639px) 105px, 180px"
                 className="about-emblem-image"
               />
@@ -285,12 +286,11 @@ export default function AboutPage() {
           <div className="about-destination-grid about-client-roster">
             {clientWork.map(client => <article className="about-destination-card" key={client.id}>
               <h3>{client.name}</h3><p>{client.industry}</p>
-              {client.website ? <a href={client.website} target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a> :
-               client.instagram ? <a href={client.instagram} target="_blank" rel="noopener noreferrer">View Instagram <span aria-hidden="true">↗</span></a> : null}
+              <Link href="/clients#client-work">View client work <span aria-hidden="true">↗</span></Link>
             </article>)}
             {additionalProjects.map(project => <article className="about-destination-card" key={project.id}>
               <h3>{project.title}</h3><p>{project.category}</p>
-              <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
+              <Link href={"/work#study-"+project.id}>View project study <span aria-hidden="true">↗</span></Link>
             </article>)}
           </div>
           <Link className="about-secondary-action" href="/clients#client-work">View sample work <span aria-hidden="true">↗</span></Link>
@@ -304,7 +304,7 @@ export default function AboutPage() {
           </div>
           <div className="about-destination-grid about-industries-grid">
             {industries.map(industry => <article className="about-destination-card about-industry-card" key={industry.title}>
-              <div className="about-industry-image"><Image src={industry.image} alt={industry.examples + " — published project imagery"} title={industry.title} quality={65} fill sizes="(max-width: 639px) 90vw, (max-width: 1099px) 44vw, 25vw" /></div>
+              <div className="about-industry-image"><FramedImage src={industry.image} alt={industry.examples + " — published project imagery"} title={industry.title} quality={65} sizes="(max-width: 639px) 90vw, (max-width: 1099px) 44vw, 25vw" /></div>
               <div className="about-industry-copy"><h3>{industry.title}</h3><p>{industry.examples}</p></div>
             </article>)}
           </div>

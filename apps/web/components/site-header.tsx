@@ -1,5 +1,7 @@
 "use client";
 
+import { FramedImage } from "@/components/framed-image";
+
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -140,6 +142,7 @@ export function SiteHeader() {
             className="brand-image"
             src="/design/brand/logo-compact.webp"
             alt="AmplifyWorld logo"
+            title="AmplifyWorld"
             quality={65}
             width={1200}
             height={253}
@@ -215,7 +218,7 @@ export function SiteHeader() {
                         <div className="nav-solutions-featured">
                           {config.features.map(feature => (
                             <Link key={feature.title} href={feature.href} className="nav-solutions-feature" onClick={closeNavigation}>
-                              <Image src={feature.image} alt="" fill sizes="(max-width: 639px) 80vw, (max-width: 1099px) 40vw, 25vw" />
+                              <FramedImage src={feature.image} alt={feature.image.includes("style-club") ? "Style Club fashion website" : feature.image.includes("mealoney") ? "Mealoney fragrance campaign" : "AmplifyWorld strategy illustration"} title={feature.title} sizes="(max-width: 639px) 80vw, (max-width: 1099px) 40vw, 25vw" />
                               <span className="nav-feature-copy"><span className="nav-feature-kicker">{feature.kicker}</span><strong>{feature.title}</strong></span>
                             </Link>
                           ))}

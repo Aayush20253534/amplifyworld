@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   trailingSlash: false,
-  images: { minimumCacheTTL: 86400, qualities: [45, 65, 75] },
+  images: { minimumCacheTTL: 86400, qualities: [30, 45, 65, 75] },
   async redirects() {
     return [
       { source: "/portfolio", destination: "/clients", permanent: true },

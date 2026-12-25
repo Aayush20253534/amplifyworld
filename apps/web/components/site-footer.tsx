@@ -83,7 +83,7 @@ export function SiteFooter() {
                 <a className="aw-platform-badge" href={metaPartnerProfile} target="_blank" rel="noopener noreferrer"><Image src={metaPartnerBadge} alt="Meta Business Partner" width={118} height={60} unoptimized /></a>
               </> : <>
                 <Link className="aw-platform-google" href="/services#performance" aria-label="Google Ads services">
-                  <Image src="/design/brand/platform-googleads.svg" alt="" width={32} height={32} />
+                  <Image src="/design/brand/platform-googleads.svg" alt="Google Ads" title="Google Ads" width={32} height={32} />
                   <span><span className="aw-platform-google-name">Google</span><strong>Ads</strong></span>
                 </Link>
                 <Link className="aw-platform-meta" href="/services#performance" aria-label="Meta Ads services">
@@ -106,7 +106,7 @@ export function SiteFooter() {
         <div className="aw-footer-grid">
           <div className="aw-footer-brand">
             <Link href="/" className="aw-footer-logo" aria-label="AmplifyWorld homepage">
-              <Image src="/design/brand/logo-emblem.webp" alt="AmplifyWorld emblem" width={60} height={60} sizes="60px" />
+              <Image src="/design/brand/logo-emblem.webp" alt="AmplifyWorld emblem" title="AmplifyWorld" width={60} height={60} sizes="60px" />
               <span className="sr-only">AmplifyWorld homepage</span>
             </Link>
             <p>An integrated marketing, creative and technology agency. We bring together strategy, digital experiences and execution to help ambitious businesses grow.</p>

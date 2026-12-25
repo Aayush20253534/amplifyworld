@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { FramedImage } from "@/components/framed-image";
+
 import { useEffect, useRef, useState } from "react";
 import { clientWork, workFilters, type ClientWork, type WorkFilter } from "./client-work-data";
 import styles from "./client-work.module.css";
@@ -48,7 +49,7 @@ function WorkCard({ project, index, playing, onPlay }: { project: ClientWork; in
         ) : (
           <>
             {poster ? (
-              <Image src={poster} fill sizes="(max-width: 520px) 36vw, 176px"
+              <FramedImage src={poster} sizes="(max-width: 520px) 36vw, 176px"
                 alt={project.posterAlt ?? `${project.name} project cover`} title={project.name} quality={65} onError={() => setImageError(true)} />
             ) : <span className={styles.fallback} aria-hidden="true">{project.name.split(" ").slice(0, 2).map(word => word[0]).join("")}</span>}
             <span className={styles.index} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>

@@ -1,3 +1,4 @@
+import { FramedImage } from "@/components/framed-image";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,19 +25,19 @@ export const metadata: Metadata = {
 type Offering = { id: string; title: string; icon: string; description: string; tags: string[]; href: string };
 const groups: { title: string; items: Offering[] }[] = [
   { title: "Performance", items: [
-    { id: "performance", title: "Performance Marketing", icon: "performance", description: "Reach buyers through carefully planned paid campaigns, with conversion tracking, creative experiments and budget decisions based on qualified outcomes.", tags: ["Meta Ads", "Google Ads", "Lead generation", "Campaign strategy"], href: servicePath("performance") },
-    { id: "creative", title: "Performance Content", icon: "strategy", description: "Develop advertisements that communicate the offer quickly, then test different messages, formats and calls to action.", tags: ["Ad design", "Video ads", "Creative testing", "Landing pages"], href: servicePath("social") },
-    { id: "agentic-ai", title: "Marketing Automation", icon: "agent", description: "Connect lead capture, customer records and team workflows so opportunities are easier to track and follow up.", tags: ["CRM", "AI assistants", "Workflow automation", "Lead management"], href: servicePath("agentic-ai") }
+    { id: "performance", title: "Performance Marketing", icon: "performance", description: "Reach buyers with paid ads. Test new creative, track real leads and sales, and use the results to guide your budget.", tags: ["Meta Ads", "Google Ads", "Lead generation", "Campaign strategy"], href: servicePath("performance") },
+    { id: "creative", title: "Performance Content", icon: "strategy", description: "Make ads that show your offer clearly. Test different messages, video formats and ways to get in touch.", tags: ["Ad design", "Video ads", "Creative testing", "Landing pages"], href: servicePath("social") },
+    { id: "agentic-ai", title: "Marketing Automation", icon: "agent", description: "Keep leads and customer records in one place. Help your team track each lead and follow up on time.", tags: ["CRM", "AI assistants", "Workflow automation", "Lead management"], href: servicePath("agentic-ai") }
   ]},
   { title: "Organic & Social", items: [
-    { id: "social", title: "Social Media Marketing", icon: "social", description: "Build a consistent brand presence through content planning, visual production, publishing and meaningful audience engagement.", tags: ["Social strategy", "Calendars", "Reels", "Community"], href: servicePath("social") },
-    { id: "seo-geo", title: "SEO, AEO & GEO", icon: "search", description: "Make your business easier to discover across search results and AI-powered answers through a stronger technical and editorial foundation.", tags: ["Technical SEO", "On-page SEO", "Local SEO", "AEO", "GEO", "Google Business Profile"], href: servicePath("seo-geo") },
-    { id: "content", title: "Content Marketing", icon: "strategy", description: "Translate business expertise into useful, recognizable stories that support discovery, trust and customer decisions.", tags: ["Copywriting", "Editorial planning", "Brand messaging", "Content design"], href: servicePath("social") },
+    { id: "social", title: "Social Media Marketing", icon: "social", description: "Plan posts, make videos and share content on a set schedule. Give people a reason to follow your brand.", tags: ["Social strategy", "Calendars", "Reels", "Community"], href: servicePath("social") },
+    { id: "seo-geo", title: "SEO, AEO & GEO", icon: "search", description: "Help buyers find your business on Google and in AI search. Fix site issues and write content that answers real questions.", tags: ["Technical SEO", "On-page SEO", "Local SEO", "AEO", "GEO", "Google Business Profile"], href: servicePath("seo-geo") },
+    { id: "content", title: "Content Marketing", icon: "strategy", description: "Turn what your team knows into useful guides, posts and stories. Help buyers make a choice.", tags: ["Copywriting", "Editorial planning", "Brand messaging", "Content design"], href: servicePath("social") },
     { id: "influencer", title: "Influencer & Community", icon: "social", description: "Explore creator partnerships and community-led content with a brief, relevant audience and clear campaign objectives.", tags: ["Creator strategy", "Campaign briefs", "Community", "Reporting"], href: "/contact" }
   ]},
   { title: "Channels & Build", items: [
-    { id: "website", title: "Website & App Development", icon: "website", description: "Create responsive, conversion-conscious websites and practical software experiences aligned with the way your business operates.", tags: ["UI / UX", "Web development", "E-commerce", "Custom software"], href: servicePath("website") },
-    { id: "video", title: "Video Marketing & Production", icon: "social", description: "Produce purpose-built visual content, from on-location shoots to edited short-form videos and advertising creatives.", tags: ["Video shoots", "Editing", "Brand films", "Short-form video"], href: servicePath("social") },
+    { id: "website", title: "Website & App Development", icon: "website", description: "Build fast websites and apps that work well on phones. Give buyers a clear way to shop, book or ask for a quote.", tags: ["UI / UX", "Web development", "E-commerce", "Custom software"], href: servicePath("website") },
+    { id: "video", title: "Video Marketing & Production", icon: "social", description: "Plan shoots, film your products or team, and edit short videos for posts and ads.", tags: ["Video shoots", "Editing", "Brand films", "Short-form video"], href: servicePath("social") },
     { id: "email", title: "Email Marketing", icon: "mail", description: "Explore permission-based email journeys that keep customers informed and support follow-ups at relevant stages.", tags: ["Email planning", "Segmentation", "Follow-ups", "Journey design"], href: "/contact" },
     { id: "whatsapp", title: "WhatsApp Marketing", icon: "whatsapp", description: "Plan opt-in customer communication, automated replies and human handoffs around your enquiry and support workflow.", tags: ["Official API planning", "Chat journeys", "Opt-in messaging", "CRM integration"], href: servicePath("agentic-ai") }
   ]}
@@ -81,7 +82,7 @@ export default function ServicesPage() {
           <div className="services-hero-copy">
             <p className="eyebrow"><span className="services-dot" /> The Growth Practice</p>
             <h1 id="services-page-title">Digital Marketing <span className="gradient-text">Services for Growing Businesses</span></h1>
-            <p className="services-hero-description">Our digital marketing services connect SEO, paid media, social media and creative with websites and automation. Together, we define business objectives, plan delivery and track meaningful outcomes.</p>
+            <p className="services-hero-description">Our digital marketing services bring SEO, ads, social media, websites and automation together. We agree on your goals, plan the work and track the results.</p>
             <div className="services-actions">
               <Link className="services-button services-button-primary" href="/contact#consultation">Book a 30 min strategy call <span aria-hidden="true">→</span></Link>
               <Link className="services-button services-button-outline" href="/work">See growth work</Link>
@@ -146,7 +147,7 @@ export default function ServicesPage() {
       <section className="services-section services-proof" aria-labelledby="services-proof-title">
         <div className="content-shell">
           <div className="services-section-heading"><div><p className="eyebrow">Proof</p><h2 id="services-proof-title">Growth work, <span className="gradient-text">built for real businesses.</span></h2></div><p>Explore examples from our published client work across retail, hospitality and education.</p></div>
-          <div className="services-project-grid">{featured.map(project => <article className="services-project" key={project.id}><div className="services-project-image"><Image src={project.image} alt={project.imageAlt} title={project.title} quality={65} fill sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 24vw" /></div><div className="services-project-copy"><span className="services-kicker">{project.category}</span><h3>{project.title}</h3><p>{project.summary}</p><Link href="/clients#client-work">View client work <span aria-hidden="true">↗</span></Link></div></article>)}</div>
+          <div className="services-project-grid">{featured.map(project => <article className="services-project" key={project.id}><div className="services-project-image"><FramedImage src={project.image} alt={project.imageAlt} title={project.title} quality={65} sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 24vw" /></div><div className="services-project-copy"><span className="services-kicker">{project.category}</span><h3>{project.title}</h3><p>{project.summary}</p><Link href="/clients#client-work">View client work <span aria-hidden="true">↗</span></Link></div></article>)}</div>
           <Link href="/clients" className="services-button services-button-outline services-view-work">View all work <span aria-hidden="true">→</span></Link>
         </div>
       </section>

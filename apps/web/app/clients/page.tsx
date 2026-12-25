@@ -1,3 +1,4 @@
+import { FramedImage } from "@/components/framed-image";
 import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
 import { socialPreview } from "@/lib/search";
 import { StructuredData } from "@/components/structured-data";
@@ -40,15 +41,15 @@ export default function ClientsPage() {
           </div>
           <div className={styles.heroCollage} role="group" aria-label="Featured projects">
             <figure className={styles.heroTile}>
-              <Image src="/portfolio/reels/mealoney.webp" alt="Still from the Mealoney Perfumes fragrance reel" title="Mealoney Perfumes" quality={65} fill sizes="(max-width: 740px) 26vw, 16vw" loading="lazy" />
+              <FramedImage src="/portfolio/reels/mealoney.webp" alt="Still from the Mealoney Perfumes fragrance reel" title="Mealoney Perfumes" quality={65} sizes="(max-width: 740px) 26vw, 16vw" loading="lazy" />
               <figcaption>Mealoney</figcaption>
             </figure>
             <figure className={styles.heroTile}>
-              <Image src="/portfolio/reels/rouche.webp" alt="Still from the Rouché Café coffee-date reel" title="Rouché Café" quality={65} fill sizes="(max-width: 740px) 36vw, 20vw" priority />
+              <FramedImage src="/portfolio/reels/rouche.webp" alt="Still from the Rouché Café coffee-date reel" title="Rouché Café" quality={65} sizes="(max-width: 740px) 36vw, 20vw" priority />
               <figcaption>Rouché Café</figcaption>
             </figure>
             <figure className={styles.heroTile}>
-              <Image src="/portfolio/reels/barcode.webp" alt="Still from the Barcode Varanasi rooftop dining reel" title="Barcode Varanasi" quality={65} fill sizes="(max-width: 740px) 26vw, 16vw" loading="lazy" />
+              <FramedImage src="/portfolio/reels/barcode.webp" alt="Still from the Barcode Varanasi rooftop dining reel" title="Barcode Varanasi" quality={65} sizes="(max-width: 740px) 26vw, 16vw" loading="lazy" />
               <figcaption>Barcode</figcaption>
             </figure>
           </div>

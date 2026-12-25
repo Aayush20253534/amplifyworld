@@ -1,3 +1,4 @@
+import { FramedImage } from "@/components/framed-image";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -58,7 +59,7 @@ export default function BrandingPage() {
       <div className="content-shell branding-hero">
         <p className="eyebrow"><span className="services-dot" /> The Brand Practice</p>
         <h1 id="branding-title">Branding <span className="gradient-text">Solutions</span></h1>
-        <p className="services-hero-description">Our branding services cover brand strategy, positioning, identity design and communication through ten connected capabilities. Choose a focused project or bring the disciplines together in one plan.</p>
+        <p className="services-hero-description">Our branding services help you find your place in the market and build a clear look and voice. Choose one of ten services or bring them together in one plan.</p>
         <div className="services-actions">
           <Link href="/contact#consultation" className="services-button services-button-primary">Book a 30 min discovery call <span aria-hidden="true">→</span></Link>
           <Link href="/work#branding" className="services-button services-button-outline">See branding work</Link>
@@ -72,7 +73,7 @@ export default function BrandingPage() {
       </div>
     </section>
     <section className="content-shell services-section services-thinking">
-      <div><p className="eyebrow">Why this matters</p><h2>A brand makes the choice <span className="gradient-text">easier to understand.</span></h2><p>When your sales materials, website, creative and customer experience express different messages, people have to work harder to understand what you offer.</p><p>We start by clarifying the business and audience, then build a coherent identity, voice and practical assets that carry the same idea from one touchpoint to another.</p></div>
+      <div><p className="eyebrow">Why this matters</p><h2>A brand makes the choice <span className="gradient-text">easier to understand.</span></h2><p>When your site, ads and sales team tell different stories, buyers get confused. A clear brand helps them know what you offer and why it matters.</p><p>We start by clarifying the business and audience, then build a coherent identity, voice and practical assets that carry the same idea from one touchpoint to another.</p></div>
       <aside className="services-report"><p className="eyebrow">Your deliverables</p><h3>What you walk away with</h3><ul>{deliverables.map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul><p className="services-note">Final deliverables are agreed according to the selected engagement.</p></aside>
     </section>
     <section className="services-section services-catalogue" id="all-branding">
@@ -99,7 +100,7 @@ export default function BrandingPage() {
     </section>
     <section className="services-section services-proof">
       <div className="content-shell"><div className="services-section-heading"><div><p className="eyebrow">Proof</p><h2>Brands we help <span className="gradient-text">communicate.</span></h2></div><p>Examples of published creative and brand communication work, rather than claims of original identity design.</p></div>
-        <div className="services-project-grid">{featured.map(project => <article className="services-project" key={project.id}><div className="services-project-image">{project.poster && <Image src={project.poster} alt={project.posterAlt ?? project.name} title={project.name} quality={65} fill sizes="(max-width:640px) 90vw, (max-width:1000px) 45vw, 24vw" />}</div><div className="services-project-copy"><span className="services-kicker">{project.industry}</span><h3>{project.name}</h3><p>{project.summary}</p><Link href="/work#branding">View creative <span aria-hidden="true">→</span></Link></div></article>)}</div>
+        <div className="services-project-grid">{featured.map(project => <article className="services-project" key={project.id}><div className="services-project-image">{project.poster && <FramedImage src={project.poster} alt={project.posterAlt ?? project.name} title={project.name} quality={65} sizes="(max-width:640px) 90vw, (max-width:1000px) 45vw, 24vw" />}</div><div className="services-project-copy"><span className="services-kicker">{project.industry}</span><h3>{project.name}</h3><p>{project.summary}</p><Link href="/work#branding">View creative <span aria-hidden="true">→</span></Link></div></article>)}</div>
         <Link href="/work" className="services-button services-button-outline services-view-work">View all work <span aria-hidden="true">→</span></Link>
       </div>
     </section>
