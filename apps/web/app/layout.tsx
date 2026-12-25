@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   description: "AmplifyWorld is an integrated digital marketing agency for startups, ecommerce and businesses, offering SEO, paid media, branding, websites and AI automation.",
   metadataBase: origin ?? undefined,
   icons: {
-    icon: [{ url: "/design/brand/favicon.png", type: "image/png" }],
+    icon: [{ url: "/design/brand/favicon.png", type: "image/png", sizes: "144x144" }],
     shortcut: "/design/brand/favicon.png",
-    apple: "/design/brand/favicon.png"
+    apple: [{ url: "/design/brand/favicon.png", sizes: "144x144", type: "image/png" }]
   },
   robots: { index: Boolean(origin), follow: Boolean(origin) },
   ...(origin ? {

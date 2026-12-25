@@ -25,7 +25,7 @@ const webGraph: Record<string, unknown> | null = url ? {
       sameAs: ["https://www.instagram.com/amplifyworld.official"],
       contactPoint: { "@type": "ContactPoint", contactType: "sales",
         url: getOfficialWhatsAppHref(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER)?.split("?")[0] },
-      logo: new URL("/design/brand/logo-compact.webp", url).href },
+      logo: { "@type": "ImageObject", url: new URL("/design/brand/favicon.png", url).href, width: 144, height: 144 } },
     { "@type": "WebSite", "@id": url + "#website", name: "AmplifyWorld", url,
       publisher: { "@id": url + "#organization" }, inLanguage: "en" },
     { ...marketingWebPage("/", title, description), about: { "@id": url + "#organization" } }
