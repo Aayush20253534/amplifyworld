@@ -49,7 +49,7 @@ export default async function ServicePage(props: Props) {
       <p className="guide-intro">{guide.introduction}</p>
     </header>
     <section aria-labelledby="deliverables">
-      <h2 id="deliverables">What the work includes</h2>
+      <h2 id="deliverables">What our {guide.name.toLowerCase()} work includes</h2>
       <div className="guide-grid">{guide.work.map(([heading, text]) => <article className="guide-card" key={heading}>
         <h3>{heading}</h3><p>{text}</p>
       </article>)}</div>
@@ -70,9 +70,9 @@ export default async function ServicePage(props: Props) {
         <summary>{question}</summary><p>{answer}</p>
       </details>)}
     </section>
-    <section><h2>Discuss your project</h2>
+    <section><h2>Discuss your {guide.name.toLowerCase()} project</h2>
       <p>Share your business location, current setup and the customer action you want to improve.</p>
-      <div className="guide-actions"><WhatsAppCta label="Talk to Amplify World" intent="consultation" /><Link href={inquiriesOpen ? "/contact?intent=consultation#inquiry" : "/contact"}>{inquiriesOpen ? "Consultation enquiry" : "Contact options"}</Link></div>
+      <div className="guide-actions"><WhatsAppCta label="Talk to Amplify World" intent="consultation" /><Link href={inquiriesOpen ? "/contact#consultation" : "/contact"}>{inquiriesOpen ? "Consultation enquiry" : "Contact options"}</Link></div>
     </section>
     <section><h2>Explore related services and industries</h2><div className="guide-grid">{serviceGuides.filter(item=>item.slug!==guide.slug).map(item=><article className="guide-card" key={item.slug}><h3><Link href={"/services/"+item.slug}>{item.name}</Link></h3><p>{item.description}</p></article>)}</div><p><Link href="/industries/startups">Startups</Link> · <Link href="/industries/ecommerce">Ecommerce brands</Link> · <Link href="/industries/b2b">B2B businesses</Link> · <Link href="/pricing">Pricing and packages</Link></p><p><Link href="/prayagraj">Digital marketing for Prayagraj businesses</Link> · <Link href="/locations/delhi-ncr">Digital marketing for Delhi NCR</Link></p></section>
   </main>;

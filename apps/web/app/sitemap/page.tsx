@@ -24,7 +24,8 @@ export default function SitemapPage(){
   <StructuredData data={marketingWebPage("/sitemap",title,description)}/>
   <StructuredData data={breadcrumbs([{name:"Home",path:"/"},{name:title,path:"/sitemap"}])}/>
   <nav className="guide-trail" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Sitemap</span></nav>
-  <header><h1>Website Sitemap</h1><p className="guide-intro">{description}</p></header>
+  <header><h1>Website Sitemap</h1><p className="guide-intro">{description}</p><p>Start with our service catalogues if you are deciding what your business needs. Choose an industry page for a plan built around your type of customer. Visit Work and Clients to see examples of published websites and creative projects, or visit Pricing to learn how we scope an engagement.</p></header>
+  <p>Each service page describes the work, likely deliverables and common questions. Our location pages explain where we serve businesses. To discuss a particular project, use the consultation page and tell us your goals, target audience and current setup.</p>
   {groups.map(group=><section key={group.title}><h2>{group.title}</h2><ul className="guide-grid">{[...new Set(marketingRoutes)].filter(p=>p!=="/sitemap"&&group.matches(p)).map(p=><li className="guide-card" key={p}><Link href={p}>{labels[p]??p}</Link></li>)}</ul></section>)}
  </main>;
 }

@@ -10,7 +10,7 @@ import styles from "@/components/portfolio/client-work.module.css";
 import { SectionReveal } from "@/components/home/section-reveal";
 
 const title="Our Clients | Marketing & Development";
-const description="Meet AmplifyWorld’s published client projects across retail, ecommerce, hospitality and other sectors. Explore the brands and their digital experiences.";
+const description="Explore AmplifyWorld’s client projects across retail, ecommerce, hospitality and other sectors, including websites and published creative.";
 const canonical=absolutePublicUrl("/clients");
 export const metadata: Metadata = {title,description,...(canonical ? { alternates: { canonical }, openGraph: socialPreview(title+" | AmplifyWorld",description,canonical), twitter:{title:title+" | AmplifyWorld",description} } : {})};
 
@@ -40,15 +40,15 @@ export default function ClientsPage() {
           </div>
           <div className={styles.heroCollage} role="group" aria-label="Featured projects">
             <figure className={styles.heroTile}>
-              <Image src="/portfolio/reels/mealoney.webp" alt="" fill sizes="(max-width: 740px) 26vw, 16vw" loading="lazy" />
+              <Image src="/portfolio/reels/mealoney.webp" alt="Still from the Mealoney Perfumes fragrance reel" title="Mealoney Perfumes" quality={65} fill sizes="(max-width: 740px) 26vw, 16vw" loading="lazy" />
               <figcaption>Mealoney</figcaption>
             </figure>
             <figure className={styles.heroTile}>
-              <Image src="/portfolio/reels/rouche.webp" alt="" fill sizes="(max-width: 740px) 36vw, 20vw" priority />
+              <Image src="/portfolio/reels/rouche.webp" alt="Still from the Rouché Café coffee-date reel" title="Rouché Café" quality={65} fill sizes="(max-width: 740px) 36vw, 20vw" priority />
               <figcaption>Rouché Café</figcaption>
             </figure>
             <figure className={styles.heroTile}>
-              <Image src="/portfolio/reels/barcode.webp" alt="" fill sizes="(max-width: 740px) 26vw, 16vw" loading="lazy" />
+              <Image src="/portfolio/reels/barcode.webp" alt="Still from the Barcode Varanasi rooftop dining reel" title="Barcode Varanasi" quality={65} fill sizes="(max-width: 740px) 26vw, 16vw" loading="lazy" />
               <figcaption>Barcode</figcaption>
             </figure>
           </div>
@@ -78,7 +78,7 @@ export default function ClientsPage() {
 
         <section className="portfolio-final-cta" aria-labelledby="portfolio-final-title">
           <p className="eyebrow">Your next chapter</p>
-          <h2 id="portfolio-final-title">Ready to <span className="gradient-text">Amplify</span> Your Business?</h2>
+          <h2 id="portfolio-final-title">Plan your <span className="gradient-text">next client project.</span></h2>
           <p>Bring your goals to the conversation. We can explore the right creative, marketing and technology approach together.</p>
           <div className="portfolio-final-actions">
             <WhatsAppCta label="Talk to Amplify World" />

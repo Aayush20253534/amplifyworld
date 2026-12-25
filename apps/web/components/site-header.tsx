@@ -139,12 +139,14 @@ export function SiteHeader() {
           <Image
             className="brand-image"
             src="/design/brand/logo-compact.webp"
-            alt=""
+            alt="AmplifyWorld logo"
+            quality={65}
             width={1200}
             height={253}
             sizes="(max-width: 639px) 160px, (max-width: 1099px) 190px, 222px"
             priority
           />
+          <span className="sr-only">AmplifyWorld homepage</span>
         </Link>
 
         <nav
@@ -199,7 +201,7 @@ export function SiteHeader() {
                       <div className="nav-solutions-grid">
                         {config.groups.map(group => (
                           <section className="nav-solutions-column" key={group.title} aria-label={group.title}>
-                            <h2>{group.title}</h2>
+                            <p className="nav-solutions-group-label">{group.title}</p>
                             <ul>{group.items.map(solution => (
                               <li key={solution.title}>
                                 <Link href={solution.href} onClick={closeNavigation} className="nav-solution-link">

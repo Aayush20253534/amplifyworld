@@ -49,7 +49,7 @@ function WorkCard({ project, index, playing, onPlay }: { project: ClientWork; in
           <>
             {poster ? (
               <Image src={poster} fill sizes="(max-width: 520px) 36vw, 176px"
-                alt={project.posterAlt ?? `${project.name} project cover`} onError={() => setImageError(true)} />
+                alt={project.posterAlt ?? `${project.name} project cover`} title={project.name} quality={65} onError={() => setImageError(true)} />
             ) : <span className={styles.fallback} aria-hidden="true">{project.name.split(" ").slice(0, 2).map(word => word[0]).join("")}</span>}
             <span className={styles.index} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             {project.video && !videoError && (

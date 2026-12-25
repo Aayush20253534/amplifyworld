@@ -8,7 +8,7 @@ import { ContactInquiry } from "@/components/contact/contact-inquiry";
 import { SectionReveal } from "@/components/home/section-reveal";
 import { getOfficialWhatsAppHref, WhatsAppCta } from "@/components/whatsapp-cta";
 
-const pageDescription = "Tell AmplifyWorld about your business, marketing goals or development project. Request a digital marketing consultation to explore a suitable strategy and next steps.";
+const pageDescription = "Book a digital marketing consultation with AmplifyWorld. Discuss your business goals, marketing strategy, website or development project.";
 const canonical = absolutePublicUrl("/contact");
 export const metadata: Metadata = {
   title: { absolute: "Book a Digital Marketing Consultation | AmplifyWorld" }, description: pageDescription,
@@ -49,7 +49,7 @@ export default function ContactPage() {
             </p>
           </div>
           <div className="contact-art" aria-hidden="true">
-            <Image src="/design/about/earth-beauty-1200.webp" alt="" width={1200} height={1200}
+            <Image src="/design/about/earth-beauty-1200.webp" quality={65} alt="" width={1200} height={1200}
               className="contact-earth" priority sizes="(max-width: 639px) 82vw, 45vw" />
             <Image src="/design/scene/orbits.svg" alt="" width={800} height={600} className="contact-orbits" />
             <Image src="/design/scene/mountain-main-640.webp" alt="" width={640} height={480}
@@ -126,7 +126,7 @@ export default function ContactPage() {
 
         <SectionReveal>
           <section className="contact-final-cta" aria-labelledby="contact-final-title" data-reveal>
-            <h2 id="contact-final-title">Ready to <span className="gradient-text">Amplify</span> Your Business?</h2>
+            <h2 id="contact-final-title">Start your <span className="gradient-text">next project.</span></h2>
             <p>Let’s build a thoughtful path to growth through strategy, technology and marketing.</p>
             <div className="contact-actions">
               <WhatsAppCta label="Talk to Amplify World" />

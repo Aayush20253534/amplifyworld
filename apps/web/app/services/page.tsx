@@ -10,7 +10,7 @@ import { socialPreview } from "@/lib/search";
 import "./services.css";
 
 const title = "Digital Marketing Services for Businesses";
-const description = "Explore integrated SEO, paid media and social media marketing services tailored to your business objectives. Discuss a custom growth plan with AmplifyWorld.";
+const description = "Explore SEO, paid media, social media and website development services. Discuss a digital marketing plan for your business.";
 const canonical = absolutePublicUrl("/services");
 export const metadata: Metadata = {
   title, description,
@@ -83,7 +83,7 @@ export default function ServicesPage() {
             <h1 id="services-page-title">Digital Marketing <span className="gradient-text">Services for Growing Businesses</span></h1>
             <p className="services-hero-description">Our digital marketing services connect SEO, paid media, social media and creative with websites and automation. Together, we define business objectives, plan delivery and track meaningful outcomes.</p>
             <div className="services-actions">
-              <Link className="services-button services-button-primary" href="/contact?intent=consultation">Book a 30 min strategy call <span aria-hidden="true">→</span></Link>
+              <Link className="services-button services-button-primary" href="/contact#consultation">Book a 30 min strategy call <span aria-hidden="true">→</span></Link>
               <Link className="services-button services-button-outline" href="/work">See growth work</Link>
             </div>
           </div>
@@ -146,7 +146,7 @@ export default function ServicesPage() {
       <section className="services-section services-proof" aria-labelledby="services-proof-title">
         <div className="content-shell">
           <div className="services-section-heading"><div><p className="eyebrow">Proof</p><h2 id="services-proof-title">Growth work, <span className="gradient-text">built for real businesses.</span></h2></div><p>Explore examples from our published client work across retail, hospitality and education.</p></div>
-          <div className="services-project-grid">{featured.map(project => <article className="services-project" key={project.id}><div className="services-project-image"><Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 24vw" /></div><div className="services-project-copy"><span className="services-kicker">{project.category}</span><h3>{project.title}</h3><p>{project.summary}</p><Link href="/clients#client-work">View client work <span aria-hidden="true">↗</span></Link></div></article>)}</div>
+          <div className="services-project-grid">{featured.map(project => <article className="services-project" key={project.id}><div className="services-project-image"><Image src={project.image} alt={project.imageAlt} title={project.title} quality={65} fill sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 24vw" /></div><div className="services-project-copy"><span className="services-kicker">{project.category}</span><h3>{project.title}</h3><p>{project.summary}</p><Link href="/clients#client-work">View client work <span aria-hidden="true">↗</span></Link></div></article>)}</div>
           <Link href="/clients" className="services-button services-button-outline services-view-work">View all work <span aria-hidden="true">→</span></Link>
         </div>
       </section>
@@ -161,7 +161,7 @@ export default function ServicesPage() {
         <div className="services-ending" aria-labelledby="services-ending-title">
           <p className="eyebrow">Let&apos;s build together</p><h2 id="services-ending-title">Tell us the target. <span className="gradient-text">We’ll plan the way forward.</span></h2>
           <p>Tell us what your business is working towards. We&apos;ll discuss the scope, priorities and next steps for a growth plan that fits.</p>
-          <div className="services-ending-actions"><Link href="/contact?intent=consultation" className="services-button services-button-primary">Book a strategy call <span aria-hidden="true">→</span></Link><Link href="/branding" className="services-button services-button-outline">See branding &amp; content</Link></div>
+          <div className="services-ending-actions"><Link href="/contact#consultation" className="services-button services-button-primary">Book a strategy call <span aria-hidden="true">→</span></Link><Link href="/branding" className="services-button services-button-outline">See branding &amp; content</Link></div>
           <div className="services-ending-contact"><h3>Prefer a conversation?</h3><WhatsAppCta label="WhatsApp us" intent="consultation" /></div>
         </div>
       </section>

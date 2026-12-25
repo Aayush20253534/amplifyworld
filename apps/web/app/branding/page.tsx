@@ -11,7 +11,7 @@ import "../services/services.css";
 import "./branding.css";
 
 const title = "Branding Agency & Brand Strategy Services";
-const description = "Explore AmplifyWorld’s branding agency services, from brand strategy and visual identity to communication, rebranding and original content production.";
+const description = "Explore brand strategy, visual identity, rebranding, communication and original content production with AmplifyWorld’s branding team.";
 const canonical = absolutePublicUrl("/branding");
 export const metadata: Metadata = {
   title, description,
@@ -99,7 +99,7 @@ export default function BrandingPage() {
     </section>
     <section className="services-section services-proof">
       <div className="content-shell"><div className="services-section-heading"><div><p className="eyebrow">Proof</p><h2>Brands we help <span className="gradient-text">communicate.</span></h2></div><p>Examples of published creative and brand communication work, rather than claims of original identity design.</p></div>
-        <div className="services-project-grid">{featured.map(project => <article className="services-project" key={project.id}><div className="services-project-image">{project.poster && <Image src={project.poster} alt={project.posterAlt ?? project.name} fill sizes="(max-width:640px) 90vw, (max-width:1000px) 45vw, 24vw" />}</div><div className="services-project-copy"><span className="services-kicker">{project.industry}</span><h3>{project.name}</h3><p>{project.summary}</p><Link href="/work#branding">View creative <span aria-hidden="true">→</span></Link></div></article>)}</div>
+        <div className="services-project-grid">{featured.map(project => <article className="services-project" key={project.id}><div className="services-project-image">{project.poster && <Image src={project.poster} alt={project.posterAlt ?? project.name} title={project.name} quality={65} fill sizes="(max-width:640px) 90vw, (max-width:1000px) 45vw, 24vw" />}</div><div className="services-project-copy"><span className="services-kicker">{project.industry}</span><h3>{project.name}</h3><p>{project.summary}</p><Link href="/work#branding">View creative <span aria-hidden="true">→</span></Link></div></article>)}</div>
         <Link href="/work" className="services-button services-button-outline services-view-work">View all work <span aria-hidden="true">→</span></Link>
       </div>
     </section>

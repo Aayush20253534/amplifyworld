@@ -39,7 +39,7 @@ export function HomeSections() {
                       href={servicePath(service.id)}
                       aria-label={`Explore ${service.title}`}
                     >
-                      <span aria-hidden="true">↗</span>
+                      <span className="sr-only">Explore {service.title}</span><span aria-hidden="true">↗</span>
                     </Link>
                   </div>
                 </article>
@@ -139,7 +139,7 @@ export function HomeSections() {
                     src={`/design/templates/${project.image}`}
                     width={1200}
                     height={800}
-                    alt={`${project.title}, illustrative artwork rather than real client work`}
+                    alt={`${project.title}, illustrative artwork rather than real client work`} title={project.title} quality={65}
                     sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1099px) 46vw, 29vw"
                     loading="lazy"
                   />

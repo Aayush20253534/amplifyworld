@@ -8,7 +8,7 @@ test("desktop Digital & Performance opens on hover, supports keyboard dismissal 
   await expect(panel).toBeHidden();
   await trigger.hover();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
-  await expect(panel.getByRole("heading", { name: "Organic & Social" })).toBeVisible();
+  await expect(panel.getByText("Organic & Social", { exact: true })).toBeVisible();
   const performance = panel.getByRole("link", { name: /Performance Marketing/ });
   await performance.hover();
   await expect(panel).toBeVisible();

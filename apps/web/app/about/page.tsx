@@ -11,7 +11,7 @@ import { WhatsAppCta } from "@/components/whatsapp-cta";
 import { clientWork } from "@/components/portfolio/client-work-data";
 import { portfolioProjects } from "@/components/portfolio/portfolio-data";
 
-const pageDescription = "Meet AmplifyWorld, an integrated marketing and technology agency based in Delhi NCR, serving startups, ecommerce brands and growing businesses across India.";
+const pageDescription = "Meet AmplifyWorld, a Delhi NCR marketing and technology agency serving startups, ecommerce brands and growing businesses across India.";
 const canonical = absolutePublicUrl("/about");
 export const metadata: Metadata = {
   title: { absolute: "About AmplifyWorld | Growth & Technology Partner" }, description: pageDescription,
@@ -124,7 +124,7 @@ export default function AboutPage() {
             <div className="about-hero-orbit about-hero-orbit-inner" />
             <div className="about-hero-planet">
               <Image
-                src="/design/about/earth-beauty-1200.webp"
+                src="/design/about/earth-beauty-1200.webp" quality={65}
                 alt=""
                 fill
                 sizes="(max-width: 639px) 300px, (max-width: 1099px) 440px, 610px"
@@ -304,7 +304,7 @@ export default function AboutPage() {
           </div>
           <div className="about-destination-grid about-industries-grid">
             {industries.map(industry => <article className="about-destination-card about-industry-card" key={industry.title}>
-              <div className="about-industry-image"><Image src={industry.image} alt="" fill sizes="(max-width: 639px) 90vw, (max-width: 1099px) 44vw, 25vw" /></div>
+              <div className="about-industry-image"><Image src={industry.image} alt={industry.examples + " — published project imagery"} title={industry.title} quality={65} fill sizes="(max-width: 639px) 90vw, (max-width: 1099px) 44vw, 25vw" /></div>
               <div className="about-industry-copy"><h3>{industry.title}</h3><p>{industry.examples}</p></div>
             </article>)}
           </div>
@@ -315,7 +315,7 @@ export default function AboutPage() {
         <SectionReveal>
           <section className="about-final-cta" aria-labelledby="about-final-title" data-reveal>
             <p className="eyebrow">Let&apos;s build what comes next</p>
-            <h2 id="about-final-title">Ready to <span className="gradient-text">Amplify</span> Your Business?</h2>
+            <h2 id="about-final-title">Meet your <span className="gradient-text">next growth partner.</span></h2>
             <p>
               Let&apos;s talk about your goals and build a thoughtful path to growth
               through strategy, technology and marketing.

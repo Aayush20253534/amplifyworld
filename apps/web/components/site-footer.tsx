@@ -105,26 +105,27 @@ export function SiteFooter() {
         <div className="aw-footer-grid">
           <div className="aw-footer-brand">
             <Link href="/" className="aw-footer-logo" aria-label="AmplifyWorld homepage">
-              <Image src="/design/brand/logo-emblem.webp" alt="" width={60} height={60} sizes="60px" />
+              <Image src="/design/brand/logo-emblem.webp" alt="AmplifyWorld emblem" width={60} height={60} sizes="60px" />
+              <span className="sr-only">AmplifyWorld homepage</span>
             </Link>
             <p>An integrated marketing, creative and technology agency. We bring together strategy, digital experiences and execution to help ambitious businesses grow.</p>
             <p className="aw-follow-label">Follow Us</p>
             <nav className="aw-footer-social" aria-label="Social media">
               {socials.map(social => social.href ?
-                <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name + " (opens in a new tab)"} title={social.name}><SocialIcon name={social.name} /></a> :
+                <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name + " (opens in a new tab)"} title={social.name}><SocialIcon name={social.name} /><span className="sr-only">{social.name}</span></a> :
                 <span key={social.name} className="aw-social-unavailable" aria-label={social.name + " profile not published"} title={social.name + " profile not published"} role="img"><SocialIcon name={social.name} /></span>)}
             </nav>
           </div>
           <nav className="aw-footer-column" aria-label="Explore">
-            <h2>Explore</h2>
+            <p className="aw-footer-heading">Explore</p>
             {explore.map(item => <Link key={item.href} href={item.href}>{item.title}</Link>)}
           </nav>
           <nav className="aw-footer-column" aria-label="Company">
-            <h2>Company</h2>
+            <p className="aw-footer-heading">Company</p>
             {company.map(item => <Link key={item.href} href={item.href}>{item.title}</Link>)}
           </nav>
           <div className="aw-footer-column aw-footer-contact">
-            <h2>Contact</h2>
+            <p className="aw-footer-heading">Contact</p>
             {publicPhone && <a href={"tel:" + publicPhone}>{publicPhone}</a>}
             {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-contact-intent="general">{whatsappLabel} <span className="aw-contact-note">(WhatsApp)</span></a>}
             {publicEmail && <a href={"mailto:" + publicEmail}>{publicEmail}</a>}

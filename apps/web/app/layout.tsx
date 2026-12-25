@@ -21,7 +21,7 @@ const origin = siteOrigin();
 const measurementId = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID?.trim();
 export const metadata: Metadata = {
   title: { default: "Digital Marketing Agency for Growth | AmplifyWorld", template: "%s | AmplifyWorld" },
-  description: "AmplifyWorld is an integrated digital marketing agency for startups, ecommerce and businesses, offering SEO, paid media, branding, websites and AI automation.",
+  description: "AmplifyWorld helps startups, ecommerce brands and businesses grow with SEO, paid media, branding, websites and AI automation.",
   metadataBase: origin ?? undefined,
   icons: {
     icon: [{ url: "/design/brand/favicon.png", type: "image/png", sizes: "144x144" }],

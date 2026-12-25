@@ -4,7 +4,7 @@ export const seoLandings:SeoLanding[]=[
     "path": "/industries/startups",
     "title": "Digital Marketing Agency for Startups",
     "h1": "Digital Marketing Agency for Startups",
-    "description": "Build your startup’s online presence and customer acquisition strategy with SEO, performance marketing, social media and development services.",
+    "description": "Build your startup’s online presence with SEO, performance marketing, social media and development services. Discuss your launch plan.",
     "intro": "A startup needs evidence that its offer reaches the right customer before scaling spend. Our approach combines positioning, website development and acquisition tests around measurable goals.",
     "sections": [
       [
@@ -54,7 +54,7 @@ export const seoLandings:SeoLanding[]=[
     "path": "/industries/ecommerce",
     "title": "Ecommerce Digital Marketing Agency",
     "h1": "Ecommerce Digital Marketing Agency for Growing Brands",
-    "description": "Grow your ecommerce brand with search optimisation, paid campaigns, social media and conversion-focused website development. Request a tailored growth plan.",
+    "description": "Grow your ecommerce brand with SEO, paid campaigns, social media and conversion-focused web development. Discuss a tailored growth plan.",
     "intro": "Ecommerce digital marketing services should connect product discovery with profitable orders. We plan organic visibility, paid acquisition, creative and storefront improvements around the customer journey.",
     "sections": [
       [
@@ -108,7 +108,7 @@ export const seoLandings:SeoLanding[]=[
     "path": "/industries/b2b",
     "title": "B2B Digital Marketing Agency",
     "h1": "B2B Digital Marketing Agency",
-    "description": "Connect with business decision-makers through B2B SEO, paid media, lead generation and conversion-focused websites. Discuss your acquisition strategy.",
+    "description": "Reach business decision-makers with B2B SEO, paid media, lead generation and conversion-focused websites. Discuss your acquisition plan.",
     "intro": "B2B digital marketing services must account for decision-makers, procurement and longer sales cycles. We help plan a pipeline from discovery to qualified conversation with clear landing pages and lead ownership.",
     "sections": [
       [
@@ -162,7 +162,7 @@ export const seoLandings:SeoLanding[]=[
     "path": "/industries/businesses",
     "title": "Digital Marketing for Growing Businesses",
     "h1": "Digital Marketing for Small and Growing Businesses",
-    "description": "Reach more customers with a digital strategy combining SEO, social media, advertising and web development. Explore services for growing businesses.",
+    "description": "Reach more customers through SEO, social media, advertising and web development. Explore digital marketing for growing businesses.",
     "intro": "Our digital marketing services for small business and scaling companies connect customer discovery, website enquiries, campaigns and follow-up without replacing everything that already works.",
     "sections": [
       [
@@ -216,7 +216,7 @@ export const seoLandings:SeoLanding[]=[
     "path": "/pricing",
     "title": "Digital Marketing Agency Pricing",
     "h1": "Digital Marketing Agency Pricing and Packages",
-    "description": "Understand the factors that shape digital marketing costs, from channel scope to campaign complexity. Request a tailored proposal for your business.",
+    "description": "Understand digital marketing costs, from channel scope to campaign complexity. Request a tailored proposal for your business.",
     "intro": "Digital marketing services pricing depends on the required scope, rather than only the number of channels. We scope campaigns, content, websites and automation against your objectives, assets and operating requirements. No universal fixed prices are published.",
     "sections": [
       [
@@ -274,7 +274,7 @@ export const seoLandings:SeoLanding[]=[
     "path": "/locations/delhi-ncr",
     "title": "Digital Marketing Agency Serving Delhi NCR",
     "h1": "Digital Marketing Agency Serving Delhi NCR",
-    "description": "Explore SEO, paid advertising, branding, websites and automation for Delhi, Noida, Greater Noida and Gurugram businesses. Discuss your growth plan.",
+    "description": "Explore SEO, paid ads, branding, websites and automation for Delhi NCR, Noida, Greater Noida and Gurugram businesses.",
     "intro": "AmplifyWorld is a digital marketing and technology agency based in Delhi NCR, serving startups, ecommerce brands and established businesses across Delhi, Noida, Greater Noida, Gurugram and India. We offer project-based and ongoing digital marketing engagements tailored to each business.",
     "sections": [
       [

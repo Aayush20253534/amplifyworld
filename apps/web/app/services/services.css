@@ -51,7 +51,7 @@
 .services-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
 .services-card-top img{width:28px;height:28px;object-fit:contain}
 .services-card-number{font-size:12px;font-weight:800;letter-spacing:.12em;color:#bf8fd8}
-.services-offer-card h4{font-size:clamp(19px,1.7vw,24px);line-height:1.2;letter-spacing:-.025em;margin:0 0 12px}
+.services-offer-card h4,.services-offer-card h3{font-size:clamp(19px,1.7vw,24px);line-height:1.2;letter-spacing:-.025em;margin:0 0 12px}
 .services-offer-card p{font-size:13px;margin:0 0 19px}
 .services-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 23px;padding:0}
 .services-tags li{border:1px solid #5b3b6f;border-radius:5px;padding:4px 7px;color:#dec9eb;font-size:10px;line-height:1.35}

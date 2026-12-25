@@ -22,6 +22,7 @@ export function InquiryForm({ submitInquiry }: { submitInquiry?: InquirySubmitte
   const statusRef = useRef<HTMLDivElement>(null);
   const inFlight = useRef(false);
   const accepted = useRef(false);
+  const consultationIntent = useRef(false);
   const activeRequest = useRef<AbortController | null>(null);
   const mounted = useRef(false);
   const pendingFocus = useRef<InquiryField | null>(null);
@@ -29,8 +30,12 @@ export function InquiryForm({ submitInquiry }: { submitInquiry?: InquirySubmitte
   useEffect(() => {
     mounted.current = true;
     setReady(true);
+    const syncIntent = () => { if (window.location.hash === "#consultation" || new URLSearchParams(window.location.search).get("intent") === "consultation") consultationIntent.current = true; };
+    syncIntent();
+    window.addEventListener("hashchange", syncIntent);
     return () => {
       mounted.current = false;
+      window.removeEventListener("hashchange", syncIntent);
       activeRequest.current?.abort();
     };
   }, []);
@@ -89,8 +94,7 @@ export function InquiryForm({ submitInquiry }: { submitInquiry?: InquirySubmitte
       if (!mounted.current || controller.signal.aborted) return;
       if (result?.status === "accepted") {
         accepted.current = true;
-        const intent = new URLSearchParams(window.location.search).get("intent");
-        trackContact("generate_lead", intent === "consultation" ? "consultation" : "general");
+        trackContact("generate_lead", consultationIntent.current ? "consultation" : "general");
         setPhase("success");
       } else if (result?.status === "invalid") {
         const fieldErrors = Object.fromEntries(

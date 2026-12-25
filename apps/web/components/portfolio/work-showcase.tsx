@@ -24,7 +24,7 @@ function SectionIntro({ label, title, description, href, action }: { label: stri
 }
 
 function Cover({ src, alt, sizes = "(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 33vw" }: { src: string; alt: string; sizes?: string }) {
-  return <div className="work-cover"><Image src={src} alt={alt} fill sizes={sizes} /></div>;
+  return <div className="work-cover"><Image src={src} alt={alt} title={alt} quality={65} fill sizes={sizes} /></div>;
 }
 
 function Tags({ tags }: { tags: readonly string[] }) {
@@ -33,12 +33,12 @@ function Tags({ tags }: { tags: readonly string[] }) {
 
 function Reel({ project, playing, onPlay }: { project: ClientWork; playing: boolean; onPlay: () => void }) {
   const [failed, setFailed] = useState(false);
-  return <article className="work-reel">
+  return <article className="work-reel" id={"reel-" + project.id}>
     <div className="work-reel-media">
       {playing && project.video && !failed ?
         <video controls autoPlay muted playsInline preload="metadata" src={project.video.src} aria-label={project.video.title} onError={() => setFailed(true)} /> :
         <>
-          {project.poster && <Image src={project.poster} alt={project.posterAlt ?? project.name} fill sizes="(max-width: 640px) 44vw, (max-width: 1000px) 28vw, 18vw" />}
+          {project.poster && <Image src={project.poster} alt={project.posterAlt ?? project.name} title={project.name} quality={65} fill sizes="(max-width: 640px) 44vw, (max-width: 1000px) 28vw, 18vw" />}
           {project.video && !failed && <button type="button" className="work-play" aria-label={"Play preview: " + project.name} onClick={onPlay}>▶</button>}
         </>}
     </div>
@@ -87,7 +87,7 @@ export function WorkShowcase() {
     <section id="websites" className="content-shell work-section">
       <SectionIntro label="Websites & Apps" title="Digital experiences designed to deliver." description="From retail storefronts to hospitality and education, explore published websites and the decisions behind them." href="/services/website-development" action="Explore Website Services" />
       <div className="work-websites">
-        {portfolioProjects.map(site => <article className="work-website" key={site.id}>
+        {portfolioProjects.map(site => <article className="work-website" id={"website-" + site.id} key={site.id}>
           <Cover src={site.image} alt={site.imageAlt} />
           <div className="work-card-copy"><p className="work-kicker">{site.category}</p><h3>{site.title}</h3><p>{site.summary}</p><div className="work-links"><a href={site.websiteUrl} target="_blank" rel="noopener noreferrer">View website ↗</a><a href={"#study-" + site.id}>View project study →</a></div></div>
         </article>)}
@@ -125,12 +125,12 @@ export function WorkShowcase() {
 
     <section id="branding" className="work-band"><div className="content-shell work-section">
       <SectionIntro label="Branding & Identity" title="A consistent look across touchpoints." description="Selected brand communication and social creative examples. These showcases describe published content, not a claim of original logo or identity design." href="/branding" action="Explore Branding & Content" />
-      <div className="work-brand-grid">{brandExamples.map(project => <article className="work-social" key={project.id}>{project.poster && <Cover src={project.poster} alt={project.posterAlt ?? project.name} sizes="(max-width: 640px) 45vw, 24vw" />}<div className="work-card-copy"><p className="work-kicker">Brand communication</p><h3>{project.name}</h3><p>{project.summary}</p><Tags tags={project.services} />{project.video && <a href={project.video.link} target="_blank" rel="noopener noreferrer">View creative ↗</a>}</div></article>)}</div>
+      <div className="work-brand-grid">{brandExamples.map(project => <article className="work-social" key={project.id}>{project.poster && <Cover src={project.poster} alt={project.posterAlt ?? project.name} sizes="(max-width: 640px) 45vw, 24vw" />}<div className="work-card-copy"><p className="work-kicker">Brand communication</p><h3>{project.name}</h3><p>{project.summary}</p><Tags tags={project.services} />{project.video && <a href={"#reel-" + project.id}>View {project.name} creative ↗</a>}</div></article>)}</div>
     </div></section>
 
     <section id="case-studies" className="content-shell work-section">
       <SectionIntro label="Case Studies · Project deep dives" title="Digital Marketing Case Studies" description="Explore project briefs and implementation choices. These studies cover documented website work rather than unsupported conversion or revenue claims." />
-      <div className="work-study-grid">{websiteCases.map(site => <article className="work-study" id={"study-" + site.id} key={site.id}><Cover src={site.image} alt={site.imageAlt} /><div className="work-card-copy"><p className="work-kicker">{site.category}</p><h3>{site.title}</h3><p>{site.summary}</p><details><summary>Read project study <span aria-hidden="true">+</span></summary><h4>Objective</h4><p>{site.objective}</p><h4>Approach</h4><ul>{site.approach.map(item => <li key={item}>{item}</li>)}</ul><Tags tags={site.services} /><a href={site.websiteUrl} target="_blank" rel="noopener noreferrer">View live website ↗</a></details></div></article>)}</div>
+      <div className="work-study-grid">{websiteCases.map(site => <article className="work-study" id={"study-" + site.id} key={site.id}><Cover src={site.image} alt={site.imageAlt} /><div className="work-card-copy"><p className="work-kicker">{site.category}</p><h3>{site.title}</h3><p>{site.summary}</p><details><summary>Read project study <span aria-hidden="true">+</span></summary><h4>Objective</h4><p>{site.objective}</p><h4>Approach</h4><ul>{site.approach.map(item => <li key={item}>{item}</li>)}</ul><Tags tags={site.services} /><a href={"#website-" + site.id}>Find the {site.title} website link ↑</a></details></div></article>)}</div>
       <Link href="/clients#client-work" className="work-action work-all">Explore all client projects →</Link>
     </section>
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StructuredData } from "@/components/structured-data";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
+import { brandPageCopy } from "@/lib/branding-page-copy";
 import { brandingOfferings, brandingPath } from "@/lib/branding-solutions";
 import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
 import { breadcrumbs, serviceArea, socialPreview } from "@/lib/search";
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = brandingOfferings.find(entry => entry.id === slug);
   if (!item) notFound();
   const canonical = absolutePublicUrl(brandingPath(item.id));
-  return { title: item.title, description: item.description, ...(canonical ? { alternates: { canonical }, openGraph: socialPreview(item.title + " | AmplifyWorld", item.description, canonical), twitter: { title: item.title + " | AmplifyWorld", description: item.description } } : {}) };
+  const description = brandPageCopy[item.id]?.meta ?? item.description;
+  return { title: item.title, description, ...(canonical ? { alternates: { canonical }, openGraph: socialPreview(item.title + " | AmplifyWorld", description, canonical), twitter: { title: item.title + " | AmplifyWorld", description } } : {}) };
 }
 export default async function BrandingDetail({ params }: Props) {
   const { slug } = await params;
@@ -37,10 +39,10 @@ export default async function BrandingDetail({ params }: Props) {
       <div className="services-actions"><Link href="/contact#consultation" className="services-button services-button-primary">Book a discovery call →</Link><Link href="/work#branding" className="services-button services-button-outline">See branding work</Link></div>
     </div></section>
     <section className="content-shell services-section services-thinking">
-      <div><p className="eyebrow">Scope &amp; approach</p><h2>Build the right <span className="gradient-text">foundation.</span></h2><p>{item.description}</p><p>We begin with a discovery discussion, agree the priorities and deliverables, and plan reviews with your team. Pricing, timelines and any specialist requirements are confirmed before the engagement starts.</p></div>
+      <div><p className="eyebrow">Scope &amp; approach</p><h2>How we approach <span className="gradient-text">{item.title.toLowerCase()}.</span></h2>{brandPageCopy[item.id]?.approach.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
       <aside className="services-report"><p className="eyebrow">Potential deliverables</p><h3>What the scope may include</h3><ul>{item.deliverables.map(text => <li key={text}><span aria-hidden="true">✓</span>{text}</li>)}</ul></aside>
     </section>
-    <section className="services-section services-catalogue"><div className="content-shell"><div className="services-section-heading"><div><p className="eyebrow">Explore more</p><h2>Related branding <span className="gradient-text">solutions.</span></h2></div><Link href="/branding" className="services-button services-button-outline">All branding solutions →</Link></div><div className="services-offerings-grid" data-count="3">{brandingOfferings.filter(entry => entry.id !== item.id).slice(0,3).map(entry => <article className="services-offer-card" key={entry.id}><div className="services-card-top"><Image src={"/design/icons/" + entry.icon + ".svg"} width={28} height={28} alt="" /></div><h4>{entry.title}</h4><p>{entry.description}</p><Link className="services-card-link" href={brandingPath(entry.id)}>Explore →</Link></article>)}</div></div></section>
-    <section className="content-shell services-section"><div className="services-ending"><h2>Let&apos;s discuss your brand.</h2><p>Share your requirements to get an appropriate proposal.</p><div className="services-ending-actions"><Link href="/contact#consultation" className="services-button services-button-primary">Book a consultation →</Link><WhatsAppCta label="WhatsApp us" intent="consultation" /></div></div></section>
+    <section className="services-section services-catalogue"><div className="content-shell"><div className="services-section-heading"><div><p className="eyebrow">Explore more</p><h2>Related branding <span className="gradient-text">solutions.</span></h2></div><Link href="/branding" className="services-button services-button-outline">All branding solutions →</Link></div><div className="services-offerings-grid" data-count="3">{brandingOfferings.filter(entry => entry.id !== item.id).slice(0,3).map(entry => <article className="services-offer-card" key={entry.id}><div className="services-card-top"><Image src={"/design/icons/" + entry.icon + ".svg"} width={28} height={28} alt="" /></div><h3>{entry.title}</h3><p>{entry.description}</p><Link className="services-card-link" href={brandingPath(entry.id)}>Explore →</Link></article>)}</div></div></section>
+    <section className="content-shell services-section"><div className="services-ending"><h2>Discuss your {item.title.toLowerCase()} project.</h2><p>Share your requirements to get an appropriate proposal.</p><div className="services-ending-actions"><Link href="/contact#consultation" className="services-button services-button-primary">Book a consultation →</Link><WhatsAppCta label="WhatsApp us" intent="consultation" /></div></div></section>
   </main>;
 }
