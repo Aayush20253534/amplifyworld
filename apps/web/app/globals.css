@@ -1641,13 +1641,13 @@ body:has(.portfolio-page) .footer-invitation{display:none}
   .cinematic-hero-copy .eyebrow { margin: 0; }
   .cinematic-hero-copy h1 {
     max-width: 680px;
-    font-size: clamp(34px, min(4.45vw, 7.2svh), 64px);
+    font-size: clamp(36px, min(4.8vw, 7.8svh), 69px);
     line-height: 1.06;
     margin: clamp(10px, 1.8vh, 20px) 0 clamp(10px, 1.6vh, 18px);
     text-wrap: balance;
   }
-  .cinematic-hero-subheading { font-size: clamp(18px, 2.8svh, 24px); margin: 0 0 10px; }
-  .cinematic-hero-description { max-width: 580px; font-size: clamp(14px, 2.25svh, 16px); line-height: 1.6; margin: 0; }
+  .cinematic-hero-subheading { font-size: clamp(19px, 3svh, 26px); margin: 0 0 10px; }
+  .cinematic-hero-description { max-width: 580px; font-size: clamp(15px, 2.4svh, 17px); line-height: 1.55; margin: 0; }
   .cinematic-hero-actions { margin-top: clamp(14px, 2.8svh, 24px); gap: 10px; }
   .cinematic-hero-actions .wa-cta, .cinematic-hero-actions .hero-secondary-action {
     min-height: 46px; padding: 10px clamp(12px, 1.35vw, 20px); font-size: 13px;
@@ -1656,8 +1656,8 @@ body:has(.portfolio-page) .footer-invitation{display:none}
   .cinematic-hero-actions .wa-cta img { flex-shrink: 0; }
   .cinematic-hero-caption { margin: 12px 0 0; font-size: 11px; line-height: 1.45; }
   .cinematic-hero .hero-visual {
-    width: min(100%, max(240px, calc((var(--hero-available-height) - 88px) * 1.25)));
-    align-self: center; justify-self: end; margin: 0; padding-bottom: 0;
+    width: min(112%, max(240px, calc((var(--hero-available-height) - 80px) * 1.25)));
+    align-self: center; justify-self: start; margin: 0 0 0 -3%; padding-bottom: 0;
   }
   .cinematic-hero .hero-scene-controls { margin-top: -8px; padding-right: 0; }
 }
@@ -1667,10 +1667,15 @@ body:has(.portfolio-page) .footer-invitation{display:none}
 }
 @media (min-width: 851px) and (max-height: 650px) {
   .cinematic-hero-grid { padding-block: 10px; }
-  .cinematic-hero-copy h1 { font-size: clamp(30px, min(4.15vw, 6.8svh), 48px); margin-block: 10px; }
+  .cinematic-hero-copy h1 { font-size: clamp(32px, min(4.4vw, 7svh), 50px); margin-block: 10px; }
   .cinematic-hero-subheading { font-size: 18px; margin-bottom: 8px; }
   .cinematic-hero-description { font-size: 14px; line-height: 1.5; }
   .cinematic-hero-actions { margin-top: 12px; gap: 8px; }
   .cinematic-hero-actions .wa-cta, .cinematic-hero-actions .hero-secondary-action { min-height: 44px; padding-block: 8px; }
   .cinematic-hero-caption { margin-top: 8px; }
+}
+
+/* Compact desktop widths retain a safe right gutter and first-fold CTAs. */
+@media (min-width: 851px) and (max-width: 1099px) {
+  .cinematic-hero .hero-visual { width: min(106%, max(240px, calc((var(--hero-available-height) - 80px) * 1.25))); margin-left: -2%; }
 }
