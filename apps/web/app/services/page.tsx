@@ -1,3 +1,4 @@
+import { entityGraph } from "@/lib/entity-graph";
 import { FramedImage } from "@/components/framed-image";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -5,7 +6,7 @@ import Link from "next/link";
 import { StructuredData } from "@/components/structured-data";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
 import { portfolioProjects } from "@/components/portfolio/portfolio-data";
-import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
+import { absolutePublicUrl } from "@/lib/site";
 import { servicePath } from "@/lib/service-guides";
 import { socialPreview } from "@/lib/search";
 import "./services.css";
@@ -76,7 +77,7 @@ const featured = portfolioProjects.filter(project => ["style-club", "bar-code", 
 export default function ServicesPage() {
   return (
     <main className="services-page">
-      <StructuredData data={marketingWebPage("/services", "Our Services | AmplifyWorld", description)} />
+      <StructuredData data={entityGraph("/services", "Our Services | AmplifyWorld", description,{faqs:questions})}/>
       <section className="services-hero" aria-labelledby="services-page-title">
         <div className="content-shell services-hero-grid">
           <div className="services-hero-copy">

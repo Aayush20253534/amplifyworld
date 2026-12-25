@@ -1,8 +1,10 @@
+import { entityGraph } from "@/lib/entity-graph";
+import { founders } from "@/lib/business-evidence";
 import { FramedImage } from "@/components/framed-image";
 import { socialPreview } from "@/lib/search";
 import type { Metadata } from "next";
 import { StructuredData } from "@/components/structured-data";
-import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
+import { absolutePublicUrl } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { SERVICES } from "@amplifyworld/shared";
@@ -67,7 +69,7 @@ const advantages = [
   }
 ] as const;
 
-const founders = ["Ayush Thakur", "Ayush Kumar Jha", "Devraj"] as const;
+
 
 const industries = [
   { title: "Fashion & Retail", examples: "Style Club, Fish Pond Aquarium", image: "/portfolio/style-club.webp" },
@@ -100,7 +102,7 @@ function AboutIcon({ name, className = "" }: { name: string; className?: string 
 export default function AboutPage() {
   return (
     <main className="about-page">
-      <StructuredData data={marketingWebPage("/about", "About Us | AmplifyWorld", pageDescription)} />
+      <StructuredData data={entityGraph("/about", "About Us | AmplifyWorld", pageDescription)}/>
       <section className="about-hero" aria-labelledby="about-page-title">
         <div className="content-shell about-hero-grid">
           <div className="about-hero-copy">

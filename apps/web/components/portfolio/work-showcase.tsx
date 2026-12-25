@@ -132,7 +132,7 @@ export function WorkShowcase() {
     <section id="case-studies" className="content-shell work-section">
       <SectionIntro label="Case Studies · Project deep dives" title="Digital Marketing Case Studies" description="Explore project briefs and implementation choices. These studies cover documented website work rather than unsupported conversion or revenue claims." />
       <div className="work-study-grid">{websiteCases.map(site => <article className="work-study" id={"study-" + site.id} key={site.id}><Cover src={site.image} alt={site.imageAlt} /><div className="work-card-copy"><p className="work-kicker">{site.category}</p><h3>{site.title}</h3><p>{site.summary}</p><details><summary>Read project study <span aria-hidden="true">+</span></summary><h4>Objective</h4><p>{site.objective}</p><h4>Approach</h4><ul>{site.approach.map(item => <li key={item}>{item}</li>)}</ul><Tags tags={site.services} /><a href={"#website-" + site.id}>Find the {site.title} website link ↑</a></details></div></article>)}</div>
-      <Link href="/clients#client-work" className="work-action work-all">Explore all client projects →</Link>
+      <div className="work-links"><Link href="/work/style-club" className="work-action">Read Style Club website case study →</Link><Link href="/work/rouche-cafe" className="work-action">Read Rouché Café local SEO case study →</Link></div><Link href="/clients#client-work" className="work-action work-all">Explore all client projects →</Link>
     </section>
 
     <section id="unreleased" className="work-band"><div className="content-shell work-section">

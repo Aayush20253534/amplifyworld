@@ -1,3 +1,4 @@
+import { entityGraph } from "@/lib/entity-graph";
 import { FramedImage } from "@/components/framed-image";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -6,7 +7,7 @@ import { StructuredData } from "@/components/structured-data";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
 import { clientWork } from "@/components/portfolio/client-work-data";
 import { brandingGroups, brandingOfferings, brandingPath } from "@/lib/branding-solutions";
-import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
+import { absolutePublicUrl } from "@/lib/site";
 import { socialPreview } from "@/lib/search";
 import "../services/services.css";
 import "./branding.css";
@@ -54,7 +55,7 @@ const featured = clientWork.filter(project => ["style-club", "mealoney", "barcod
 
 export default function BrandingPage() {
   return <main className="services-page branding-page">
-    <StructuredData data={marketingWebPage("/branding", title + " | AmplifyWorld", description)} />
+    <StructuredData data={entityGraph("/branding", title + " | AmplifyWorld", description,{faqs:questions})}/>
     <section className="services-hero" aria-labelledby="branding-title">
       <div className="content-shell branding-hero">
         <p className="eyebrow"><span className="services-dot" /> The Brand Practice</p>

@@ -1,9 +1,10 @@
+import { entityGraph } from "@/lib/entity-graph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { StructuredData } from "@/components/structured-data";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
-import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
-import { breadcrumbs, socialPreview } from "@/lib/search";
+import { absolutePublicUrl } from "@/lib/site";
+import { socialPreview } from "@/lib/search";
 import type { SeoLanding } from "@/lib/seo-landing-pages";
 import "@/app/services/guides.css";
 export function landingMetadata(page:SeoLanding):Metadata{
@@ -12,8 +13,8 @@ export function landingMetadata(page:SeoLanding):Metadata{
 }
 export function SeoLandingPage({page}:{page:SeoLanding}){
  return <main className="content-shell guide-page seo-landing-page">
-  <StructuredData data={marketingWebPage(page.path,page.title,page.description)}/>
-  <StructuredData data={breadcrumbs([{name:"Home",path:"/"},{name:page.title,path:page.path}])}/>
+  <StructuredData data={entityGraph(page.path,page.title,page.description,{faqs:page.faqs})}/>
+  
   <nav className="guide-trail" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">{page.title}</span></nav>
   <header><p className="eyebrow">AmplifyWorld | Strategy · Technology · Marketing</p><h1>{page.h1}</h1><p className="guide-intro">{page.intro}</p><div className="guide-actions"><Link href="/contact#consultation" className="seo-cta">{page.cta} →</Link><Link href="/work">Explore our work</Link></div></header>
   {page.sections.map(([title,body])=><section className="guide-example" key={title}><h2>{title}</h2><p>{body}</p></section>)}

@@ -1,4 +1,5 @@
-import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
+import { entityGraph } from "@/lib/entity-graph";
+import { absolutePublicUrl } from "@/lib/site";
 import { socialPreview } from "@/lib/search";
 import { StructuredData } from "@/components/structured-data";
 import type { Metadata } from "next";
@@ -11,5 +12,5 @@ const canonical=absolutePublicUrl("/work");
 export const metadata: Metadata = {title,description,...(canonical ? { alternates: { canonical }, openGraph: socialPreview(title+" | AmplifyWorld",description,canonical), twitter:{title:title+" | AmplifyWorld",description} } : {})};
 
 export default function WorkPage() {
-  return <><StructuredData data={marketingWebPage("/work",title,description)}/><WorkShowcase /></>;
+  return <><StructuredData data={entityGraph("/work",title,description)}/><WorkShowcase /></>;
 }

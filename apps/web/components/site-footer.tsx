@@ -18,7 +18,8 @@ const explore = [
   { title: "Digital & Performance", href: "/services" },
   { title: "Sample Work", href: "/work" },
   { title: "Our Clients", href: "/clients" },
-  { title: "Pricing & Packages", href: "/pricing" }
+  { title: "Pricing & Packages", href: "/pricing" },
+  { title: "Agency FAQs", href: "/faq" }
 ];
 const company = [
   { title: "Industries We Serve", href: "/about#industries" },

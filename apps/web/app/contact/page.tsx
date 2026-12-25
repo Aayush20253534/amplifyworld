@@ -1,7 +1,8 @@
+import { entityGraph } from "@/lib/entity-graph";
 import { socialPreview } from "@/lib/search";
 import type { Metadata } from "next";
 import { StructuredData } from "@/components/structured-data";
-import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
+import { absolutePublicUrl } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactInquiry } from "@/components/contact/contact-inquiry";
@@ -31,7 +32,7 @@ export default function ContactPage() {
 
   return (
     <main className="contact-page">
-      <StructuredData data={marketingWebPage("/contact", "Book a Digital Marketing Consultation | AmplifyWorld", pageDescription)} />
+      <StructuredData data={entityGraph("/contact", "Book a Digital Marketing Consultation | AmplifyWorld", pageDescription)}/>
       <section className="contact-hero" aria-labelledby="contact-title">
         <div className="content-shell contact-hero-grid">
           <div className="contact-hero-copy">

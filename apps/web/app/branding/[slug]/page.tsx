@@ -1,3 +1,4 @@
+import { entityGraph } from "@/lib/entity-graph";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,8 +7,8 @@ import { StructuredData } from "@/components/structured-data";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
 import { brandPageCopy } from "@/lib/branding-page-copy";
 import { brandingOfferings, brandingPath } from "@/lib/branding-solutions";
-import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
-import { breadcrumbs, serviceArea, socialPreview } from "@/lib/search";
+import { absolutePublicUrl } from "@/lib/site";
+import { socialPreview } from "@/lib/search";
 import "../../services/services.css";
 import "../branding.css";
 
@@ -26,12 +27,8 @@ export default async function BrandingDetail({ params }: Props) {
   const { slug } = await params;
   const item = brandingOfferings.find(entry => entry.id === slug);
   if (!item) notFound();
-  const url = absolutePublicUrl(brandingPath(item.id));
-  const root = absolutePublicUrl("/");
   return <main className="services-page branding-page">
-    <StructuredData data={url && root ? {"@context":"https://schema.org","@type":"Service","@id":url+"#service",url,name:item.title,description:item.description,serviceType:item.title,provider:{"@id":root+"#organization"},areaServed:serviceArea}:null} />
-    <StructuredData data={marketingWebPage(brandingPath(item.id), item.title + " | AmplifyWorld", item.description)} />
-    <StructuredData data={breadcrumbs([{name:"Home",path:"/"},{name:"Branding",path:"/branding"},{name:item.title,path:brandingPath(item.id)}])}/>
+    <StructuredData data={entityGraph(brandingPath(item.id),item.title,item.description)}/>
     <section className="services-hero"><div className="content-shell branding-hero">
       <Link className="branding-back" href="/branding#all-branding">← All branding solutions</Link>
       <p className="eyebrow">The Brand Practice</p><h1>{item.title}</h1><p className="services-hero-description">{item.description}</p>

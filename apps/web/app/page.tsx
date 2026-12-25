@@ -1,9 +1,9 @@
+import { entityGraph } from "@/lib/entity-graph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { StructuredData } from "@/components/structured-data";
-import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
-import { serviceArea, socialPreview } from "@/lib/search";
-import { getOfficialWhatsAppHref } from "@/components/whatsapp-cta";
+import { absolutePublicUrl } from "@/lib/site";
+import { socialPreview } from "@/lib/search";
 import { HomeHero } from "@/components/home/home-hero";
 import { HomeSections } from "@/components/home/home-sections";
 
@@ -18,24 +18,10 @@ export const metadata: Metadata = {
   ...(url ? { alternates: { canonical: url }, openGraph: socialPreview(title, description, url),
     twitter: { title, description } } : {})
 };
-const webGraph: Record<string, unknown> | null = url ? {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Organization", "@id": url + "#organization",
-      name: "AmplifyWorld", url, description, areaServed: serviceArea,
-      sameAs: ["https://www.instagram.com/amplifyworld.official"],
-      contactPoint: { "@type": "ContactPoint", contactType: "sales",
-        url: getOfficialWhatsAppHref(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER)?.split("?")[0] },
-      logo: { "@type": "ImageObject", url: new URL("/design/brand/favicon.png", url).href, width: 144, height: 144 } },
-    { "@type": "WebSite", "@id": url + "#website", name: "AmplifyWorld", url,
-      publisher: { "@id": url + "#organization" }, inLanguage: "en" },
-    { ...marketingWebPage("/", title, description), about: { "@id": url + "#organization" } }
-  ]
-} : null;
 export default function Home() {
   return (
     <main className="home-page">
-      <StructuredData data={webGraph} />
+      <StructuredData data={entityGraph("/",title,description)} />
       <HomeHero />
       <HomeSections />
       <section className="content-shell home-section" aria-labelledby="choose-agency">
@@ -56,6 +42,7 @@ export default function Home() {
           <article className="audience-card"><h3>Agree the scope</h3><p>Set a budget, define the work and decide how to report progress. We currently focus on Delhi, Noida, Gurugram, Lucknow, Kanpur and Prayagraj.</p><Link className="audience-action" href="/pricing">Explore pricing and scope →</Link></article>
         </div>
       </section>
+      <section className="content-shell home-section" aria-labelledby="buyer-resources"><div className="home-section-header"><div><p className="eyebrow">Explore before you decide</p><h2 id="buyer-resources">Answers and real project examples</h2></div></div><div className="audience-grid"><article className="audience-card"><h3>Agency buyer FAQs</h3><p>Get clear answers about our services, locations, proposals and consultation process.</p><Link className="audience-action" href="/faq">Read common questions →</Link></article><article className="audience-card"><h3>Style Club storefront</h3><p>See the scope and design decisions behind a published fashion website.</p><Link className="audience-action" href="/work/style-club">Read the website case study →</Link></article><article className="audience-card"><h3>Rouché Café local SEO</h3><p>Explore our published café website and local search work in Prayagraj.</p><Link className="audience-action" href="/work/rouche-cafe">Read the local SEO case study →</Link></article></div></section>
     </main>
   );
 }

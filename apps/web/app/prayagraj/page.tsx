@@ -1,9 +1,10 @@
+import { entityGraph } from "@/lib/entity-graph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { StructuredData } from "@/components/structured-data";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
-import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
-import { breadcrumbs, socialPreview } from "@/lib/search";
+import { absolutePublicUrl } from "@/lib/site";
+import { socialPreview } from "@/lib/search";
 import { serviceGuides } from "@/lib/service-guides";
 import "../services/guides.css";
 
@@ -25,8 +26,8 @@ const industries = [
 
 export default function PrayagrajPage() {
   return <main className="content-shell guide-page">
-    <StructuredData data={marketingWebPage("/prayagraj", title, description)} />
-    <StructuredData data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Prayagraj", path: "/prayagraj" }])} />
+    <StructuredData data={entityGraph("/prayagraj", title, description)}/>
+    
     <nav aria-label="Breadcrumb" className="guide-trail"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Prayagraj</span></nav>
     <header>
       <h1>Digital Marketing Agency in <span className="gradient-text">Prayagraj</span></h1>

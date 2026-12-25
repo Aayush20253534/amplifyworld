@@ -1,10 +1,11 @@
+import { entityGraph } from "@/lib/entity-graph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StructuredData } from "@/components/structured-data";
 import { portfolioProjects } from "@/components/portfolio/portfolio-data";
 import { WhatsAppCta } from "@/components/whatsapp-cta";
-import { breadcrumbs, serviceArea, socialPreview } from "@/lib/search";
+import { socialPreview } from "@/lib/search";
 import { serviceGuides } from "@/lib/service-guides";
 import { absolutePublicUrl } from "@/lib/site";
 import "../guides.css";
@@ -30,16 +31,8 @@ export default async function ServicePage(props: Props) {
   const guide = await getGuide(props);
   const inquiriesOpen = process.env.NEXT_PUBLIC_INQUIRIES_ENABLED === "true" && Boolean(process.env.NEXT_PUBLIC_API_URL);
   const path = "/services/" + guide.slug;
-  const url = absolutePublicUrl(path);
-  const root = absolutePublicUrl("/");
-  const trail = [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: guide.name, path }];
   return <main className="content-shell guide-page">
-    <StructuredData data={breadcrumbs(trail)} />
-    <StructuredData data={url && root ? {
-      "@context": "https://schema.org", "@type": "Service", "@id": url + "#service",
-      url, name: guide.name, description: guide.description, serviceType: guide.name,
-      provider: { "@id": root + "#organization" }, areaServed: serviceArea
-    } : null} />
+    <StructuredData data={entityGraph(path,guide.title,guide.description,{faqs:guide.faqs})} />
     <nav className="guide-trail" aria-label="Breadcrumb">
       <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/services">Services</Link>
       <span aria-hidden="true">/</span><span aria-current="page">{guide.name}</span>
@@ -68,7 +61,7 @@ export default async function ServicePage(props: Props) {
     {guide.slug === "seo" && <section aria-labelledby="seo-evidence">
       <h2 id="seo-evidence">SEO work and what we measure</h2>
       <div className="guide-grid">
-        <article className="guide-card"><h3>Rouché Café — local search</h3><p>Our published work includes the café website and local search support in Prayagraj. The objective was to help people find the café and plan a visit. Review the project rather than assuming a particular ranking or traffic increase.</p><Link href="/work#search">Explore our published search work</Link></article>
+        <article className="guide-card"><h3>Rouché Café — local search</h3><p>Our published work includes the café website and local search support in Prayagraj. The objective was to help people find the café and plan a visit. Review the project rather than assuming a particular ranking or traffic increase.</p><Link href="/work/rouche-cafe">Explore our published search work</Link></article>
         <article className="guide-card"><h3>First audit and keyword map</h3><p>Find crawl errors, missing service pages and search topics that overlap. Agree which pages should target each query. Set a starting point using Search Console and fix the issues that affect discovery.</p></article>
         <article className="guide-card"><h3>Ongoing search reporting</h3><p>Track non-brand clicks, impressions, relevant queries and landing pages. Check which enquiries turn into qualified leads. Use the data to decide the next content and technical priorities.</p></article>
         <article className="guide-card"><h3>SEO fees and account ownership</h3><p>Ask for a scope that states what work is included, who approves the content and what gets reported. Keep ownership of your site and Search Console. Costs depend on your site and the work needed.</p><Link href="/pricing">Explore SEO pricing factors</Link></article>

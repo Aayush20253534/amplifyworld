@@ -1,5 +1,6 @@
+import { entityGraph } from "@/lib/entity-graph";
 import { FramedImage } from "@/components/framed-image";
-import { absolutePublicUrl, marketingWebPage } from "@/lib/site";
+import { absolutePublicUrl } from "@/lib/site";
 import { socialPreview } from "@/lib/search";
 import { StructuredData } from "@/components/structured-data";
 import type { Metadata } from "next";
@@ -25,7 +26,7 @@ const process = [
 export default function ClientsPage() {
   return (
     <main className="portfolio-page">
-      <StructuredData data={marketingWebPage("/clients",title,description)}/>
+      <StructuredData data={entityGraph("/clients",title,description)}/>
       <section className={styles.hero} data-portfolio-hero aria-labelledby="portfolio-hero-heading">
         <div className={`content-shell ${styles.heroLayout}`}>
           <div className={styles.heroCopy}>
