@@ -190,7 +190,7 @@ export function HomeSections() {
               and marketing can help you get there.
             </p>
             <div className="home-horizon-actions">
-              <WhatsAppCta label="Talk to Amplify World" />
+              <WhatsAppCta label="Book Free Consultation Call" intent="consultation" />
               <Link href="/contact" className="home-outline-action">
                 Contact Us <span aria-hidden="true">↗</span>
               </Link>

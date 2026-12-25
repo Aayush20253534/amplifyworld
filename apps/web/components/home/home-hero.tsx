@@ -18,7 +18,7 @@ export function HomeHero() {
             AmplifyWorld helps startups, ecommerce brands and growing businesses reach more buyers. Our digital marketing services include SEO, performance marketing, social media, websites and AI automation. With project experience in <Link href="/prayagraj">Prayagraj</Link>, we are expanding to <Link href="/locations/delhi-ncr">Delhi, Noida and Gurugram</Link>, and <Link href="/locations/uttar-pradesh">Lucknow and Kanpur</Link>.
           </p>
           <div className="cinematic-hero-actions">
-            <WhatsAppCta label="Talk to Amplify World" />
+            <WhatsAppCta label="Book Free Consultation Call" intent="consultation" />
             <Link href="/work" className="hero-secondary-action">
               Explore Our Work <span aria-hidden="true">↗</span>
             </Link>

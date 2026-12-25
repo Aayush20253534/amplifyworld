@@ -12,7 +12,7 @@ test("home renders the production cinematic hero without removing other sections
   const hero = read("components/home/home-hero.tsx");
   assert.match(hero, /Digital Marketing Agency/);
   assert.match(hero, /Built for Business Growth/);
-  assert.match(hero, /Talk to Amplify World/);
+  assert.match(hero, /Book Free Consultation Call/);
   assert.match(hero, /\/work/);
 });
 
