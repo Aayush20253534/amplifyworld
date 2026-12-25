@@ -1,9 +1,13 @@
 import { absolutePublicUrl } from "./site";
 
-export const serviceArea = [{ "@type": "Place", name: "Delhi NCR" }, {
-  "@type": "City", name: "Prayagraj", alternateName: "Allahabad",
-  containedInPlace: { "@type": "State", name: "Uttar Pradesh", containedInPlace: { "@type": "Country", name: "India" } }
-}, { "@type": "Country", name: "India" }];
+export const serviceArea = [
+  { "@type": "City", name: "Noida", containedInPlace: { "@type": "State", name: "Uttar Pradesh" } },
+  { "@type": "City", name: "Gurugram", alternateName: "Gurgaon", containedInPlace: { "@type": "State", name: "Haryana" } },
+  { "@type": "City", name: "Delhi" },
+  { "@type": "City", name: "Lucknow", containedInPlace: { "@type": "State", name: "Uttar Pradesh" } },
+  { "@type": "City", name: "Kanpur", containedInPlace: { "@type": "State", name: "Uttar Pradesh" } },
+  { "@type": "City", name: "Prayagraj", alternateName: "Allahabad", containedInPlace: { "@type": "State", name: "Uttar Pradesh" } }
+];
 
 export function socialPreview(title: string, description: string, url: string) {
   return {

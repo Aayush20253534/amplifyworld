@@ -272,10 +272,10 @@ export const seoLandings:SeoLanding[]=[
   },
   {
     "path": "/locations/delhi-ncr",
-    "title": "Digital Marketing Agency Serving Delhi NCR",
+    "title": "Digital Marketing Agency for Delhi, Noida & Gurugram",
     "h1": "Digital Marketing Agency Serving Delhi NCR",
-    "description": "Explore SEO, paid ads, branding, websites and automation for Delhi NCR, Noida, Greater Noida and Gurugram businesses.",
-    "intro": "AmplifyWorld is a digital marketing agency based in Delhi NCR. We work with startups, online stores and established firms across Delhi, Noida, Greater Noida and Gurugram. We can help with a single project or an ongoing growth plan.",
+    "description": "Explore SEO, performance marketing, branding and websites for Delhi, Noida and Gurugram. See AmplifyWorld's published Prayagraj work.",
+    "intro": "AmplifyWorld is expanding its digital marketing services to Delhi, Noida and Gurugram. Our past project experience is in Prayagraj. We help startups, online stores and established firms plan a single project or an ongoing growth campaign.",
     "sections": [
       [
         "Delhi: established brands and services",
@@ -284,10 +284,6 @@ export const seoLandings:SeoLanding[]=[
       [
         "Noida: technology and ecommerce",
         "Tech firms and online stores need a site that explains their offer well. Help buyers find the right product or book a demo. Check which ads lead to good enquiries or orders."
-      ],
-      [
-        "Greater Noida: manufacturing and B2B",
-        "Show what your firm makes, what it can supply and how buyers can get a quote. Use clear service pages for search. Track leads that fit your sales team's needs."
       ],
       [
         "Gurugram (Gurgaon): corporate and premium brands",
@@ -304,8 +300,8 @@ export const seoLandings:SeoLanding[]=[
     ],
     "faqs": [
       [
-        "Where is AmplifyWorld based?",
-        "AmplifyWorld is based in Delhi NCR. Contact our team to arrange a meeting and confirm the appropriate location."
+        "Which cities does AmplifyWorld serve?",
+        "Our initial markets are Delhi, Noida, Gurugram, Lucknow, Kanpur and Prayagraj. Our established project experience is in Prayagraj. Contact us to discuss your requirements."
       ],
       [
         "Can you arrange on-site shoots?",
@@ -336,9 +332,83 @@ export const seoLandings:SeoLanding[]=[
       [
         "Performance marketing company services",
         "/services/paid-ads-lead-generation"
+      ],
+      [
+        "Lucknow and Kanpur services",
+        "/locations/uttar-pradesh"
+      ],
+      [
+        "Prayagraj experience",
+        "/prayagraj"
       ]
     ],
     "cta": "Request a location-specific growth plan"
+  },
+  {
+    "path": "/locations/uttar-pradesh",
+    "title": "Digital Marketing Services in Lucknow & Kanpur",
+    "h1": "Digital Marketing Services for Lucknow and Kanpur Businesses",
+    "description": "Explore SEO, performance marketing, branding and website development for Lucknow and Kanpur. See our Prayagraj project experience.",
+    "intro": "AmplifyWorld has worked with businesses in Prayagraj and is expanding its services to Lucknow and Kanpur. We help startups, ecommerce brands and established companies plan marketing around real business goals.",
+    "sections": [
+      [
+        "Marketing in Lucknow",
+        "If you sell services, build a clear page for each offer and show customers how to reach you. Use SEO to answer local buyer questions and Google Ads to test demand. For startups and online stores, start with a clear message and a simple path to purchase or enquiry."
+      ],
+      [
+        "Marketing in Kanpur",
+        "For manufacturers, suppliers and B2B firms, explain what you make, who you supply and how buyers can get a quote. Use search ads and useful product or service pages to reach buyers. Track qualified enquiries and follow up through your sales team."
+      ],
+      [
+        "Experience in Prayagraj",
+        "Our past work in Prayagraj gives businesses a starting point for reviewing our approach. See our published client projects for examples of websites, social media and creative work. These are not claims of completed projects in Lucknow or Kanpur."
+      ],
+      [
+        "Planning your engagement",
+        "Share your city, audience, current website and sales goals. We can discuss a focused SEO, advertising or website project, or a wider marketing plan. In-person meetings, shoots and travel are agreed separately."
+      ]
+    ],
+    "faqs": [
+      [
+        "Are you taking projects in Lucknow and Kanpur?",
+        "Yes. These are initial expansion markets for AmplifyWorld. Contact us to discuss your project and confirm the scope and availability."
+      ],
+      [
+        "Have you completed projects in these cities?",
+        "Our established project experience is in Prayagraj. We are expanding to Lucknow and Kanpur."
+      ],
+      [
+        "Can you work with a B2B or ecommerce business?",
+        "Yes. We discuss your buyers, budget, sales process and required services before proposing a plan."
+      ]
+    ],
+    "links": [
+      [
+        "Prayagraj digital marketing services",
+        "/prayagraj"
+      ],
+      [
+        "SEO services",
+        "/services/seo"
+      ],
+      [
+        "Performance marketing services",
+        "/services/paid-ads-lead-generation"
+      ],
+      [
+        "B2B marketing",
+        "/industries/b2b"
+      ],
+      [
+        "Ecommerce marketing",
+        "/industries/ecommerce"
+      ],
+      [
+        "Published projects",
+        "/work"
+      ]
+    ],
+    "cta": "Discuss your Lucknow or Kanpur project"
   }
 ];
 export const industryLandings=seoLandings.filter(p=>p.path.startsWith("/industries/"));

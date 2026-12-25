@@ -86,7 +86,7 @@ export function HomeSections() {
           </nav>
           <div className="audience-coverage">
             <span className="audience-resources-label">Service coverage</span>
-            <p><Link href="/locations/delhi-ncr">Delhi, Noida, Greater Noida and Gurugram</Link>, <Link href="/prayagraj">Prayagraj (Allahabad)</Link> and businesses across India.</p>
+            <p><Link href="/locations/delhi-ncr">Noida, Gurugram and Delhi</Link>, <Link href="/locations/uttar-pradesh">Lucknow and Kanpur</Link>, and <Link href="/prayagraj">Prayagraj (Allahabad)</Link>.</p>
           </div>
         </div>
       </section>

@@ -25,7 +25,8 @@ const company = [
   { title: "Who We Are", href: "/about#who-we-are" },
   { title: "Our Leadership", href: "/about#leadership" },
   { title: "How We Work", href: "/about#how-we-work" },
-  { title: "Delhi NCR Services", href: "/locations/delhi-ncr" }
+  { title: "Delhi NCR Services", href: "/locations/delhi-ncr" },
+  { title: "Lucknow & Kanpur Services", href: "/locations/uttar-pradesh" }
 ];
 
 function SocialIcon({ name }: { name: string }) {
@@ -129,7 +130,7 @@ export function SiteFooter() {
             {publicPhone && <a href={"tel:" + publicPhone}>{publicPhone}</a>}
             {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-contact-intent="general">{whatsappLabel} <span className="aw-contact-note">(WhatsApp)</span></a>}
             {publicEmail && <a href={"mailto:" + publicEmail}>{publicEmail}</a>}
-            <address>Delhi NCR, India</address>
+            <p className="aw-contact-note">Service markets: Delhi NCR, Lucknow, Kanpur and Prayagraj, India.</p>
             <Link href="/contact#consultation">Book a Consultation <span aria-hidden="true">→</span></Link>
           </div>
         </div>
