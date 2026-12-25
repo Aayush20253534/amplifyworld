@@ -16,7 +16,7 @@ export function CookiePreferences() {
         if (saveAnalyticsPreference(allowed)) dialog.current?.close();
         else setError(true);
       }}>
-        <h2 id="aw-cookie-title">Cookie Preferences</h2>
+        <p className="aw-cookie-title" id="aw-cookie-title">Cookie Preferences</p>
         <p>Choose whether optional analytics may run on this website. You can change this preference at any time.</p>
         <div className="aw-cookie-options">
           <label><input type="checkbox" checked={allowed} onChange={event => setAllowed(event.target.checked)} /><span>Optional analytics<small>Help us understand visits and interactions. Analytics run only when enabled and configured.</small></span></label>

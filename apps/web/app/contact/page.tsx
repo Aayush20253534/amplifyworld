@@ -49,7 +49,7 @@ export default function ContactPage() {
             </p>
           </div>
           <div className="contact-art" aria-hidden="true">
-            <Image src="/design/about/earth-beauty-1200.webp" quality={65} alt="" width={1200} height={1200}
+            <Image src="/design/about/earth-beauty-1200.webp" quality={45} alt="" width={1200} height={1200}
               className="contact-earth" priority sizes="(max-width: 639px) 82vw, 45vw" />
             <Image src="/design/scene/orbits.svg" alt="" width={800} height={600} className="contact-orbits" />
             <Image src="/design/scene/mountain-main-640.webp" alt="" width={640} height={480}

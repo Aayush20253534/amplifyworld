@@ -5,23 +5,23 @@ export const seoLandings:SeoLanding[]=[
     "title": "Digital Marketing Agency for Startups",
     "h1": "Digital Marketing Agency for Startups",
     "description": "Build your startup’s online presence with SEO, performance marketing, social media and development services. Discuss your launch plan.",
-    "intro": "A startup needs evidence that its offer reaches the right customer before scaling spend. Our approach combines positioning, website development and acquisition tests around measurable goals.",
+    "intro": "Before a startup spends more on ads, it needs to know who will buy its product. We help you test your offer, build a website and find the right way to reach buyers.",
     "sections": [
       [
         "Go-to-market strategy",
-        "Define your initial audience, problem, message and first conversion event. Test a specific value proposition before investing across multiple channels."
+        "Choose your first group of buyers. Find out what problem they face and why they would choose your product. Test one clear message before you spend on more channels."
       ],
       [
         "Customer acquisition channels",
-        "Start with relevant search demand and focused creative tests. Compare qualified enquiries, demo requests or purchases rather than impressions alone."
+        "Start with searches that show buyers are ready to act. Test a few ads and track real enquiries, demo requests or sales. Do not judge a campaign by views alone."
       ],
       [
         "Startup website and MVP support",
-        "Prioritize responsive landing pages, clear product information and a working signup or enquiry flow. Assess custom software and MVP requirements separately before agreeing scope."
+        "Build a fast site with a clear offer and a simple sign-up form. If you need an app or custom software, we can discuss the smallest useful first version."
       ],
       [
         "Measuring growth",
-        "Track acquisition cost, lead quality, conversion and retention where available. Review learnings and increase budgets in stages."
+        "Track how much it costs to win a customer. Check which leads are a good fit and how many buyers come back. Use these facts to decide when to spend more."
       ]
     ],
     "faqs": [
@@ -55,23 +55,23 @@ export const seoLandings:SeoLanding[]=[
     "title": "Ecommerce Digital Marketing Agency",
     "h1": "Ecommerce Digital Marketing Agency for Growing Brands",
     "description": "Grow your ecommerce brand with SEO, paid campaigns, social media and conversion-focused web development. Discuss a tailored growth plan.",
-    "intro": "Ecommerce digital marketing services should connect product discovery with profitable orders. We plan organic visibility, paid acquisition, creative and storefront improvements around the customer journey.",
+    "intro": "Our ecommerce digital marketing services help online stores reach buyers and turn visits into orders. We look at your products, ads, search traffic and website as one sales journey.",
     "sections": [
       [
         "Ecommerce growth strategy",
-        "Review catalogue, stock, margins, fulfilment and target buyers. A low-converting product page needs a different starting point from a bestseller."
+        "Check your stock, prices, costs and margins before you run ads. Find out which products sell well and why others do not. This helps you decide where to spend first."
       ],
       [
         "Acquisition channels",
-        "Build helpful category and product pages. Use Google Ads for existing demand and Meta Ads for product-led creative; check feed and tracking readiness before shopping campaigns."
+        "Create product pages that answer buyer questions. Use Google Ads to reach people who search for your products. Use Meta Ads to show how your products look or work. Check your product feed before you launch shopping ads."
       ],
       [
         "Conversion optimisation",
-        "Prioritize mobile product pages, clear product details, delivery information and checkout usability. Style Club's published storefront illustrates product-led navigation, not a verified sales uplift."
+        "Make product pages easy to use on a phone. Show clear photos, delivery costs and return terms. Keep checkout simple. See our Style Club storefront work for an example of how products can be laid out."
       ],
       [
         "Reporting and retention",
-        "Distinguish attributed revenue, advertising spend, margins and fulfilment costs. Consider repeat purchases and permission-based follow-up; ROAS alone is not profitability."
+        "Track sales, ad costs and the cost of each order. Check your profit after product and shipping costs. Ask whether buyers return. Use email or WhatsApp follow-ups only with the right consent."
       ]
     ],
     "faqs": [
@@ -109,23 +109,23 @@ export const seoLandings:SeoLanding[]=[
     "title": "B2B Digital Marketing Agency",
     "h1": "B2B Digital Marketing Agency",
     "description": "Reach business decision-makers with B2B SEO, paid media, lead generation and conversion-focused websites. Discuss your acquisition plan.",
-    "intro": "B2B digital marketing services must account for decision-makers, procurement and longer sales cycles. We help plan a pipeline from discovery to qualified conversation with clear landing pages and lead ownership.",
+    "intro": "B2B digital marketing helps you reach people who buy for other companies. We help build a clear path from search or ads to a sales call, quote and deal.",
     "sections": [
       [
         "B2B customer journey",
-        "Map business decision-makers, technical evaluators and purchasing teams. Build content around capabilities, specifications and procurement questions."
+        "Find out who chooses suppliers, who checks the product and who signs the deal. Give each person the facts they need. Explain what you offer, where you work and how to ask for a quote."
       ],
       [
         "Search and paid lead generation",
-        "Target high-intent searches for solutions and test relevant paid campaigns. Connect each offer with a useful landing page instead of treating every form submission as qualified."
+        "Run ads for search terms that match your services. Send buyers to a page that answers their questions. Check which leads fit your sales team's needs before you count them as wins."
       ],
       [
         "Landing pages for business buyers",
-        "Include relevant capabilities, evidence, enquiry requirements and contact options. Explain implementation and delivery scope so prospects can evaluate fit."
+        "Show what your team can do, how the work is done and what it costs to get started if known. Use real project examples. Make it easy for buyers to ask for more details."
       ],
       [
         "Pipeline measurement and CRM",
-        "Define qualification criteria, assign ownership and record meetings, quotations and closed deals. Compare channel cost with pipeline and sales outcomes when attributable."
+        "Give each lead an owner. Track calls, quotes and deals in your CRM. Check which ads and pages bring in good leads. Use sales data to decide where to spend next."
       ]
     ],
     "faqs": [
@@ -163,23 +163,23 @@ export const seoLandings:SeoLanding[]=[
     "title": "Digital Marketing for Growing Businesses",
     "h1": "Digital Marketing for Small and Growing Businesses",
     "description": "Reach more customers through SEO, social media, advertising and web development. Explore digital marketing for growing businesses.",
-    "intro": "Our digital marketing services for small business and scaling companies connect customer discovery, website enquiries, campaigns and follow-up without replacing everything that already works.",
+    "intro": "Our digital marketing services for small and growing businesses help people find you, learn about your offer and get in touch. We start with what already works and fix the gaps.",
     "sections": [
       [
         "Business growth challenges",
-        "Identify the bottleneck: visibility, offer clarity, mobile usability, response delays or lead quality. Review existing assets and team capacity before choosing work."
+        "Find the problem first. Do too few people know your brand? Is your site hard to use? Do leads wait too long for a reply? We review your current setup before suggesting new work."
       ],
       [
         "Lead generation services",
-        "Build a clear offer and route to contact. Use paid search for demand, social creative for discovery, and landing pages to answer buyer questions."
+        "Give buyers a clear offer and a way to contact you. Search ads reach people who need a service now. Social media can show your work to new buyers. Use a page that answers common questions."
       ],
       [
         "Online presence and local discovery",
-        "Maintain accurate business information, useful website pages and a consistent brand. Eligible businesses can improve Google Business Profile information based on actual operations."
+        "Keep your business name, contact details and website up to date. If you qualify for a Google Business Profile, use real locations and service areas. Help people find the right place to call or visit."
       ],
       [
         "Engagement options and follow-up",
-        "Choose a focused audit, website or campaign, or a coordinated monthly engagement. Specify deliverables, approvals, media budgets and lead ownership."
+        "You can start with one audit, website or campaign. Agree what work is included, who approves it and how much to spend. Give each lead to the right team member."
       ]
     ],
     "faqs": [
@@ -217,23 +217,23 @@ export const seoLandings:SeoLanding[]=[
     "title": "Digital Marketing Agency Pricing",
     "h1": "Digital Marketing Agency Pricing and Packages",
     "description": "Understand digital marketing costs, from channel scope to campaign complexity. Request a tailored proposal for your business.",
-    "intro": "Digital marketing services pricing depends on the required scope, rather than only the number of channels. We scope campaigns, content, websites and automation against your objectives, assets and operating requirements. No universal fixed prices are published.",
+    "intro": "Digital marketing agency pricing depends on the work you need. We review your goals, current website, ad plans and content needs before we quote. There is no single fixed price for every business.",
     "sections": [
       [
         "What affects pricing",
-        "Platform count, target markets, campaign complexity, tracking, content production and approvals affect cost. Website quotes also depend on pages, integrations, content and support."
+        "Costs depend on how many channels you use, where you sell and how much content you need. Tracking, design and approval steps also affect fees. Website quotes depend on the number of pages and features."
       ],
       [
         "Monthly retainers and project-based fees",
-        "Monthly engagements may cover ongoing SEO, campaign management or social publishing. Projects may cover a website, audit, branding or automation build. Agree deliverables and review cadence."
+        "A monthly plan may cover SEO, ads or social posts. A one-time project may cover a site, audit or brand design. Agree what the team will deliver and when you will review the work."
       ],
       [
         "What is included and excluded",
-        "Request an itemized proposal that separates agency fees, ad spend, hosting, software, travel, production and third-party charges. Confirm revisions, reporting and asset ownership."
+        "Ask for a quote that lists agency fees, ad spend, hosting, software, shoots and travel costs on their own. Check who owns the files, how many changes are included and how results will be shared."
       ],
       [
         "Requesting a quote",
-        "Share your business type, audience, location, current channels, goal, approximate budget and timeline. We can then discuss an appropriate scope."
+        "Tell us what you sell, who you want to reach and where they live. Share your current website, goals, budget range and ideal launch date. We can then suggest a plan."
       ]
     ],
     "faqs": [
@@ -275,27 +275,31 @@ export const seoLandings:SeoLanding[]=[
     "title": "Digital Marketing Agency Serving Delhi NCR",
     "h1": "Digital Marketing Agency Serving Delhi NCR",
     "description": "Explore SEO, paid ads, branding, websites and automation for Delhi NCR, Noida, Greater Noida and Gurugram businesses.",
-    "intro": "AmplifyWorld is a digital marketing and technology agency based in Delhi NCR, serving startups, ecommerce brands and established businesses across Delhi, Noida, Greater Noida, Gurugram and India. We offer project-based and ongoing digital marketing engagements tailored to each business.",
+    "intro": "AmplifyWorld is a digital marketing agency based in Delhi NCR. We work with startups, online stores and established firms across Delhi, Noida, Greater Noida and Gurugram. We can help with a single project or an ongoing growth plan.",
     "sections": [
       [
         "Delhi: established brands and services",
-        "Clarify service categories, actual coverage and contact routes. Segment campaigns by real customer locations and search intent rather than treating the city as a single audience."
+        "Make it clear what you sell, where you work and how buyers can reach you. Plan search and social ads for the areas where your customers live or work. Track real calls and sales."
       ],
       [
         "Noida: technology and ecommerce",
-        "For product-led and technology businesses, prioritize a clear website, high-intent search and demo or order journeys. Measure qualified enquiries or purchase events."
+        "Tech firms and online stores need a site that explains their offer well. Help buyers find the right product or book a demo. Check which ads lead to good enquiries or orders."
       ],
       [
         "Greater Noida: manufacturing and B2B",
-        "For industrial businesses, explain capabilities, specifications, delivery scope and quotation requirements. Target relevant searches and record qualified requests."
+        "Show what your firm makes, what it can supply and how buyers can get a quote. Use clear service pages for search. Track leads that fit your sales team's needs."
       ],
       [
         "Gurugram (Gurgaon): corporate and premium brands",
-        "Connect positioning with credible digital experiences, focused customer acquisition and CRM handoffs. Measure lead quality and acquisition efficiency."
+        "Build a clear brand message and a site that earns trust. Use ads to reach the right buyers. Link the leads to your CRM so your sales team can follow up."
       ],
       [
         "How we work across NCR",
-        "Discovery and delivery can be planned remotely. On-site meetings, shoots and travel are confirmed separately. Our existing published projects are available for review; they are not claimed as NCR case studies."
+        "We can plan projects and hold reviews online. Meetings, shoots and travel are agreed in advance. See our published work to learn how we approach real projects."
+      ],
+      [
+        "How to choose the best digital marketing agency in Delhi NCR",
+        "Ask to see real projects, a clear scope and a sample report. Check who owns the ad accounts and website, and how leads will reach your sales team. Compare the fees and work included, not just the lowest price."
       ]
     ],
     "faqs": [
@@ -324,6 +328,14 @@ export const seoLandings:SeoLanding[]=[
       [
         "Published work",
         "/work"
+      ],
+      [
+        "SEO company services",
+        "/services/seo"
+      ],
+      [
+        "Performance marketing company services",
+        "/services/paid-ads-lead-generation"
       ]
     ],
     "cta": "Request a location-specific growth plan"

@@ -124,7 +124,7 @@ export default function AboutPage() {
             <div className="about-hero-orbit about-hero-orbit-inner" />
             <div className="about-hero-planet">
               <Image
-                src="/design/about/earth-beauty-1200.webp" quality={65}
+                src="/design/about/earth-beauty-1200.webp" quality={45}
                 alt=""
                 fill
                 sizes="(max-width: 639px) 300px, (max-width: 1099px) 440px, 610px"

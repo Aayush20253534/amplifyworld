@@ -15,7 +15,7 @@ export function HomeHero() {
             One Connected World of Growth.
           </p>
           <p className="cinematic-hero-description">
-            AmplifyWorld is a digital marketing agency helping startups, ecommerce brands and established businesses through SEO, performance marketing, social media, website development and AI automation. Based in <Link href="/locations/delhi-ncr">Delhi NCR</Link>, we serve businesses across India, including <Link href="/prayagraj">Prayagraj</Link>.
+            AmplifyWorld helps startups, ecommerce brands and growing businesses reach more buyers. Our digital marketing services include SEO, performance marketing, social media, websites and AI automation. Based in <Link href="/locations/delhi-ncr">Delhi NCR</Link>, we serve businesses across India, including <Link href="/prayagraj">Prayagraj</Link>.
           </p>
           <div className="cinematic-hero-actions">
             <WhatsAppCta label="Talk to Amplify World" />

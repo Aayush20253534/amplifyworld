@@ -440,7 +440,8 @@ a.wa-cta:hover { transform: translateY(-2px); box-shadow: 0 0 25px #b020ff66; }
   top: 22%;
   width: 98%;
   height: 78%;
-  background-image: url("/design/scene/mountain-main-1200.webp");
+  background-image: url("/design/scene/mountain-main-640.webp");
+  background-image: url("/_next/image?url=%2Fdesign%2Fscene%2Fmountain-main-1200.webp&w=1200&q=45");
   mix-blend-mode: screen;
 }
 .hero-scene-road {

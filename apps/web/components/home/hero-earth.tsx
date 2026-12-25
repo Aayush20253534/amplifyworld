@@ -69,7 +69,7 @@ function Planet({ running, mobile, onReady }: { running: boolean; mobile: boolea
   const earth = useRef<Mesh>(null);
   const ringOne = useRef<Group>(null);
   const ringTwo = useRef<Group>(null);
-  const texturePath = mobile ? "/design/scene/earth-surface-1024.webp" : "/design/scene/earth-surface-2048.webp";
+  const texturePath = mobile ? "/design/scene/earth-surface-1024.webp" : "/_next/image?url=%2Fdesign%2Fscene%2Fearth-surface-2048.webp&w=1920&q=45";
   const textures = useLoader(TextureLoader, [
     texturePath,
     "/design/scene/earth-emissive-2048.webp"
