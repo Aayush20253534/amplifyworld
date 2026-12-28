@@ -12,7 +12,7 @@ const policy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
   "font-src 'self' data:", "media-src 'self' blob:", "worker-src 'self' blob:",
-  "connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com " + apiOrigins.join(" ") + (development ? " ws: http://localhost:* http://127.0.0.1:*" : "")
+  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com " + apiOrigins.join(" ") + (development ? " ws: http://localhost:* http://127.0.0.1:*" : "")
 ].join("; ");
 const nextConfig: NextConfig = {
   reactStrictMode: true,

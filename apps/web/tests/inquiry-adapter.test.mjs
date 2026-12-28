@@ -8,7 +8,13 @@ test("frontend uses the real typed inquiry adapter with an explicit environment 
   const page = read("app/contact/page.tsx");
   const adapter = read("components/contact/inquiry-adapter.ts");
   assert.match(wrapper, /NEXT_PUBLIC_INQUIRIES_ENABLED/);
-  assert.match(wrapper, /NEXT_PUBLIC_API_URL/);
+  assert.match(wrapper, /window\.location\.origin/);
+  assert.doesNotMatch(wrapper, /formsubmit\.co/i);
+  const route = read("app/api/v1/inquiries/route.ts");
+  assert.match(route, /INQUIRY_CONTACT_ENABLED/);
+  assert.match(route, /INSERT INTO contact_inquiries/);
+  assert.match(route, /sendMail/);
+  assert.match(route, /EMAIL_DELIVERY_PENDING/);
   assert.match(page, /<ContactInquiry \/>/);
   assert.match(adapter, /fetch\(url\.href/);
   assert.match(adapter, /Idempotency-Key/);
