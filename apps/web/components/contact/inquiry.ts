@@ -53,7 +53,8 @@ export type InquiryResult =
   | { status: "invalid"; errors: InquiryErrors };
 export type InquirySubmitter = (values: InquiryValues, signal: AbortSignal) => Promise<InquiryResult>;
 
-export const SUBMISSION_TIMEOUT_MS = 20_000;
+// Allow time for the cross-origin preflight and the submission itself.
+export const SUBMISSION_TIMEOUT_MS = 45_000;
 
 /** Bound a future request even if its transport fails to honour cancellation. */
 export async function submitWithDeadline(
