@@ -57,7 +57,7 @@ export function SiteFooter() {
   const metaPartnerBadge = process.env.NEXT_PUBLIC_META_PARTNER_BADGE;
   const isLocalBadge = (value: string | undefined) => !!value && /^\/design\/partners\/[a-zA-Z0-9._-]+\.(?:svg|png|webp)$/.test(value);
   const recognisedPartners = Boolean(googlePartnerProfile && metaPartnerProfile && isLocalBadge(googlePartnerBadge) && isLocalBadge(metaPartnerBadge));
-  const privacy = approvedUrl(process.env.NEXT_PUBLIC_PRIVACY_POLICY_URL);
+  const privacy = "/privacy-policy";
   const terms = approvedUrl(process.env.NEXT_PUBLIC_TERMS_URL);
   const socials = [
     { name: "LinkedIn", href: approvedUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL) },
@@ -139,7 +139,7 @@ export function SiteFooter() {
           <nav aria-label="Legal and help" className="aw-footer-legal">
             <Link href="/services#services-faq-title">FAQs</Link>
             <Link href="/sitemap">Sitemap</Link>
-            {privacy ? <a href={privacy}>Privacy Policy</a> : <span title="Approved privacy policy not yet published">Privacy Policy</span>}
+            <Link href={privacy}>Privacy Policy</Link>
             <CookiePreferences />
             {terms ? <a href={terms}>Terms &amp; Conditions</a> : <span title="Approved terms not yet published">Terms &amp; Conditions</span>}
           </nav>
