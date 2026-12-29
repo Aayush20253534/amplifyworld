@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { trackContact } from "@/lib/lead-events";
+import { trackContact, trackAdsWebsiteLead } from "@/lib/lead-events";
+import { adsMeasurementAllowed, saveAdsMeasurementPreference, analyticsPreferenceEvent } from "@/lib/analytics-preferences";
 import { SERVICES } from "@amplifyworld/shared";
 import {
   EMPTY_INQUIRY, INQUIRY_FIELDS, INQUIRY_LABELS, INQUIRY_LIMITS,
@@ -14,6 +15,8 @@ type Phase = "idle" | "invalid" | "unavailable" | "submitting" | "success" | "fa
 // The production route intentionally supplies no submitter until Modules 11–13.
 export function InquiryForm({ submitInquiry }: { submitInquiry?: InquirySubmitter }) {
   const [ready, setReady] = useState(false);
+  const [adsOptIn, setAdsOptIn] = useState(false);
+  const [consentError, setConsentError] = useState(false);
   const [values, setValues] = useState<InquiryValues>({ ...EMPTY_INQUIRY });
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [phase, setPhase] = useState<Phase>("idle");
@@ -30,12 +33,18 @@ export function InquiryForm({ submitInquiry }: { submitInquiry?: InquirySubmitte
   useEffect(() => {
     mounted.current = true;
     setReady(true);
+    const syncConsent = () => setAdsOptIn(adsMeasurementAllowed());
+    syncConsent();
+    window.addEventListener(analyticsPreferenceEvent, syncConsent);
+    window.addEventListener("storage", syncConsent);
     const syncIntent = () => { if (window.location.hash === "#consultation" || new URLSearchParams(window.location.search).get("intent") === "consultation") consultationIntent.current = true; };
     syncIntent();
     window.addEventListener("hashchange", syncIntent);
     return () => {
       mounted.current = false;
       window.removeEventListener("hashchange", syncIntent);
+      window.removeEventListener(analyticsPreferenceEvent, syncConsent);
+      window.removeEventListener("storage", syncConsent);
       activeRequest.current?.abort();
     };
   }, []);
@@ -95,6 +104,7 @@ export function InquiryForm({ submitInquiry }: { submitInquiry?: InquirySubmitte
       if (result?.status === "accepted") {
         accepted.current = true;
         trackContact("generate_lead", consultationIntent.current ? "consultation" : "general");
+        trackAdsWebsiteLead();
         setPhase("success");
       } else if (result?.status === "invalid") {
         const fieldErrors = Object.fromEntries(
@@ -199,6 +209,18 @@ export function InquiryForm({ submitInquiry }: { submitInquiry?: InquirySubmitte
             rows={5} placeholder="Tell us about your goals and what you need." />
           <p className="inquiry-field-error" id="inquiry-message-error">{errors.message}</p>
         </div>
+        {submitInquiry && <div className="inquiry-full" style={{ fontSize: "0.85rem", lineHeight: 1.5 }}>
+          <label style={{ display: "flex", alignItems: "flex-start", gap: "0.6rem" }}>
+            <input style={{ width: "auto", marginTop: "0.2rem", flexShrink: 0 }} type="checkbox" checked={adsOptIn}
+              onChange={event => {
+                const saved = saveAdsMeasurementPreference(event.target.checked);
+                setConsentError(!saved);
+                if (saved) setAdsOptIn(event.target.checked);
+              }} />
+            <span>Optional: allow Google Ads to measure this inquiry. You can still send your inquiry without enabling this.</span>
+          </label>
+          {consentError && <p role="alert">Your preference could not be saved. You can still send your inquiry.</p>}
+        </div>}
       </fieldset>
       <button type="submit" className="wa-cta inquiry-submit" disabled={disabled}
         aria-describedby="inquiry-availability">

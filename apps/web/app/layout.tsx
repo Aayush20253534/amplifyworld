@@ -48,7 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <PageTransition>{children}</PageTransition>
         <SiteFooter />
         <FloatingChat />
-        {origin && measurementId && /^G-[A-Z0-9]+$/.test(measurementId) && <SiteAnalytics measurementId={measurementId} />}
+        {origin && <SiteAnalytics measurementId={measurementId && /^G-[A-Z0-9]+$/.test(measurementId) ? measurementId : undefined} />}
       </body>
     </html>
   );

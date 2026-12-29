@@ -12,13 +12,13 @@ test("reference-style footer has real links, credibility strip and functional co
   await footer.getByRole("button", { name: "Cookie Preferences" }).click();
   const dialog = page.getByRole("dialog", { name: "Cookie Preferences" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("checkbox")).not.toBeChecked();
-  await dialog.getByRole("checkbox").check();
+  await expect(dialog.getByRole("checkbox", { name: /Optional analytics/ })).not.toBeChecked();
+  await dialog.getByRole("checkbox", { name: /Optional analytics/ }).check();
   await dialog.getByRole("button", { name: "Save preferences" }).click();
   await expect(dialog).toBeHidden();
   await expect.poll(() => page.evaluate(() => localStorage.getItem("amplifyworld-analytics-preference"))).toBe("allowed");
   await footer.getByRole("button", { name: "Cookie Preferences" }).click();
-  await dialog.getByRole("checkbox").uncheck();
+  await dialog.getByRole("checkbox", { name: /Optional analytics/ }).uncheck();
   await dialog.getByRole("button", { name: "Save preferences" }).click();
   await expect.poll(() => page.evaluate(() => localStorage.getItem("amplifyworld-analytics-preference"))).toBe("denied");
 });
