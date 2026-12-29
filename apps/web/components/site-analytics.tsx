@@ -17,6 +17,8 @@ export function SiteAnalytics({ measurementId }: { measurementId?: string }) {
       if (measurementId) Object.assign(window, { ["ga-disable-" + measurementId]: !analytics });
       if (!initialized.current && !analytics && !ads) return;
       window.dataLayer = window.dataLayer || [];
+      // Preserve Google's documented gtag command queue Arguments format.
+      // eslint-disable-next-line prefer-rest-params
       window.gtag = window.gtag || function(){window.dataLayer!.push(arguments);};
       const consent = { analytics_storage: analytics ? "granted" : "denied", ad_storage: ads ? "granted" : "denied", ad_user_data: ads ? "granted" : "denied", ad_personalization: "denied" };
       if (!initialized.current) {
