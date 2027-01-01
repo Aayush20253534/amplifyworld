@@ -7,6 +7,7 @@ import { FloatingChat } from "@/components/floating-chat";
 import { PageTransition } from "@/components/page-transition";
 import { siteOrigin } from "@/lib/site";
 import { SiteAnalytics } from "@/components/site-analytics";
+import { googleTagBootstrap } from "@/lib/google-tag-bootstrap";
 import "./globals.css";
 
 const jakarta = localFont({
@@ -42,13 +43,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en-IN">
+      <head>{origin && <script id="aw-google-tag-bootstrap" dangerouslySetInnerHTML={{ __html: googleTagBootstrap(measurementId) }} />}</head>
       <body className={jakarta.variable}>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
         <PageTransition>{children}</PageTransition>
         <SiteFooter />
         <FloatingChat />
-        {origin && <SiteAnalytics measurementId={measurementId && /^G-[A-Z0-9]+$/.test(measurementId) ? measurementId : undefined} />}
+        {origin && <SiteAnalytics />}
       </body>
     </html>
   );

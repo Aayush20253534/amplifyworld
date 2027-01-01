@@ -7,12 +7,12 @@ const apiOrigins = [process.env.NEXT_PUBLIC_API_URL, process.env.NEXT_PUBLIC_ADM
 const development = process.env.NODE_ENV === "development";
 const policy = [
   "default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'",
-  "frame-src 'none'", "form-action 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com" + (development ? " 'unsafe-eval'" : ""),
+  "frame-src https://www.googletagmanager.com", "form-action 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com" + (development ? " 'unsafe-eval'" : ""),
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.co.in https://www.google.com.np",
   "font-src 'self' data:", "media-src 'self' blob:", "worker-src 'self' blob:",
-  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com " + apiOrigins.join(" ") + (development ? " ws: http://localhost:* http://127.0.0.1:*" : "")
+  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.co.in https://www.google.com.np https://ad.doubleclick.net " + apiOrigins.join(" ") + (development ? " ws: http://localhost:* http://127.0.0.1:*" : "")
 ].join("; ");
 const nextConfig: NextConfig = {
   reactStrictMode: true,
